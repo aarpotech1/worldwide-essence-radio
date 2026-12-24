@@ -14,14 +14,40 @@ Lifetime ownership. No expiry, no rental term, no renewal, ever.
 Updates are FREE and AUTOMATIC, for life (see UPDATES below).
 Under the AARPOTECH Attribution License (LICENSE.txt).
 
-THE STAMP — FCC COMPLIANT
--------------------------
-She is RECEIVE-ONLY. She transmits nothing, broadcasts
-nothing, and re-hosts nothing; she plays the stations' own
-published streams by link — every station she carries is
-heard on its own license, through its own door. That posture
-is her compliance, and it stands on her face (the About
-window) as it stands here.
+THE FINE PRINT — FCC NOTICE
+---------------------------
+Her paperwork carries the true fine-print form (the house's
+compliance lookup, Dec 23, 2026): a bare "FCC COMPLIANT"
+stamp would claim an FCC authorization that does not exist
+for software, so the notice below stands verbatim instead —
+on her About window as it stands here.
+
+FCC NOTICE — RECEIVE-ONLY SOFTWARE. This program is software only. It
+contains no radio transmitter and no radio receiver, it emits no
+radio-frequency energy, and it is not a radio frequency device under
+47 CFR 2.801 or 47 CFR Part 15; no FCC equipment authorization is required
+for this software, none is held for it, and AARPOTECH claims no FCC
+certification, approval, or endorsement for it. The program reads data
+published for the public (such as USGS and NASA feeds) and plays, by link,
+the streams that licensed stations publish for the public, over your own
+device's internet connection; the stations — not this program — hold the
+FCC licenses for their transmissions. Any radio hardware you use with this
+program (your telephone, or a receiver or antenna you supply) is the
+equipment of its own manufacturer, which is responsible for that hardware's
+compliance with Part 15 of the FCC Rules; the maker of this software is not
+the manufacturer of your hardware. Operation of any radio frequency device
+is subject to the condition that it must not cause harmful interference
+(47 CFR 15.5). This software is not designed or marketed to receive
+cellular telephone frequencies, and it must not be used to intercept
+private communications (47 CFR 15.9 and 15.121; 18 U.S.C. 2511;
+47 U.S.C. 605).
+
+If you use this software with a scanning receiver or software-defined
+receiver that you supply, that hardware must comply with 47 CFR 15.121: it
+must be incapable of tuning, or of being readily altered to tune, the
+cellular radiotelephone bands, and modifying a receiver to receive cellular
+transmissions voids its certification under 47 CFR 15.121(d). Third-party
+antennas and receivers are your own equipment, installed at your own risk.
 
 ONE COMBINED PROGRAM
 --------------------

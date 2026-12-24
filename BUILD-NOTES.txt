@@ -283,11 +283,19 @@ WHAT LANDED, STEER BY STEER
   published stream addresses, as the rows say. All three
   verified from this bench: HTTP 200 with audio (mpeg, aac,
   aac).
-* THE STAMP ("FCC COMPLIANT"): on her About window and in
-  her papers, with its substance printed under it — she is
-  RECEIVE-ONLY: transmits nothing, broadcasts nothing,
-  re-hosts nothing; every station is heard on its own
-  license, through its own door.
+* THE FINE PRINT (the Captain's stamp, corrected to its
+  true form by the house compliance lookup, Dec 23, 2026): a
+  bare "FCC COMPLIANT" would claim an FCC authorization that
+  does not exist for software — so her About window and her
+  papers carry the lookup's "FCC NOTICE — RECEIVE-ONLY
+  SOFTWARE" paragraph VERBATIM (receive-only; no transmitter
+  or receiver in the software; no certification claimed; the
+  stations hold their own licenses; owner hardware is its
+  maker's equipment; 47 CFR 15.5, 15.9, and 15.121 named),
+  plus the lookup's dongle sentence: third-party antennas
+  and receivers are the owner's own equipment, installed at
+  their own risk — the Captain's antenna posture, word for
+  word in law.
 * OLD TIME RADIO ("GET THE OLD TIME STORIES"): her own room
   — the directory's old-time shelf (the "old time radio,"
   "otr," and "radio drama" tags merged: 148 stations at
@@ -353,7 +361,8 @@ stubbed at the platform line:
   the stations' own marks; the place law (ZIP -> Holt, typed
   Nashville, one tap home to Lansing); WKAR pins stand and
   the AM pin plays its published address; the About window
-  carries FCC COMPLIANT / RECEIVE-ONLY; the old-time shelf
+  carries the FCC NOTICE fine print (RECEIVE-ONLY SOFTWARE,
+  no bare stamp); the old-time shelf
   stands and searches; the Captain's station plays; the
   SOUND switch turns both ways.
 Harness limits, stated plain: jsdom has no real audio, no
