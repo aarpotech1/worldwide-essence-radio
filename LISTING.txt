@@ -1,0 +1,68 @@
+GUMROAD LISTING — WORLDWIDE ESSENCE RADIO
+(Prepared aboard the package; the listing itself is placed from
+this copy when the Captain calls for it. Cover: the Essence
+medallion on her own panel face — rendered from the shipped
+panel at listing time.)
+
+TITLE
+-----
+Worldwide Essence Radio
+
+PRICE
+-----
+$0.99
+
+DESCRIPTION
+-----------
+Essence has her own radio now — and she will take you to any
+station on Earth.
+
+WORLDWIDE ESSENCE RADIO reads the free, open Radio Browser
+community directory — more than 70,000 stations worldwide, no
+key, reached by link — and takes you to the station you pick:
+
+* YOUR LOCALS FIRST, AUTOMATICALLY. The moment she opens, she
+  stands ready on your local stations — no setup, no hunting.
+  Let your device say where home is (she asks the platform way),
+  or name your town. Your locals stand first; the whole world
+  stands behind them.
+* SEARCH THE WORLD by station name, by country, by town, by
+  kind of music — then pick, and listen.
+* THE ESSENCE PLAYER. Every station plays in our own player —
+  the house player machinery. Essence takes you to the station;
+  the stream itself stays the station's own, and she says so
+  while it plays.
+* CAPTAIN RICK'S RADIO STATION. The Captain's own channel,
+  first in the lineup: his claim-free generated music and his
+  own recordings, labeled honestly as his — playing through
+  the Essence player, like every station here.
+* THE MUSIC SERVICES SHELF. Spotify and the other music
+  places as linked doors into Essence — their official roads
+  in. Their service, their player, their name; the door is
+  ours, ready and waiting.
+
+Big plain controls. Sound on every button. A finger or a mouse
+— she takes the hand she's given. Works on all phones (iPhone
+Safari, including older, and Android Chrome), and the Python
+core runs on Windows and Linux.
+
+BUY IT ONCE — IT'S YOURS. $0.99, once. No expiry, no rental,
+no renewal. Updates are free and automatic, for life. Install
+her on your browser as the Essence Browser add-on (aboard the
+package, optional, your choice), or run the standalone panel —
+same Radio, two doors.
+
+She claims nothing she cannot show: the directory is the
+community's, the streams are the stations', the Captain's
+channel is the Captain's, and the player is ours.
+
+By AARPOTECH, under the AARPOTECH Attribution License.
+
+WHAT YOU GET
+------------
+The full program (worldwide-essence-radio.zip): the Radio core
+in readable Python (standard library only), the panel, the
+Captain's station with his starter rotation aboard, the
+automatic updater, the house installer and uninstaller, the
+optional Essence Browser add-on form, the license, and the
+papers.

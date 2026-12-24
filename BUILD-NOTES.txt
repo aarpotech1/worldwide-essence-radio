@@ -1,0 +1,176 @@
+WORLDWIDE ESSENCE RADIO — BUILD NOTES
+Built December 23, 2026 (the Captain's order, 21:14), by AARPOTECH.
+
+WHAT SHE IS
+-----------
+Essence's own radio. She reads the Radio Browser community
+directory — a free, open directory of 70,651 stations in 235
+countries at build time (the directory's own stats), no key,
+reached BY LINK — and takes the listener to the station they
+pick. Locals first, automatically; the whole world behind them.
+Every station plays in the ESSENCE PLAYER — the house player
+machinery, the player window on her face. The stream itself
+stays the station's own, and her face says so while it plays.
+
+THE CAPTAIN'S ADDITIONS, AS THEY CAME IN
+----------------------------------------
+* "It will automatically work for your local radio stations"
+  (21:15): the locals road is automatic — at open she stands
+  ready on the listener's own locals first. As shipped, home
+  ground is the Captain's (Lansing / Holt, Michigan). The
+  listener's own place is asked the platform way: the device's
+  position through the browser's own permission, a free keyless
+  place lookup (BigDataCloud's client road), then the directory
+  by that state/country with the town's own standing first —
+  every step labeled on her face, and a name-your-town road
+  beside it. No setup hunting anywhere.
+* The MUSIC SERVICES shelf (21:14): Spotify and the other
+  music places as linked doors INTO Essence — their official
+  web roads only, each door labeled with whose service it is,
+  nothing of theirs stored, copied, or played through our
+  player. The contract is the Captain's paper to sign when
+  they come; the build's part is the road in, ready and
+  waiting.
+* "Then we got CAPTAIN RICK'S RADIO STATION" (21:16): the
+  Captain's own channel stands FIRST in the lineup under his
+  name, built from his own material in the house library —
+  his claim-free generated music tracks (the audio-artifacts
+  shelf: 11 tracks stand there; a 4-track starter rotation
+  rides in the package so the download stays small, the full
+  shelf named in station/channel.json) and his own recordings
+  (Sonny's First Words, from the house library). Labeled
+  honestly as his channel wherever it stands.
+* "His own station uses Essence to play" (21:16): Captain
+  Rick's Radio Station plays through the ESSENCE PLAYER, the
+  same player as every station in the Radio — stated on the
+  station's own screen, in the README, and in the listing.
+
+TERMS (the Captain's word)
+--------------------------
+$0.99, once. Install her on your browser for 99 cents. BUY IT
+ONCE — IT'S YOURS. Updates free and automatic, for life. The
+Essence Browser add-on form rides in the package (optional);
+the Essence Browser herself is NOT updated or changed by this
+program. Under the AARPOTECH Attribution License (LICENSE.txt).
+
+COMPILE
+-------
+All 5 Python files (core, updater, package maker, installer,
+uninstaller) compile clean under the bench Python 3.14.11.
+The panel's own script passes node --check. One panel bug was
+found by the drive test and fixed before shipping: the
+rotation index for track 0 read as -1 (0 || -1), so the
+Captain's station would have replayed track 1 forever instead
+of advancing; the index is now taken as the number it is.
+
+LIVE VERIFICATION — THE REAL DIRECTORY (Dec 24, 02:19–02:31 UTC)
+----------------------------------------------------------------
+Directory stats, read live: 70,651 stations, 88 broken, 235
+countries, 636 languages, 12,473 tags.
+Home locals (the core, live): Lansing's own 6 stand first —
+WORK-LP 105.3 "Peace Community Media" (Lansing), WKAR Jazz,
+WKAR Classical, WKAR 90.5, WKAR AM 870 NewsTalk, WKAR Radio
+Reading Service (all East Lansing) — with 252 more Michigan
+stations behind them (258 in the directory, hide-broken on).
+The world's most-loved (the directory's own votes): Christmas
+FM Non-stop! (Finland, 819), Radio Armisa (Italy, 805),
+Anon.FM (Russia, 786), Classic Vinyl HD (New York, 274).
+Country road: Japan answers (Retro-Ko Radio, Tokyo, first).
+Kind road: jazz answers from the top of the directory's count.
+
+STREAM PROOF — 9 STREAMS, 4 CONTINENTS, CHECKED LIVE
+----------------------------------------------------
+A ranged read against each stream, minutes apart from the
+directory pull — every one answered with audio:
+  WKAR 90.5 (East Lansing, MI)      HTTP 200 audio/mpeg
+  WORK-LP 105.3 (Lansing, MI)       HTTP 302 -> Live365's own
+                                    stream road (their redirect;
+                                    the player follows it)
+  Impact 89FM (East Lansing, MI)    HTTP 200 audio/mpeg
+  Classic Vinyl HD (New York, US)   HTTP 200 audio/mpeg
+  Radio Paradise (California, EU relay) HTTP 206 audio/aac
+  Christmas FM (Finland)            HTTP 206 audio/aac
+  Anon.FM (Moscow, Russia)          HTTP 200 audio/mpeg
+  Retro-Ko Radio (Tokyo, Japan)     HTTP 206 audio/mpeg
+  SomaFM Groove Salad (San Francisco) HTTP 200 audio/mpeg
+9 of 9 answered; 8 of 9 with audio in hand on the first read,
+the 9th (WORK-LP) by its station's own redirect road.
+
+PANEL DRIVE TEST — EVERY CONTROL, BOTH HANDS
+--------------------------------------------
+The shipped panel driven in the house jsdom harness, its
+network stubbed with the directory's LIVE responses recorded
+minutes earlier (Michigan's 258 stations, 30 countries, 30
+kinds, the top-25), its media and Web Audio stubbed at the
+platform line:
+  37 controls driven, mouse-way and touch-way mixed —
+  ALL PASS, no window errors.
+  Locals at open: 21 station rows rendered with no tap at all
+  (6 of the town's own + 15 of the state) — the automatic
+  locals road, proven in the panel itself.
+  The Captain's station: PLAY THE STATION puts track 1 in the
+  Essence player with his channel named on the face; the
+  player's own 'ended' advances the rotation to track 2;
+  track 5 (Sonny's First Words) plays by its own button.
+  A local station plays its own stream address, with the
+  face reading "The stream is the station's own."
+  Device-place road: granted (stub) -> the place lands with
+  its "by your device's place" label. Hand-set place: lands
+  with its "set by your own hand" label.
+  World: countries and kinds load; name, country, and kind
+  searches and the most-loved list all render rows.
+  Music Services: 8 doors stand, Spotify first, each an
+  official road opening in its own house (target _blank).
+  Player: STOP clears her; PLAY with nothing loaded walks to
+  the locals; the volume slider drives the player; the SOUND
+  switch turns OFF and back ON.
+Harness limits, stated plain: jsdom has no real audio, no real
+network, and no geolocation — those three were stubbed at the
+platform line and are proven live separately (streams above,
+directory above). The device-place DENIED road is carried in
+the panel's own words ("Your device kept its place to itself —
+that's its right") and was not machine-driven.
+
+UPDATE SYSTEM — BENCH PROOF
+---------------------------
+Two test packages made with make_update_package.py:
+  Package 1 (Bench Proof, 1 file): APPLIED — the file landed
+    checksum-verified; shelf.json recorded it with its zip
+    SHA-256 (d82fcc72…) and the time (2026-12-24 02:24 UTC);
+    the package was consumed and staging purged.
+  Package 2 (payload byte changed after checksums were made):
+    REFUSED — "checksum mismatch: VERSION.txt — not applied";
+    the package was moved to updates/refused/ unapplied, and
+    the bench copy's VERSION.txt still reads stamp 1.
+  Staging left behind after both runs: none.
+The house check ran first in both runs and said plainly what
+it found (at bench time the program's private repo did not
+exist yet — the check reported the shut shelf in its own
+words and the incoming packages still applied).
+
+INSTALL / UNINSTALL — BENCH PROOF
+---------------------------------
+install.py placed all 24 program files into a clean folder,
+checksum-verified every copy (the manifest re-verified
+independently, 24/24). uninstall.py removed exactly the
+install record — 26 removals (24 files + manifest + install
+report) — and the install folder itself, empty, was removed.
+Nothing else was touched.
+
+THE ADD-ON
+----------
+addon/ carries the Radio in the Essence Browser's own add-on
+pattern (a named tile carrying the door it opens). The add-on
+panel is the shipped panel with the Captain's tracks read from
+the program's own station/ folder — one copy of his music,
+two doors into it. Optional means optional: the owner adds
+her by choice and removes her the same way; nothing installs
+itself, and the Essence Browser herself is untouched by it.
+
+SOUND
+-----
+Every button clicks through the Web Audio engine behind the
+SOUND switch — ON by default; any first tap anywhere unlocks
+the phone's engine (the platform's rule) and the proof tone
+answers, so ON means heard. Tones are only ever scheduled on
+a running engine. SOUND-DRIVERS.txt is her manifest.

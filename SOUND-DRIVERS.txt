@@ -1,0 +1,38 @@
+WORLDWIDE ESSENCE RADIO — SOUND-DRIVER MANIFEST
+================================================
+What her sound stands on, per platform — the fleet doctrine:
+official channels only, every driver named with what it drives.
+Her drivers are also held BY LINK in the fleet's Driver Link
+Library (fleet-driver-link-library-dec23.txt); this manifest is
+her own copy of the sound entries she stands on.
+
+THE SOUND SHE MAKES HERSELF
+---------------------------
+* Button clicks and the proof tone: the Web Audio road
+  (window.AudioContext / webkitAudioContext) — the platform's own
+  audio engine, in every phone browser. No file, no download:
+  tones are synthesized on the device's own engine, scheduled
+  only on a running context, behind the SOUND switch (ON by
+  default; the first human touch unlocks the engine — the
+  platform's rule, stated on her face).
+* The stations and the Captain's channel: the platform's own
+  media road (the HTML audio element) inside the Essence player
+  window — MP3 and AAC streams play on iPhone Safari and Android
+  Chrome alike. HLS (.m3u8) streams play natively on iPhone /
+  Safari; on browsers without native HLS the station row is
+  labeled "HLS — plays on iPhone/Safari" and the rest of the
+  Radio works in full. No dead ends dressed as working ones.
+
+PER PLATFORM
+------------
+* iPhone / iOS Safari (including older): Web Audio + native
+  media, Apple's own channels — the phone's Settings road is the
+  driver channel; nothing to install.
+* Android Chrome: Web Audio + native media, the device maker's
+  own channels.
+* Windows / Linux (the Python core): the core makes no sound of
+  its own — she prints the station and its stream address; the
+  owner's own player speaks. Stated plainly, never dressed up.
+
+No sound driver is fetched at run time. The roads above are the
+devices' own, and the Radio rides them as they stand.
