@@ -42,6 +42,8 @@ FILES = [
     "updates/refused/README.txt",
     "addon/essence-radio-addon.html",
     "addon/ADDON-README.txt",
+    "invite-SAMPLE.cookie",
+    "COOKIE-CONSENT.txt",
     "README.txt",
     "SOUND-DRIVERS.txt",
     "LICENSE.txt",

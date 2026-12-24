@@ -18,6 +18,21 @@ the same pattern as the ISS button.
 The standalone phone program stands on its own without the
 browser — the add-on is the same Radio, one more door into her.
 
+HER FORM — THE CAPTAIN'S BUTTON LAW (the Essence way)
+-----------------------------------------------------
+That has to be a button — and all the buttons are SMALL, and
+every button carries a DIRECTORY on it. In the Essence Browser
+she stands as one small button in the tile row below, and
+inside her own face her rooms are reached the same way: a tidy
+bar of small directory buttons — the search directory, the
+locals directory, the world directory, the old-time directory,
+the music doors directory — each button opening its own
+directory, and each directory a LIST: one row per station, a
+small tile (the station's own mark) with her description
+beside it, one tap to play. The radio controls themselves —
+the knob, the volume, the scan — stay hand-sized for play;
+the directory buttons are the small ones.
+
 WHAT RIDES IN THIS FOLDER
 -------------------------
   essence-radio-addon.html   the Radio panel, add-on edition

@@ -14,20 +14,47 @@ $0.99
 
 DESCRIPTION
 -----------
-Essence has her own radio now — and she will take you to any
-station on Earth.
+Essence has her own radio now — ONE COMBINED PROGRAM: the
+radio, the search, the local scan, the antenna drivers, the
+volume, the tuning knob, the auto search, the next-station
+scan, AM + FM, and the Old Time Radio room, all in a single
+body — and she will take you to any station on Earth.
 
 WORLDWIDE ESSENCE RADIO reads the free, open Radio Browser
 community directory — more than 70,000 stations worldwide, no
 key, reached by link — and takes you to the station you pick:
 
+* SEARCH IS HER FRONT DOOR. By station name, by town or
+  place, by kind — every result with its place and its stream
+  state, one tap to play. Every station in the directory is
+  free to hear, and searching her costs nothing.
 * YOUR LOCALS FIRST, AUTOMATICALLY. The moment she opens, she
   stands ready on your local stations — no setup, no hunting.
   Let your device say where home is (she asks the platform way),
   or name your town. Your locals stand first; the whole world
   stands behind them.
-* SEARCH THE WORLD by station name, by country, by town, by
-  kind of music — then pick, and listen.
+* AM + FM. The band stands by her dial; the local scan covers
+  both bands; a search can be banded. Where a listing names
+  its band, she prints it; where it doesn't, she doesn't
+  guess it.
+* HER OWN CONTROLS, ON HER FACE. A real VOLUME with its level
+  shown — every station plays at your hand, not the station's.
+  A TUNING KNOB you turn (drag it in a circle) to walk the
+  stations, the station under the needle named as you turn.
+  AUTO SEARCH, which sweeps the shelf — locals first, then
+  the world — and builds the found list herself. And SCAN,
+  the seek: one tap hunts to the next station.
+* THE LOCAL SCAN, ANTENNA DRIVERS ABOARD. One tap stands up
+  all your locals and names its road — the place road, or a
+  named add-on tuner antenna (the RTL-SDR class, declared in
+  her driver manifest) whose driver comes by link,
+  automatically. No tuner answering is said plainly; she never
+  claims the phone heard radio it did not.
+* OLD TIME RADIO. The stories radio used to tell — a room of
+  her own. The directory's old-time stations to LISTEN to, in
+  the player, on your own machine; and a DOWNLOAD door out to
+  the Internet Archive's golden-age collection — at the
+  source, on the source's terms. Nothing re-hosted.
 * THE ESSENCE PLAYER. Every station plays in our own player —
   the house player machinery. Essence takes you to the station;
   the stream itself stays the station's own, and she says so
@@ -46,11 +73,20 @@ Big plain controls. Sound on every button. A finger or a mouse
 Safari, including older, and Android Chrome), and the Python
 core runs on Windows and Linux.
 
+A free cookie rides in the package — the Captain's gift, an
+open invitation, offered never forced (see COOKIE-CONSENT.txt
+in the download).
+
 BUY IT ONCE — IT'S YOURS. $0.99, once. No expiry, no rental,
 no renewal. Updates are free and automatic, for life. Install
 her on your browser as the Essence Browser add-on (aboard the
 package, optional, your choice), or run the standalone panel —
 same Radio, two doors.
+
+FCC COMPLIANT — she is RECEIVE-ONLY. She transmits nothing,
+broadcasts nothing, and re-hosts nothing; she plays the
+stations' own published streams by link — every station is
+heard on its own license, through its own door.
 
 She claims nothing she cannot show: the directory is the
 community's, the streams are the stations', the Captain's
@@ -60,9 +96,11 @@ By AARPOTECH, under the AARPOTECH Attribution License.
 
 WHAT YOU GET
 ------------
-The full program (worldwide-essence-radio.zip): the Radio core
-in readable Python (standard library only), the panel, the
-Captain's station with his starter rotation aboard, the
-automatic updater, the house installer and uninstaller, the
-optional Essence Browser add-on form, the license, and the
-papers.
+The full combined program (worldwide-essence-radio.zip): the
+Radio core in readable Python (standard library only), the
+panel with her controls, the local scan and antenna driver
+manifest, the Old Time Radio room, the Captain's station with
+his starter rotation aboard, the automatic updater, the house
+installer and uninstaller, the optional Essence Browser add-on
+form, the free cookie with its consent gate, the license, and
+the papers.

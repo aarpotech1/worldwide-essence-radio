@@ -14,8 +14,38 @@ Lifetime ownership. No expiry, no rental term, no renewal, ever.
 Updates are FREE and AUTOMATIC, for life (see UPDATES below).
 Under the AARPOTECH Attribution License (LICENSE.txt).
 
+THE STAMP — FCC COMPLIANT
+-------------------------
+She is RECEIVE-ONLY. She transmits nothing, broadcasts
+nothing, and re-hosts nothing; she plays the stations' own
+published streams by link — every station she carries is
+heard on its own license, through its own door. That posture
+is her compliance, and it stands on her face (the About
+window) as it stands here.
+
+ONE COMBINED PROGRAM
+--------------------
+She stands whole in one body: the radio, the search, the local
+scan, the antenna drivers, the volume, the tuning knob, the auto
+search, the next-station scan, AM + FM, and the Old Time Radio
+room — all of it in a single program, one package, one install.
+Not a patchwork of pieces. (Update Package 1, December 2026.)
+
 WHAT SHE DOES
 -------------
+* SEARCH IS HER FRONT DOOR: the first button on her face. She
+  searches the free directory three ways — by station name, by
+  town or place, and by kind (the country shelf and the world's
+  most-loved stand behind them) — and every result stands with
+  its place and its stream state (the directory's own last
+  check, printed plainly), one tap to play. Every station here
+  is free to hear: the directory is a free shelf, and searching
+  her costs nothing. The town road is her own work: the
+  directory keeps no town index that answers, so she places the
+  town on the map (OpenStreetMap's free geocoder, by link) and
+  reads the directory's own listings two ways — stations whose
+  listed coordinates stand in or around the town, and stations
+  filed under the town's own name.
 * YOUR LOCALS, AUTOMATICALLY: the moment she opens, she stands
   ready on the listener's own local stations first — no setup,
   no hunting. As shipped she stands on the Captain's home ground
@@ -24,11 +54,67 @@ WHAT SHE DOES
   asks the platform way — the browser asks the listener first,
   and the face says exactly that), or name a town by hand. The
   world stands behind the locals, always.
+  TRAVEL WITH HER — THE PLACE LAW: everywhere you go you can
+  put in a different ZIP code and it'll change to that ZIP
+  code — even the town, state, and the country. The locals
+  road takes a place from the listener's hand (a ZIP by the
+  free ZIP book, Zippopotam.us, by link; or a typed town,
+  state, or country) and the whole local shelf re-stands for
+  that place, with the place's name printed on the shelf. The
+  device's own place stands as the default; the typed place
+  overrides it; and going home again is one tap back to your
+  own ground.
 * THE WHOLE WORLD: 70,000+ stations in the Radio Browser
-  community directory (free, no key, reached BY LINK), searchable
-  by station name, by country, by town, and by kind — plus the
+  community directory (free, no key, reached BY LINK) — plus the
   directory's own most-loved list. Pick a station and she plays
   the station's own stream, in the ESSENCE PLAYER (below).
+* SHE IS AN AM + FM RADIO: the band stands on her face by the
+  dial; the local scan covers AM and FM both; and a search can
+  be banded (AM only / FM only / both). Where a station's own
+  listing names its band, she prints it; where it doesn't, she
+  doesn't guess it.
+* HER CONTROLS, ON HER FACE: the VOLUME — big, touch-first (the
+  mouse drives her too), wired to the player's actual gain, its
+  level shown; every station plays at the listener's hand, not
+  the station's. The TUNING KNOB — drag it in a circle and the
+  station under the needle is named as you turn; settle, and
+  she plays. AUTO SEARCH — one tap sweeps the shelf (locals
+  first, then the world) and builds the found-stations list
+  herself. And SCAN — the seek: one tap hunts to the next
+  station and stops there; tap again for the next.
+* THE LOCAL SCAN NAMES ITS ROAD: one tap stands up ALL the
+  local stations for the listener's place. A scan hears by the
+  PLACE ROAD (the directory, by your place) or by the ANTENNA
+  ROAD, when an add-on tuner antenna plugged into the device —
+  the RTL-SDR class, declared in her driver manifest
+  (SOUND-DRIVERS.txt) — answers and names itself; its driver
+  is fetched BY LINK, automatically (the Captain's
+  automatic-dongle law). When no tuner answers, the scan says
+  so plainly and falls back to the place road, labeled. She
+  never claims the phone heard radio it did not.
+  HER ANTENNA POSTURE, PRECISELY: her built-in road is the
+  TELEPHONE'S OWN ANTENNA; she carries drivers for A FEW
+  antennas — the named few in her manifest, no more. Any
+  other dongle or antenna that'll work with your phone may
+  work with her — that is THIRD-PARTY ground: install your
+  own antenna at your own risk; it is there for you to
+  study; and this program makes no promise over third-party
+  hardware, and says so in plain words (SOUND-DRIVERS.txt
+  carries the full posture).
+* OLD TIME RADIO: her own room — the stories radio used to
+  tell, free to hear. The directory's old-time stations (the
+  old-time, OTR, and radio-drama shelves, merged) stand there
+  as LISTEN doors — searchable like everything else, playing
+  in the Essence player, on the listener's own machine, in
+  their own set. A DOWNLOAD door goes out BY LINK to the
+  Internet Archive's own old-time radio collection: the
+  golden-age shows at the source, downloaded by the listener
+  themselves, from the source, on the source's terms (free or
+  not free is the source's shelf, not ours). The room's face
+  labels which doors listen and which doors download. Nothing
+  of the Archive's is stored, carried, or re-hosted here. The
+  room is part of her station shelf — the bench goes through
+  it with the rest.
 * THE ESSENCE PLAYER: every station plays in OUR OWN player —
   the house player machinery, the player window on her face.
   Essence takes you to the station; the stream itself is the
@@ -56,9 +142,24 @@ HER FACE
 --------
 Essence's own branding — she is the Essence face of the house.
 Windows and menus, per the house law: an INDEX (her medallion,
-the player window, the SOUND switch) and every room on its own
-screen — the Captain's station, your locals, the world search,
-the Music Services shelf, and the about screen. Big plain
+the player window with her controls — volume, tuning knob, auto
+search, and the seek scan — the SOUND switch) and every room on
+its own screen — SEARCH FREE RADIO standing first as her front
+door, then the Captain's station, your locals with the local
+scan, the Old Time Radio room, the Music Services shelf, and
+the about screen.
+Her form follows the Captain's BUTTON LAW — the Essence way:
+everything is reached by a BUTTON, the buttons are SMALL (a
+tidy small-button directory bar, not big tiles), and every
+button carries a DIRECTORY on it — the search directory, the
+locals directory, the world directory, the old-time directory,
+the music doors directory, each opening its own directory. The
+radio controls themselves stay hand-sized for play; the
+directory buttons are the small ones. And her directories
+stand in the LIST FORM: one row per station — a small tile,
+the station's own mark by link, with her description beside
+it (name, place, kind, band where the listing names it) — one
+tap on a row plays her in the Essence player. Big plain
 controls a finger cannot miss. Sound for EVERY button, behind
 its switch — ON by default, and the first tap anywhere unlocks
 the phone's audio, so a switch that says ON means sound heard.
@@ -96,18 +197,27 @@ WHAT'S IN THE PACKAGE
   updates/incoming/            where update packages land
   updates/refused/             refused packages sit here, unapplied
   addon/                       the Essence Browser add-on form (optional)
+  invite-SAMPLE.cookie         the free cookie (see below)
+  COOKIE-CONSENT.txt           the cookie's consent gate
   README.txt                   this file
-  SOUND-DRIVERS.txt            the sound-driver manifest
+  SOUND-DRIVERS.txt            the driver manifest — sound + antenna
   LICENSE.txt                  the AARPOTECH Attribution License
   LISTING.txt                  the store listing copy
   MARKETING.txt                the launch post copy
   BUILD-NOTES.txt              how she was built and proven
+
+THE FREE COOKIE
+---------------
+A free cookie rides in every package from this house — the Captain's gift, an open invitation. It is offered, never forced: ACCEPT ALL COOKIES takes it, REJECT ALL COOKIES leaves it. See COOKIE-CONSENT.txt.
 
 RUNNING HER
 -----------
   python3 worldwide_essence_radio.py            home locals, as shipped
   python3 worldwide_essence_radio.py locals Michigan Lansing
   python3 worldwide_essence_radio.py search WKAR
+  python3 worldwide_essence_radio.py place Nashville
+  python3 worldwide_essence_radio.py scan
+  python3 worldwide_essence_radio.py otr
   python3 worldwide_essence_radio.py country Japan
   python3 worldwide_essence_radio.py kind jazz
   python3 worldwide_essence_radio.py top

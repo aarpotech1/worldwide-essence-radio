@@ -174,3 +174,200 @@ SOUND switch — ON by default; any first tap anywhere unlocks
 the phone's engine (the platform's rule) and the proof tone
 answers, so ON means heard. Tones are only ever scheduled on
 a running engine. SOUND-DRIVERS.txt is her manifest.
+
+=================================================================
+UPDATE PACKAGE 1 — THE COMBINED BUILD (Dec 24, 2026)
+=================================================================
+The Captain's combine order: "Put all those drivers and all
+that and combine it into one program." This package lands the
+WHOLE combined Radio as one program — the radio, the search,
+the local scan, the antenna drivers, the volume, the tuning
+knob, the auto search, the next-station scan, AM + FM, the Old
+Time Radio room, the cookie — not a patchwork of pieces. Her
+add-on tile remains the door in; the program stands whole.
+
+WHAT LANDED, STEER BY STEER
+---------------------------
+* SEARCH IS HER FRONT DOOR (the Captain: "Include all the
+  stations, all the radios that are free — and have it search
+  for free radio stations"): the first directory button opens
+  SEARCH FREE RADIO — by station name, by town or place, by
+  kind (country + most-loved behind them). Every result stands
+  with place + stream state (the directory's own last check)
+  and one tap plays her. The search window's face says it:
+  "Every station here is free to hear."
+* THE TOWN ROAD IS HER OWN WORK: the directory's by-town
+  endpoint does not answer on any mirror (404, proven from
+  this bench), and her listings carry no town field — so she
+  places the town on the map (OpenStreetMap Nominatim, free,
+  by link) and reads the region pool two ways: stations whose
+  listed coordinates stand within 40 km, and stations filed
+  under the town's own name (name or tags). Two bugs found and
+  fixed on this road: the geocoder's language parameter
+  (accept-language, not the other book's word) and its
+  province field for Japan.
+* THE LOCAL SCAN + ANTENNA ROADS ("It should scan all the
+  local stations with the antenna on your phone — and the
+  antenna that you can add on"): SCAN FOR LOCAL STATIONS
+  stands up ALL the locals and NAMES ITS ROAD on its face —
+  PLACE ROAD, or a named ANTENNA ROAD when an add-on tuner
+  (RTL-SDR class) answers through the platform's own device
+  roads; its driver is fetched BY LINK automatically (the
+  automatic-dongle law). No tuner answering is said plainly;
+  she never claims the phone heard radio it did not.
+* ANTENNA DRIVERS IN HER OWN MANIFEST ("Throw in antenna
+  drivers"): SOUND-DRIVERS.txt now carries the antenna
+  entries BY LINK from the fleet Driver Link Library —
+  ANT-03 (Geolocation), ANT-04 (librtlsdr, GPL v2), ANT-05
+  (RTL-SDR center), DGL-01 (dongle + WinUSB/Zadig) — named
+  with their licenses.
+* HER ANTENNA POSTURE, PRECISE ("It uses your telephone's
+  antenna, and it has drivers for a few — install your own
+  antenna at your own risk. That's third party, for you to
+  study, but it works with any dongle or antenna that'll work
+  with your phone"): written on the scan window and in the
+  manifest, plain — built-in road = the telephone's own
+  antenna; drivers for A FEW; third-party ground at the
+  owner's own risk; no promise over third-party hardware.
+* VOLUME ON THE RADIO ("it's gotta have a volume on it"):
+  a big slider on the player's face, wired to the player's
+  actual gain, its level shown as a percentage at her hand.
+* HER CONTROLS ("It's gotta have a knob to search the
+  stations, and it's gotta have an auto search. And a scan
+  to look for next station"): the TUNING KNOB — a real rotary
+  knob; drag it in a circle (finger or mouse, one pointer
+  road), the station under the needle is named as you turn,
+  and she plays when it settles. AUTO SEARCH — one tap sweeps
+  locals first, then the world's most-loved, and builds the
+  tuning shelf herself. SCAN — the seek: tap, next station;
+  tap, next.
+* AM + FM ("It's gotta be AM FM capable"): the band stands
+  by the dial (AM · FM); the local scan covers both bands
+  (WKAR AM 870 stands in the home locals beside the FM shelf);
+  search can be banded (AM only / FM only / both). A band is
+  printed only where a station's own listing names it — in
+  her name or her tags; where it doesn't, she doesn't guess.
+* THE BUTTON LAW ("That has to be a button — make all the
+  buttons small. And that way they all have directories on
+  the buttons"): her rooms are reached by a tidy bar of SMALL
+  directory buttons — SEARCH DIRECTORY, the Captain's station,
+  LOCALS DIRECTORY, OLD-TIME DIRECTORY, MUSIC DOORS
+  DIRECTORY, ABOUT — each opening its own directory. The
+  radio controls stay hand-sized; the directory buttons are
+  the small ones. Named in the README and ADDON-README: small
+  buttons, a directory on every button — the Essence way.
+* THE LIST FORM ("I want a list instead of a top with small
+  tiles — a list with small tiles and descriptions"): every
+  directory lists one row per station — a SMALL TILE (the
+  station's own mark, her favicon, by link; a letter tile
+  stands when no mark is listed or answers) with her
+  DESCRIPTION beside it: name, place, kind, band where named,
+  stream state. One tap on a row plays her.
+* THE PLACE LAW ("Everywhere you go you can put in a
+  different zip code and it'll change to that zip code —
+  even the town, state, and the country"): the locals road
+  takes a ZIP CODE (the free ZIP book, Zippopotam.us, by
+  link — 48842 stands the shelf on Holt, Michigan), or a
+  typed town / state / country, and the whole shelf re-stands
+  for that place with its name printed on the shelf ("LOCALS
+  OF …"). The device's place is the default; the typed place
+  overrides; GO HOME is one tap back to the listener's own
+  ground.
+* WKAR MSU PINNED ("WKAR MSU — look it up, get the file,
+  make the link"): three DIRECT LINKS pinned with the Lansing
+  locals, labeled "WKAR — Michigan State University, East
+  Lansing," band and service named on each row — WKAR 90.5 FM
+  (mozart.wkar.msu.edu/wkar-fm-mp3), WKAR AM 870 NewsTalk
+  (wkar.streamguys1.com/wkarnewstalk-web), WKAR Radio Reading
+  Service (wkar.streamguys1.com/wkarrrs-web.aac) — WKAR's own
+  published stream addresses, as the rows say. All three
+  verified from this bench: HTTP 200 with audio (mpeg, aac,
+  aac).
+* THE STAMP ("FCC COMPLIANT"): on her About window and in
+  her papers, with its substance printed under it — she is
+  RECEIVE-ONLY: transmits nothing, broadcasts nothing,
+  re-hosts nothing; every station is heard on its own
+  license, through its own door.
+* OLD TIME RADIO ("GET THE OLD TIME STORIES"): her own room
+  — the directory's old-time shelf (the "old time radio,"
+  "otr," and "radio drama" tags merged: 148 stations at
+  proof time) as LISTEN doors, searchable in the room; and a
+  DOWNLOAD door BY LINK to the Internet Archive's old-time
+  radio collection (archive.org/details/oldtimeradio) — the
+  source's own download area, the source's terms; the room's
+  face labels which doors listen and which doors download.
+  Nothing re-hosted; listening is local, on the listener's
+  own machine. The room is part of her station shelf — the
+  bench goes through it with the rest.
+* THE FREE COOKIE: invite-SAMPLE.cookie rides in the package
+  byte-for-byte from the fund's materials (copied by filename,
+  never opened; MD5 15fa2345…), with COOKIE-CONSENT.txt at
+  its door and the consent line in the README — the same form
+  as the house's other programs tonight. Offered, never
+  forced: ACCEPT ALL takes it, REJECT ALL leaves it.
+
+COMPILE
+-------
+All 5 Python files compile clean under the bench Python
+3.14.11 (the core grew scan, place, zip, and otr). Both panel
+scripts (panel + add-on mirror) pass node --check. The add-on
+stands as the shipped panel with exactly its two standing
+differences (title + ../station/ track paths).
+
+LIVE PROOF — THE REAL DIRECTORY (Dec 24, 02:31–02:52 UTC)
+----------------------------------------------------------
+Name search "SomaFM": 126 found. Town searches: Lansing 9
+(WORK-LP right here; the WKAR family filed under the town's
+name), Nashville 26, Tokyo 4 (Retro-Ko 9 km away). Kind
+searches: jazz a full pull (1000+), faith 8. Local scan
+(home): PLACE ROAD named; Lansing's own 6 stand first, 258
+in the Michigan pool. Old-time shelf: 148 stations merged.
+ZIP 48842: Holt, Michigan — the shelf re-stood for Holt.
+Streams checked with the core's own check: 8 of 8 answered
+with audio — SomaFM Groove Salad, WORK-LP, WKAR Jazz, WKAR
+90.5 (pin), iRockNashville, Retro-Ko (Tokyo), Christmas FM
+(jazz shelf), Classic Vinyl HD (old-time shelf) — plus the
+two remaining WKAR pins (AM 870, Reading Service), 200 aac
+each: 11 of 11 in all.
+
+PANEL DRIVE TEST — THE COMBINED BUILD
+-------------------------------------
+The shipped panel driven in the house jsdom harness, network
+stubbed with the directory's LIVE responses recorded minutes
+earlier (Michigan 258, Tennessee 232, SomaFM 126, jazz 1000,
+the old-time tags, the top 25, countries, kinds, the
+Nashville geocode, the 48842 ZIP book), media + Web Audio
+stubbed at the platform line:
+  41 checks, ALL PASS, no window errors.
+  Search: name (126 counted), town (Nashville rows carry
+  their distances), kind (1000+ said honestly), banding (AM
+  keeps WKAR AM 870, drops the FM sisters).
+  Local scan: PLACE ROAD fallback printed, no-tuner said
+  plainly, locals stood up, AM/FM named counts printed.
+  Controls: volume drives the player's gain with its level
+  shown; the knob drag walks the needle and the settle plays;
+  AUTO SEARCH builds the shelf (>55 rows, locals first); SCAN
+  seeks to the next station twice running; one tap on a row
+  plays her.
+  Form: directory rows are a list with small tiles carrying
+  the stations' own marks; the place law (ZIP -> Holt, typed
+  Nashville, one tap home to Lansing); WKAR pins stand and
+  the AM pin plays its published address; the About window
+  carries FCC COMPLIANT / RECEIVE-ONLY; the old-time shelf
+  stands and searches; the Captain's station plays; the
+  SOUND switch turns both ways.
+Harness limits, stated plain: jsdom has no real audio, no
+real network, no geolocation, and no USB — the tuner road is
+proven to its fallback line here and stands ready for a
+tuner that answers on a real device.
+
+INSTALL / UNINSTALL — COMBINED BUILD
+------------------------------------
+install.py placed all 26 program files (the 24 of the first
+build + invite-SAMPLE.cookie + COOKIE-CONSENT.txt) into a
+clean folder, checksum-verified every copy; the installed
+copy's own checks ran there (search 126, the scan naming
+her road, the old-time shelf 148, the pinned WKAR links in
+her locals). uninstall.py removed exactly the install record
+— 28 removals (26 files + manifest + install report) — and
+the empty folder. Nothing else was touched.
