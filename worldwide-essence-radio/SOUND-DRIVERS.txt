@@ -1,0 +1,101 @@
+WORLDWIDE ESSENCE RADIO — DRIVER MANIFEST (SOUND + ANTENNA)
+============================================================
+What her sound and her scan stand on, per platform — the fleet
+doctrine: official channels only, every driver named with what
+it drives. Her drivers are also held BY LINK in the fleet's
+Driver Link Library (fleet-driver-link-library-dec23.txt); this
+manifest is her own copy of the entries she stands on — the
+sound entries first, then the ANTENNA DRIVERS the Captain
+ordered thrown in: the scan road's hardware, declared in her
+own papers, not borrowed silently.
+
+THE SOUND SHE MAKES HERSELF
+---------------------------
+* Button clicks and the proof tone: the Web Audio road
+  (window.AudioContext / webkitAudioContext) — the platform's own
+  audio engine, in every phone browser. No file, no download:
+  tones are synthesized on the device's own engine, scheduled
+  only on a running context, behind the SOUND switch (ON by
+  default; the first human touch unlocks the engine — the
+  platform's rule, stated on her face).
+* The stations and the Captain's channel: the platform's own
+  media road (the HTML audio element) inside the Essence player
+  window — MP3 and AAC streams play on iPhone Safari and Android
+  Chrome alike. HLS (.m3u8) streams play natively on iPhone /
+  Safari; on browsers without native HLS the station row is
+  labeled "HLS — plays on iPhone/Safari" and the rest of the
+  Radio works in full. No dead ends dressed as working ones.
+
+PER PLATFORM
+------------
+* iPhone / iOS Safari (including older): Web Audio + native
+  media, Apple's own channels — the phone's Settings road is the
+  driver channel; nothing to install.
+* Android Chrome: Web Audio + native media, the device maker's
+  own channels.
+* Windows / Linux (the Python core): the core makes no sound of
+  its own — she prints the station and its stream address; the
+  owner's own player speaks. Stated plainly, never dressed up.
+
+No sound driver is fetched at run time. The roads above are the
+devices' own, and the Radio rides them as they stand.
+
+ANTENNA DRIVERS — THE SCAN'S HARDWARE, DECLARED
+-----------------------------------------------
+Entered BY LINK from the fleet Driver Link Library, the same
+entries the fleet stands on, named here with their licenses:
+
+* ANT-03 — W3C Geolocation API. Drives: the phone's own
+  position — the place antenna her locals and her town road
+  stand on. Platform built-in; W3C royalty-free open standard.
+  Center: W3C (Technical Reports index, "Geolocation API").
+* ANT-04 — librtlsdr (Osmocom rtl-sdr driver library). Drives:
+  RTL2832U SDR dongles — the add-on tuner antenna class the
+  LOCAL SCAN is built ready for. Center: the Osmocom project.
+  Link: https://github.com/osmocom/rtl-sdr
+  License: GNU GPL v2 (open source).
+* ANT-05 — RTL-SDR official center (guides & V3/V4 drivers).
+  Drives: RTL-SDR Blog dongles, incl. the V4 custom driver.
+  Center: RTL-SDR.com.
+  Links: https://www.rtl-sdr.com/tag/guide/
+         https://www.rtl-sdr.com/tag/driver/
+  License: drivers & guides from the maker; librtlsdr
+  itself GPL.
+* DGL-01 — RTL-SDR dongle (RTL2832U class) + WinUSB driver
+  install. Center: RTL-SDR.com (hardware & drivers) + Akeo
+  (Zadig — https://zadig.akeo.ie/ — installs the generic
+  WinUSB driver on Windows).
+  License: Zadig GPL v3 (open source); librtlsdr GPL v2.
+  THE HARDWARE IS THE USER'S TO BUY FROM THIRD PARTIES —
+  AARPOTECH sells no hardware. Nothing about a dongle is
+  ever dressed up as built into a phone.
+
+THE BANDS, PLAINLY: the dongle class is specified for BOTH
+bands — FM in its native tuning range, AM (medium wave) by
+the maker's HF road (direct-sampling / up-converter, per
+model, per the maker's own guides at ANT-05). Per the
+Captain's automatic-dongle law, a tuner that plugs in gets
+its driver BY LINK, automatically — this manifest is where
+the links live.
+
+THE HONESTY LINE: a phone's built-in parts include no
+broadcast tuner a browser may read, and this Radio never
+claims otherwise. The scan names its road on its face:
+PLACE ROAD (the directory, by your place), or a named
+ANTENNA ROAD when a tuner answers.
+
+HER ANTENNA POSTURE, PRECISELY (the Captain's words): it
+uses your telephone's antenna, and it has drivers for a
+few — install your own antenna at your own risk. That's
+third party, for you to study, but it works with any
+dongle or antenna that'll work with your phone.
+Written out plain:
+* Her built-in road is the TELEPHONE'S OWN ANTENNA.
+* She carries drivers for A FEW antennas — the named few
+  in this manifest (ANT-03, ANT-04, ANT-05, DGL-01), no
+  more claimed than stand here.
+* Any other dongle or antenna that works with your phone
+  may work with her. That is THIRD-PARTY ground: install
+  at your own risk; it is there for you to study. This
+  program makes no promise over third-party hardware, and
+  says so in plain words.

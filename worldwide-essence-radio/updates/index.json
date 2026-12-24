@@ -1,0 +1,13 @@
+{
+  "program": "worldwide-essence-radio",
+  "note": "The house update index. Each update ships as its own package, listed here in the order it applies. Packages are free, for life.",
+  "packages": [
+    {
+      "package": 1,
+      "name": "The Combined Build \u2014 search front door, local scan, controls, AM+FM, Old Time Radio, the cookie",
+      "file": "update-1-combined-build.zip",
+      "sha256": "8fe85a23e0b8a3f72e07f119925a38da29d383e8f06f0d020f1ac18aaff5b0a0",
+      "issued": "2026-12-24 02:50 UTC"
+    }
+  ]
+}
