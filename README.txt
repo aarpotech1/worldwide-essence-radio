@@ -216,6 +216,8 @@ WHAT'S IN THE PACKAGE
   make_update_package.py       the house update-package maker
   install.py / uninstall.py    the house installer and uninstaller
   essence-radio-panel.html     her face — the panel
+  worldwide-essence-radio-tuned.html
+                               Super-Tuned Edition of her face (optional)
   station/channel.json         the Captain's channel manifest
   station/tracks/              his starter rotation, aboard
   updates/index.json           the house update index (shelf record)
@@ -255,6 +257,12 @@ RUNNING HER
 
 Or open essence-radio-panel.html — she stands ready on your
 locals the moment she opens.
+
+Or open worldwide-essence-radio-tuned.html — the Super-Tuned
+Edition: 5-mirror Radio Browser failover, live worldwide search,
+Lansing local-first with pinned WKAR streams, favorites, recently
+played, a sleep timer, and a stream health indicator. Same credit:
+"Worldwide Essence Radio, by AARPOTECH".
 
 UPDATES — FREE, AUTOMATIC, FOR LIFE
 -----------------------------------

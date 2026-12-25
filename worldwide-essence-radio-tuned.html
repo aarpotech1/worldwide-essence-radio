@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Worldwide Essence Radio — Super-Tuned Edition — by AARPOTECH</title>
+<!--
+  Worldwide Essence Radio, by AARPOTECH
+  Super-Tuned Edition. A derivative of essence-radio-panel.html, distributed under
+  the AARPOTECH Attribution License (LICENSE.txt in this folder). The credit
+  "Worldwide Essence Radio, by AARPOTECH" rides on this work permanently.
+-->
+<style>
+  :root{
+    --blue:#1a73e8; --blue2:#4285f4; --deep:#0b2a5b; --gold:#f5c542;
+    --ink:#10233f; --paper:#f4f8ff; --card:#ffffff; --line:#c9dbf5;
+    --good:#188038; --bad:#c5221f; --warn:#b06000; --muted:#47617f;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{margin:0; padding:0; background:var(--deep); color:var(--ink);
+    font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  #app{max-width:1180px; margin:0 auto; min-height:100vh; background:var(--paper); display:flex; flex-direction:column;}
+  header{background:linear-gradient(160deg,var(--deep),var(--blue)); color:#fff; padding:16px 18px 12px; text-align:center;}
+  h1{font-size:24px; margin:0; letter-spacing:.5px;}
+  .sub{font-size:13px; opacity:.92; margin:4px 0 0;}
+  #player{background:var(--card); border-bottom:3px solid var(--gold); padding:12px 16px 14px; position:sticky; top:0; z-index:5;
+    box-shadow:0 4px 14px rgba(11,42,91,.12);}
+  .nprow{display:flex; gap:12px; align-items:center;}
+  .npinfo{flex:1 1 auto; min-width:0;}
+  #np-name{font-size:18px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  #np-place{font-size:13px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  #health{display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:800; margin-top:4px;
+    border-radius:999px; padding:3px 10px; background:#e8eefb; color:var(--muted);}
+  #health .dot{width:9px; height:9px; border-radius:50%; background:#9aa9bf;}
+  #health.live{background:#e6f4ea; color:var(--good);} #health.live .dot{background:var(--good);}
+  #health.buffering,#health.connecting{background:#fef7e0; color:var(--warn);} #health.buffering .dot,#health.connecting .dot{background:var(--gold); animation:pulse 1s infinite;}
+  #health.error{background:#fce8e6; color:var(--bad);} #health.error .dot{background:var(--bad);}
+  @keyframes pulse{50%{opacity:.3;}}
+  #viz{width:160px; height:46px; flex:0 0 auto; background:#0b2a5b; border-radius:8px;}
+  .prow{display:flex; gap:8px; align-items:center; margin-top:10px; flex-wrap:wrap;}
+  .pbtn{border:none; border-radius:12px; cursor:pointer; font-weight:900; font-size:15px; min-height:46px; padding:0 16px;}
+  #btn-play{background:var(--blue); color:#fff;}
+  #btn-stop{background:#e8eefb; color:var(--ink);}
+  #btn-prev,#btn-next{background:#e8eefb; color:var(--ink);}
+  #btn-fav{background:#fff7dc; color:var(--deep); border:2px solid var(--gold);}
+  #btn-fav.on{background:var(--gold);}
+  .volrow{display:flex; gap:10px; align-items:center; margin-top:8px; flex-wrap:wrap;}
+  .volrow label{font-size:13px; font-weight:900;}
+  input[type=range]{flex:1 1 140px; height:40px; min-width:120px;}
+  #vol-level{font-size:14px; font-weight:900; min-width:46px;}
+  select,input[type=text],input[type=search]{background:#fff; color:var(--ink); border:2px solid var(--line); border-radius:10px;
+    padding:10px 12px; font-size:15px; font-family:inherit; min-height:44px;}
+  #sleep-left{font-size:13px; font-weight:800; color:var(--deep);}
+  #viz-note{font-size:11px; color:#7a90ad; margin-top:4px;}
+  nav.tabs{display:flex; gap:6px; overflow-x:auto; padding:10px 12px 0; background:var(--paper);}
+  nav.tabs button{flex:0 0 auto; border:2px solid var(--line); background:#fff; color:var(--ink); border-radius:999px;
+    padding:9px 14px; font-weight:800; font-size:14px; cursor:pointer; min-height:42px;}
+  nav.tabs button.on{background:var(--deep); color:#fff; border-color:var(--deep);}
+  main{flex:1 1 auto; padding:12px 14px 24px;}
+  .screen{display:none;} .screen.live{display:block;}
+  h2{font-size:19px; margin:6px 0 8px;}
+  .note{font-size:13px; color:var(--muted); line-height:1.45;}
+  .grid{display:grid; grid-template-columns:minmax(0,1fr); gap:8px;}
+  .searchgrid{display:grid; grid-template-columns:1fr; gap:8px; margin-bottom:10px;}
+  .searchgrid .f{display:flex; flex-direction:column; gap:4px; min-width:0;}
+  .searchgrid input,.searchgrid select{width:100%; min-width:0;}
+  .searchgrid label{font-size:12px; font-weight:800; color:var(--muted);}
+  .chips{display:flex; gap:6px; flex-wrap:wrap; margin:6px 0 10px;}
+  .chip{font-size:13px; padding:7px 12px; border-radius:999px; border:2px solid var(--line); background:#fff; cursor:pointer; font-weight:700; color:var(--ink);}
+  .chip:hover{border-color:var(--blue);}
+  .go{border:none; border-radius:12px; background:var(--blue); color:#fff; font-weight:900; padding:0 16px; min-height:44px; cursor:pointer;}
+  .go.alt{background:var(--deep);}
+  .st{display:flex; min-width:0; gap:10px; align-items:center; background:var(--card); border:2px solid var(--line); border-radius:12px; padding:8px 10px; margin:0 0 8px;}
+  .st.playing{border-color:var(--gold); box-shadow:0 0 0 2px rgba(245,197,66,.35);}
+  .markwrap{position:relative; width:40px; height:40px; flex:0 0 auto; border-radius:8px; background:#e8eefb; display:flex; align-items:center; justify-content:center; overflow:hidden;}
+  .markletter{font-weight:900; color:var(--deep);}
+  .mark{position:absolute; inset:0; width:100%; height:100%; object-fit:contain; background:#fff;}
+  .info{flex:1 1 auto; min-width:0;}
+  .nm{font-weight:800; font-size:15px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .pl{font-size:12px; color:var(--muted); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .tag{font-size:10px; font-weight:800; border:1px solid var(--line); border-radius:6px; padding:1px 5px; margin-left:4px; color:var(--deep);}
+  .acts{display:flex; gap:6px; flex:0 0 auto;}
+  .play{border:none; border-radius:10px; background:var(--blue); color:#fff; font-weight:900; min-height:40px; padding:0 12px; cursor:pointer;}
+  .star{border:2px solid var(--gold); border-radius:10px; background:#fff; min-width:40px; min-height:40px; cursor:pointer; font-size:18px;}
+  .star.on{background:var(--gold);}
+  .toolbar{display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:8px;}
+  footer{padding:14px; text-align:center; font-size:12px; color:#dbe7fb; background:var(--deep);}
+  #app > footer{color:var(--muted); background:transparent; border-top:1px solid var(--line);}
+  .fine{font-size:11px; color:var(--muted); line-height:1.5;}
+  @media (min-width:760px){
+    .searchgrid{grid-template-columns:repeat(4,minmax(0,1fr)) auto;}
+    .grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+    h1{font-size:28px;}
+    #viz{width:220px;}
+  }
+  @media (max-width:480px){ #viz{width:96px; height:40px;} #np-name{font-size:16px;} }
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>WORLDWIDE ESSENCE RADIO</h1>
+    <p class="sub">Super-Tuned Edition · Essence will take you to whatever station you like · by AARPOTECH</p>
+  </header>
+
+  <section id="player" aria-label="Essence player">
+    <div class="nprow">
+      <div class="npinfo">
+        <div id="np-name">Nothing playing</div>
+        <div id="np-place">Your local stations are standing ready below.</div>
+        <div id="health" class="idle"><span class="dot"></span><span id="health-text">Idle</span></div>
+      </div>
+      <canvas id="viz" width="220" height="46" aria-label="Audio level visualizer"></canvas>
+    </div>
+    <div class="prow">
+      <button class="pbtn" id="btn-prev" title="Previous station on the shelf">⏮</button>
+      <button class="pbtn" id="btn-play">▶ PLAY</button>
+      <button class="pbtn" id="btn-stop">■ STOP</button>
+      <button class="pbtn" id="btn-next" title="Next station on the shelf">⏭</button>
+      <button class="pbtn" id="btn-fav" title="Save this station to Favorites">☆ FAVORITE</button>
+    </div>
+    <div class="volrow">
+      <label for="vol">VOLUME</label>
+      <input type="range" id="vol" min="0" max="100" value="80">
+      <span id="vol-level">80%</span>
+      <label for="sleep">SLEEP</label>
+      <select id="sleep" aria-label="Sleep timer">
+        <option value="0">Off</option>
+        <option value="15">15 min</option>
+        <option value="30">30 min</option>
+        <option value="45">45 min</option>
+        <option value="60">60 min</option>
+        <option value="90">90 min</option>
+      </select>
+      <span id="sleep-left"></span>
+    </div>
+    <div id="viz-note">Level bars follow playback.</div>
+  </section>
+
+  <nav class="tabs" aria-label="Directories">
+    <button data-go="local" class="on">📍 LOCALS</button>
+    <button data-go="search">🔍 SEARCH</button>
+    <button data-go="favs">★ FAVORITES</button>
+    <button data-go="recent">🕘 RECENT</button>
+    <button data-go="captain">★ CAPTAIN RICK'S STATION</button>
+    <button data-go="about">ABOUT</button>
+  </nav>
+
+  <main>
+    <section class="screen live" id="scr-local">
+      <h2>Your Local Stations</h2>
+      <p class="note" id="local-place-line">Home ground: Lansing / Holt, Michigan — the Captain's ground, as shipped.</p>
+      <div class="toolbar">
+        <button class="go" id="btn-device-place">USE MY DEVICE'S PLACE</button>
+        <button class="go alt" id="btn-home-place">BACK TO LANSING</button>
+      </div>
+      <div class="searchgrid">
+        <div class="f"><label for="in-zip">ZIP code (US)</label><input type="text" id="in-zip" placeholder="e.g. 48842" inputmode="numeric"></div>
+        <div class="f"><label for="sel-local-country">Country</label><select id="sel-local-country"><option value="">Loading countries…</option></select></div>
+        <div class="f"><label for="in-local-state">State / region</label><input type="text" id="in-local-state" placeholder="e.g. Michigan"></div>
+        <div class="f"><label for="in-city">Town / city</label><input type="text" id="in-city" placeholder="e.g. Lansing"></div>
+        <div class="f"><label>&nbsp;</label><button class="go" id="btn-set-place">STAND HERE</button></div>
+      </div>
+      <div class="toolbar"><button class="go alt" id="btn-zip">STAND ON THIS ZIP</button><span class="note" id="mirror-line"></span></div>
+      <div id="local-list"><p class="note">Asking the directory…</p></div>
+    </section>
+
+    <section class="screen" id="scr-search">
+      <h2>Search the World</h2>
+      <p class="note">Instant worldwide search across the free Radio Browser community directory, by station name, country, genre/tag, and language. Results update as you type.</p>
+      <div class="searchgrid">
+        <div class="f"><label for="in-name">Station name</label><input type="search" id="in-name" placeholder="e.g. jazz, WKAR, BBC" autocomplete="off"></div>
+        <div class="f"><label for="sel-country">Country</label><select id="sel-country"><option value="">Any country</option></select></div>
+        <div class="f"><label for="in-tag">Genre / tag</label><input type="search" id="in-tag" placeholder="e.g. news, classical" autocomplete="off"></div>
+        <div class="f"><label for="sel-lang">Language</label><select id="sel-lang"><option value="">Any language</option></select></div>
+        <div class="f"><label for="sel-sort">Sort</label><select id="sel-sort"><option value="votes">Most voted</option><option value="clickcount">Most played</option><option value="name">Name A–Z</option><option value="bitrate">Bitrate</option></select></div>
+      </div>
+      <div class="chips" id="tag-chips"></div>
+      <div class="toolbar">
+        <label class="note"><input type="checkbox" id="hide-broken" checked> Hide stations the directory last found quiet</label>
+        <button class="go" id="btn-top">WORLD'S MOST-LOVED</button>
+        <button class="go alt" id="btn-more" style="display:none">SHOW MORE</button>
+      </div>
+      <div id="world-list"><p class="note">Type a name, or pick a country, genre, or language.</p></div>
+    </section>
+
+    <section class="screen" id="scr-favs">
+      <h2>Favorites &amp; Presets</h2>
+      <p class="note">Saved on this device only (localStorage). Tap the star on any station, or FAVORITE while it plays.</p>
+      <div class="toolbar"><button class="go alt" id="btn-clear-favs">CLEAR FAVORITES</button></div>
+      <div id="fav-list"></div>
+    </section>
+
+    <section class="screen" id="scr-recent">
+      <h2>Recently Played</h2>
+      <p class="note">The last 40 stations you played, kept on this device only.</p>
+      <div class="toolbar"><button class="go alt" id="btn-clear-recent">CLEAR HISTORY</button></div>
+      <div id="recent-list"></div>
+    </section>
+
+    <section class="screen" id="scr-captain">
+      <h2>★ Captain Rick's Radio Station</h2>
+      <p class="note">The Captain's own channel: his claim-free generated music and his own recordings, played through the Essence player. Open this page from its folder so the station/tracks files sit beside it.</p>
+      <div id="captain-list"></div>
+    </section>
+
+    <section class="screen" id="scr-about">
+      <h2>About this Radio</h2>
+      <p><b>Worldwide Essence Radio, by AARPOTECH</b> — Super-Tuned Edition.</p>
+      <p class="note">"Essence has to have her own radio. You can pick up any station anywhere, any local station. Just pick up and listen to Essence — Essence will take you to whatever station you like." — the Captain, December 23, 2026</p>
+      <p class="note"><b>What's new in the Super-Tuned Edition:</b> multi-mirror Radio Browser lookup with automatic failover and timeouts; instant search by name, country, genre/tag, and language; local-first discovery by device place, ZIP, or country/state/town picker; Favorites/Presets and Recently Played saved on your device; a sleep timer with fade-out; a live level visualizer with a graceful fallback; a stream health indicator; previous/next tuning across the current shelf; and a responsive layout for phone and desktop.</p>
+      <p class="note"><b>Credits:</b> Radio Browser (radio-browser.info), the free community station directory, reached by link. WKAR — Michigan State University — pinned hometown streams, played by link from WKAR's own servers. Place lookups: Zippopotam.us and BigDataCloud reverse geocoding, by link. The stations' streams are the stations' own.</p>
+      <p class="note"><b>Privacy:</b> favorites, history, and your chosen place stay in this browser. Searches go only to the station directory and the place lookups named above.</p>
+      <p class="fine">FCC NOTICE — RECEIVE-ONLY SOFTWARE. This program is software only. It contains no radio transmitter and no radio receiver, it emits no radio-frequency energy, and it is not a radio frequency device under 47 CFR 2.801 or 47 CFR Part 15; no FCC equipment authorization is required for this software, none is held for it, and AARPOTECH claims no FCC certification, approval, or endorsement for it. The program reads data published for the public and plays, by link, the streams that licensed stations publish for the public, over your own device's internet connection; the stations — not this program — hold the FCC licenses for their transmissions. This software is not designed or marketed to receive cellular telephone frequencies, and it must not be used to intercept private communications (47 CFR 15.9 and 15.121; 18 U.S.C. 2511; 47 U.S.C. 605).</p>
+      <p class="fine">Under the AARPOTECH Attribution License (LICENSE.txt): any use, copy, modification, or derivative of this work must carry the credit, visibly and unaltered: "Worldwide Essence Radio, by AARPOTECH".</p>
+    </section>
+  </main>
+
+  <footer>Worldwide Essence Radio, by AARPOTECH — Lansing, Michigan, est. 2002.<br>
+  Directory: Radio Browser (radio-browser.info), a free community directory.</footer>
+</div>
+<audio id="essence-player" preload="none"></audio>
+<script>
+"use strict";
+/* WORLDWIDE ESSENCE RADIO — Super-Tuned Edition. No libraries. */
+var MIRRORS = ["https://de1.api.radio-browser.info","https://de2.api.radio-browser.info",
+               "https://at1.api.radio-browser.info","https://fi1.api.radio-browser.info",
+               "https://all.api.radio-browser.info"];
+var mirrorGood = 0, mirrorName = "";
+var HOME = {city:"Lansing", also:["East Lansing","Holt"], region:"Michigan", country:"United States"};
+var place = loadJSON("wer_place", null) || {city:HOME.city, also:HOME.also.slice(), region:HOME.region, country:HOME.country};
+var CHANNEL = [
+  {file:"station/tracks/house-track-1.mp3", title:"House Track No. 1", kind:"The Captain's claim-free generated music"},
+  {file:"station/tracks/house-track-2.mp3", title:"House Track No. 2", kind:"The Captain's claim-free generated music"},
+  {file:"station/tracks/house-track-3.mp3", title:"House Track No. 3", kind:"The Captain's claim-free generated music"},
+  {file:"station/tracks/house-track-4.mp3", title:"House Track No. 4", kind:"The Captain's claim-free generated music"},
+  {file:"station/tracks/sonny-first-words.mp3", title:"Sonny's First Words", kind:"A house recording, from the Captain's library"}
+];
+var WKAR_PINS = [
+  {name:"WKAR 90.5 FM", state:"East Lansing", country:"United States", codec:"MP3", bitrate:128, lastcheckok:1,
+   url_resolved:"http://mozart.wkar.msu.edu/wkar-fm-mp3", stationuuid:"wkar-pin-fm", tags:"public radio,npr,fm"},
+  {name:"WKAR AM 870 NewsTalk", state:"East Lansing", country:"United States", codec:"AAC", lastcheckok:1,
+   url_resolved:"https://wkar.streamguys1.com/wkarnewstalk-web", stationuuid:"wkar-pin-am", tags:"news,talk,npr,am"},
+  {name:"WKAR Radio Reading Service", state:"East Lansing", country:"United States", codec:"AAC", lastcheckok:1,
+   url_resolved:"https://wkar.streamguys1.com/wkarrrs-web.aac", stationuuid:"wkar-pin-rrs", tags:"radio reading service,npr"}
+];
+var QUICK_TAGS = ["news","talk","jazz","classical","rock","pop","country","oldies","blues","hip hop","electronic","latin","christian","sports","public radio"];
+
+var $ = function(id){ return document.getElementById(id); };
+function loadJSON(k, d){ try{ var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } }
+function saveJSON(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function keyOf(s){ return s.stationuuid || s.url_resolved || s.url || s.name; }
+
+/* ---------- directory with mirror failover + timeouts ---------- */
+function fetchDir(path, done, fail){
+  var order = [];
+  for(var k=0;k<MIRRORS.length;k++) order.push((mirrorGood + k) % MIRRORS.length);
+  var n = 0;
+  (function next(){
+    if(n >= order.length){ if(fail) fail(); return; }
+    var idx = order[n++], url = MIRRORS[idx] + path;
+    var ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+    var timer = setTimeout(function(){ if(ctrl) ctrl.abort(); }, 7000);
+    fetch(url, ctrl ? {signal:ctrl.signal} : {}).then(function(r){
+      if(!r.ok) throw new Error("http " + r.status);
+      return r.json();
+    }).then(function(j){
+      clearTimeout(timer);
+      mirrorGood = idx; mirrorName = MIRRORS[idx].replace("https://","").replace(".api.radio-browser.info","");
+      var ml = $("mirror-line"); if(ml) ml.textContent = "Directory mirror in use: " + mirrorName;
+      done(j);
+    }).catch(function(){ clearTimeout(timer); next(); });
+  })();
+}
+
+/* ---------- station rows ---------- */
+var favs = loadJSON("wer_favs", []);
+var recent = loadJSON("wer_recent", []);
+function isFav(s){ var k = keyOf(s); return favs.some(function(f){ return keyOf(f) === k; }); }
+function bandOf(s){
+  var nm = s.name || "", tags = (s.tags || "").toLowerCase().split(",");
+  for(var i=0;i<tags.length;i++){ var t = tags[i].trim(); if(t === "am") return "AM"; }
+  if(/\bAM\b/.test(nm)) return "AM";
+  for(var j=0;j<tags.length;j++){ if(tags[j].trim() === "fm") return "FM"; }
+  if(/\bFM\b/.test(nm) || /\b\d{2,3}\.\d\b/.test(nm)) return "FM";
+  return "";
+}
+function stationRow(s){
+  var pl = [s.state, s.country].filter(Boolean).join(", ");
+  var meta = [s.codec || "", s.bitrate ? s.bitrate + "k" : "", s.language || ""].filter(Boolean).join(" · ");
+  var tags = "";
+  var band = bandOf(s); if(band) tags += ' <span class="tag">' + band + '</span>';
+  if(/m3u8/i.test(s.url_resolved || s.url || "")) tags += ' <span class="tag">HLS</span>';
+  var st = "";
+  if(s.lastcheckok === 1) st = ' · <span style="color:var(--good);font-weight:700">answered at last check ✓</span>';
+  else if(s.lastcheckok === 0) st = ' · <span style="color:var(--bad);font-weight:700">quiet at last check</span>';
+  var letter = ((s.name || "?").trim().charAt(0) || "?").toUpperCase();
+  var mark = '<span class="markwrap"><span class="markletter">' + esc(letter) + '</span>' +
+    (s.favicon && /^https:/i.test(s.favicon) ? '<img class="mark" src="' + esc(s.favicon) + '" alt="" loading="lazy" onerror="this.remove()">' : "") + '</span>';
+  var playing = now.station && keyOf(now.station) === keyOf(s) ? " playing" : "";
+  return '<div class="st' + playing + '">' + mark + '<div class="info"><div class="nm">' + esc(s.name) + tags + '</div>' +
+    '<div class="pl">' + esc(pl) + (pl && meta ? " · " : "") + esc(meta) + st + '</div></div>' +
+    '<div class="acts"><button class="star' + (isFav(s) ? " on" : "") + '" data-key="' + esc(keyOf(s)) + '" aria-label="Favorite">' + (isFav(s) ? "★" : "☆") + '</button>' +
+    '<button class="play" data-key="' + esc(keyOf(s)) + '">▶ PLAY</button></div></div>';
+}
+var known = {}; // key -> station, for buttons
+function remember(list){ list.forEach(function(s){ known[keyOf(s)] = s; }); }
+function renderStations(box, list, emptyMsg, label, shelfName){
+  remember(list);
+  if(!list.length){ box.innerHTML = '<p class="note">' + esc(emptyMsg) + '</p>'; return; }
+  var html = label ? '<p class="note"><b>' + esc(label) + " — " + list.length + " station" + (list.length === 1 ? "" : "s") + '</b></p>' : "";
+  html += '<div class="grid">' + list.map(stationRow).join("") + '</div>';
+  box.innerHTML = html;
+  box.setAttribute("data-shelf", shelfName || "");
+  wireRows(box, list);
+}
+function wireRows(box, list){
+  var plays = box.querySelectorAll(".play");
+  for(var i=0;i<plays.length;i++) plays[i].addEventListener("click", function(){
+    var s = known[this.getAttribute("data-key")]; if(!s) return;
+    shelf = list.slice(); shelfIdx = list.indexOf(s);
+    playStation(s);
+  });
+  var stars = box.querySelectorAll(".star");
+  for(var j=0;j<stars.length;j++) stars[j].addEventListener("click", function(){
+    var s = known[this.getAttribute("data-key")]; if(s) toggleFav(s);
+  });
+}
+function refreshStars(){
+  var stars = document.querySelectorAll(".star");
+  for(var i=0;i<stars.length;i++){
+    var s = known[stars[i].getAttribute("data-key")] ; if(!s) continue;
+    var on = isFav(s); stars[i].className = "star" + (on ? " on" : ""); stars[i].textContent = on ? "★" : "☆";
+  }
+  var playingKey = now.station ? keyOf(now.station) : null;
+  var rows = document.querySelectorAll(".st");
+  for(var r=0;r<rows.length;r++){
+    var b = rows[r].querySelector(".play"); if(!b) continue;
+    rows[r].className = "st" + (b.getAttribute("data-key") === playingKey ? " playing" : "");
+  }
+  updateFavButton();
+}
+
+/* ---------- favorites & recent ---------- */
+function slim(s){ return {name:s.name, state:s.state, country:s.country, url_resolved:s.url_resolved || s.url, url:s.url,
+  stationuuid:s.stationuuid, codec:s.codec, bitrate:s.bitrate, tags:s.tags, language:s.language, favicon:s.favicon, lastcheckok:s.lastcheckok, file:s.file}; }
+function toggleFav(s){
+  var k = keyOf(s), i = favs.findIndex(function(f){ return keyOf(f) === k; });
+  if(i >= 0) favs.splice(i, 1); else favs.unshift(slim(s));
+  saveJSON("wer_favs", favs); refreshStars(); renderFavs();
+}
+function updateFavButton(){
+  var b = $("btn-fav"), s = now.station;
+  var on = s && isFav(s);
+  b.className = "pbtn" + (on ? " on" : ""); b.textContent = on ? "★ FAVORITED" : "☆ FAVORITE";
+}
+function renderFavs(){ renderStations($("fav-list"), favs, "No favorites yet. Tap ☆ on any station to keep it here.", "YOUR PRESETS", "favs"); }
+function addRecent(s){
+  var k = keyOf(s);
+  recent = recent.filter(function(r){ return keyOf(r) !== k; });
+  recent.unshift(slim(s)); recent = recent.slice(0, 40);
+  saveJSON("wer_recent", recent); renderRecent();
+}
+function renderRecent(){ renderStations($("recent-list"), recent, "Nothing played yet.", "RECENTLY PLAYED", "recent"); }
+$("btn-clear-favs").addEventListener("click", function(){ favs = []; saveJSON("wer_favs", favs); refreshStars(); renderFavs(); });
+$("btn-clear-recent").addEventListener("click", function(){ recent = []; saveJSON("wer_recent", recent); renderRecent(); });
+$("btn-fav").addEventListener("click", function(){ if(now.station) toggleFav(now.station); });
+
+/* ---------- player, health, visualizer ---------- */
+var player = $("essence-player");
+var now = {station:null, mode:"idle"};
+var shelf = [], shelfIdx = -1;
+var userVol = 0.8;
+function setHealth(state, text){
+  var h = $("health"); h.className = state; $("health-text").textContent = text;
+}
+function setNP(name, pl){ $("np-name").textContent = name; $("np-place").textContent = pl || ""; }
+
+var actx = null, analyser = null, srcNode = null, freq = null, vizMode = "idle";
+function setupAnalyser(){
+  /* Only same-origin audio (the Captain's own tracks) is routed through Web Audio.
+     Cross-origin station streams usually send no CORS header; routing them would
+     silence playback, so they get the graceful playback-pulse fallback instead. */
+  try{
+    if(!actx){ var AC = window.AudioContext || window.webkitAudioContext; if(AC) actx = new AC(); }
+    if(actx && !srcNode){
+      srcNode = actx.createMediaElementSource(player);
+      analyser = actx.createAnalyser(); analyser.fftSize = 64;
+      srcNode.connect(analyser); analyser.connect(actx.destination);
+      freq = new Uint8Array(analyser.frequencyBinCount);
+    }
+    if(actx && actx.state === "suspended") actx.resume();
+  }catch(e){ analyser = null; }
+}
+function sameOrigin(url){
+  try{ return new URL(url, location.href).origin === location.origin; }catch(e){ return false; }
+}
+var viz = $("viz"), vg = viz.getContext("2d"), t0 = 0;
+function drawViz(ts){
+  var w = viz.width, h = viz.height, bars = 24, gap = 2, bw = (w - gap*(bars-1)) / bars;
+  vg.clearRect(0,0,w,h);
+  var playing = !player.paused && now.mode !== "idle";
+  var vals = [];
+  if(playing && vizMode === "analyser" && analyser){
+    analyser.getByteFrequencyData(freq);
+    for(var i=0;i<bars;i++) vals.push(freq[Math.floor(i * freq.length / bars)] / 255);
+  } else if(playing){
+    t0 = ts / 1000;
+    for(var j=0;j<bars;j++){
+      var v = 0.35 + 0.25*Math.sin(t0*3 + j*0.55) + 0.15*Math.sin(t0*7.3 + j*1.7) + 0.1*Math.sin(t0*11 + j);
+      vals.push(Math.max(0.06, Math.min(1, v)) * (player.readyState >= 3 ? 1 : 0.35) * userVol);
+    }
+  } else { for(var z=0; z<bars; z++) vals.push(0.04); }
+  for(var b=0;b<bars;b++){
+    var bh = Math.max(2, vals[b] * (h - 4));
+    vg.fillStyle = vals[b] > 0.8 ? "#f5c542" : "#6fb1ff";
+    vg.fillRect(b*(bw+gap), h - bh, bw, bh);
+  }
+  requestAnimationFrame(drawViz);
+}
+requestAnimationFrame(drawViz);
+
+function playStation(s){
+  var url = s.file || s.url_resolved || s.url;
+  if(!url){ setHealth("error", "This listing has no stream address."); return; }
+  now = {station:s, mode: s.file ? "captain" : "station"};
+  var local = sameOrigin(url);
+  if(local){ setupAnalyser(); vizMode = analyser ? "analyser" : "pulse"; }
+  else { vizMode = "pulse"; }
+  $("viz-note").textContent = vizMode === "analyser" ? "Live audio level from this track." :
+    "Level bars show a playback pulse — this station's stream does not share its audio data with the page (no CORS), so the true level cannot be read.";
+  player.src = url;
+  player.volume = userVol;
+  setNP(s.name, [s.state, s.country].filter(Boolean).join(", ") || s.kind || "");
+  setHealth("connecting", "Connecting to the station…");
+  $("btn-play").textContent = "▶ PLAYING";
+  var p = player.play();
+  if(p && p.catch) p.catch(function(err){
+    if(err && err.name === "NotAllowedError") setHealth("connecting", "Tap PLAY to start — the browser waits for your touch.");
+    else setHealth("error", "The stream did not start. Try another station.");
+  });
+  if(s.stationuuid && !/^wkar-pin/.test(s.stationuuid)) fetchDir("/json/url/" + encodeURIComponent(s.stationuuid), function(){}, function(){});
+  addRecent(s);
+  refreshStars();
+}
+function stopPlay(){
+  player.pause();
+  try{ player.removeAttribute("src"); player.load(); }catch(e){}
+  now = {station:null, mode:"idle"};
+  setNP("Nothing playing", "Pick a station — your locals are standing ready.");
+  setHealth("idle", "Stopped");
+  $("btn-play").textContent = "▶ PLAY";
+  refreshStars();
+}
+player.addEventListener("playing", function(){ if(now.mode !== "idle") setHealth("live", "Live — stream playing"); });
+player.addEventListener("waiting", function(){ if(now.mode !== "idle") setHealth("buffering", "Buffering…"); });
+player.addEventListener("stalled", function(){ if(now.mode !== "idle") setHealth("buffering", "Stream stalled — waiting for the station"); });
+player.addEventListener("error", function(){ if(now.mode !== "idle"){ setHealth("error", "Stream error — the station's road, not the Radio's. Try another."); $("btn-play").textContent = "▶ PLAY"; } });
+player.addEventListener("pause", function(){ if(now.mode !== "idle" && !player.ended && $("health").className === "live") setHealth("idle", "Paused"); });
+player.addEventListener("ended", function(){
+  if(now.mode === "captain"){ step(1); }
+  else if(now.mode !== "idle") setHealth("idle", "Stream ended");
+});
+$("btn-play").addEventListener("click", function(){
+  if(now.station){ if(player.paused){ var p = player.play(); if(p && p.catch) p.catch(function(){}); } }
+  else if(shelf.length) playStation(shelf[0]);
+  else go("local");
+});
+$("btn-stop").addEventListener("click", stopPlay);
+$("vol").addEventListener("input", function(){ userVol = this.value / 100; player.volume = userVol; $("vol-level").textContent = this.value + "%"; });
+function step(d){
+  if(!shelf.length) return;
+  shelfIdx = ((shelfIdx + d) % shelf.length + shelf.length) % shelf.length;
+  playStation(shelf[shelfIdx]);
+}
+$("btn-prev").addEventListener("click", function(){ step(-1); });
+$("btn-next").addEventListener("click", function(){ step(1); });
+
+/* ---------- sleep timer ---------- */
+var sleepEnd = 0, sleepTick = null, sleepFadeFrom = null;
+$("sleep").addEventListener("change", function(){
+  var m = parseInt(this.value, 10);
+  clearInterval(sleepTick); sleepTick = null; sleepEnd = 0;
+  if(sleepFadeFrom !== null){ player.volume = userVol; sleepFadeFrom = null; }
+  if(!m){ $("sleep-left").textContent = ""; return; }
+  sleepEnd = Date.now() + m * 60000;
+  sleepTick = setInterval(tickSleep, 1000); tickSleep();
+});
+function tickSleep(){
+  var left = sleepEnd - Date.now();
+  if(left <= 0){
+    clearInterval(sleepTick); sleepTick = null; sleepEnd = 0;
+    player.volume = userVol; sleepFadeFrom = null;
+    stopPlay(); $("sleep").value = "0"; $("sleep-left").textContent = "Sleep timer finished — good night.";
+    return;
+  }
+  if(left <= 20000){ player.volume = Math.max(0, userVol * left / 20000); }
+  var mm = Math.floor(left / 60000), ss = Math.floor((left % 60000) / 1000);
+  $("sleep-left").textContent = "Sleep in " + mm + ":" + (ss < 10 ? "0" : "") + ss;
+}
+
+/* ---------- screens ---------- */
+function go(name){
+  var screens = document.querySelectorAll(".screen");
+  for(var i=0;i<screens.length;i++) screens[i].className = "screen";
+  $("scr-" + name).className = "screen live";
+  var tabs = document.querySelectorAll("nav.tabs button");
+  for(var j=0;j<tabs.length;j++) tabs[j].className = tabs[j].getAttribute("data-go") === name ? "on" : "";
+}
+var tabs = document.querySelectorAll("nav.tabs button");
+for(var t=0;t<tabs.length;t++) tabs[t].addEventListener("click", function(){ go(this.getAttribute("data-go")); });
+
+/* ---------- locals ---------- */
+function isUS(c){ return /united states|usa|^us$/i.test(c || ""); }
+function localsPath(){
+  var base = "?hidebroken=true&order=votes&reverse=true&limit=300";
+  if(isUS(place.country) && place.region) return "/json/stations/search?countrycode=US&state=" + encodeURIComponent(place.region) + "&hidebroken=true&order=votes&reverse=true&limit=300";
+  if(place.country) return "/json/stations/bycountry/" + encodeURIComponent(place.country) + base;
+  return "/json/stations/topvote/60";
+}
+function wkarHome(){ return place.region === "Michigan" && /^(lansing|east lansing|holt)$/i.test(place.city || ""); }
+function localsQuery(){
+  $("local-place-line").textContent = "Standing on: " + [place.city, place.region, place.country].filter(Boolean).join(", ");
+  $("local-list").innerHTML = '<p class="note">Asking the directory for your locals…</p>';
+  saveJSON("wer_place", place);
+  fetchDir(localsPath(), function(all){
+    var toks = [place.city].concat(place.also || []).filter(Boolean).map(function(x){ return x.toLowerCase(); });
+    var own = [], rest = [];
+    all.forEach(function(s){
+      var hay = ((s.name || "") + " " + (s.state || "")).toLowerCase();
+      (toks.some(function(tk){ return hay.indexOf(tk) >= 0; }) ? own : rest).push(s);
+    });
+    var list = (wkarHome() ? WKAR_PINS.slice() : []).concat(own, rest).slice(0, 120);
+    // de-dup pins against directory copies by stream url
+    var seen = {}; list = list.filter(function(s){ var u = s.url_resolved || s.url; if(seen[u]) return false; seen[u] = 1; return true; });
+    renderStations($("local-list"), list, "No local stations came back for this place. Try the country, or search the world.",
+      "LOCALS OF " + [place.city, place.region].filter(Boolean).join(" · ").toUpperCase(), "local");
+    if(!shelf.length){ shelf = list.slice(); shelfIdx = -1; }
+  }, function(){
+    var list = wkarHome() ? WKAR_PINS.slice() : [];
+    renderStations($("local-list"), list, "The station directory did not answer on any mirror just now. Check your connection and try again.", "PINNED LOCALS", "local");
+  });
+}
+function setPlace(city, region, country, also){
+  place = {city:city || "", also:also || [], region:region || "", country:country || ""};
+  shelf = []; localsQuery();
+}
+$("btn-home-place").addEventListener("click", function(){ setPlace(HOME.city, HOME.region, HOME.country, HOME.also.slice()); });
+$("btn-set-place").addEventListener("click", function(){
+  var c = $("sel-local-country").value, st = $("in-local-state").value.trim(), city = $("in-city").value.trim();
+  if(!c && !st && !city) return;
+  setPlace(city || st || c, st, c || place.country, []);
+});
+$("btn-zip").addEventListener("click", function(){
+  var zip = $("in-zip").value.trim(); if(!/^\d{5}$/.test(zip)){ $("local-place-line").textContent = "Enter a 5-digit US ZIP code."; return; }
+  $("local-place-line").textContent = "Looking up ZIP " + zip + "…";
+  fetch("https://api.zippopotam.us/us/" + zip).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(j){
+    var p = j.places && j.places[0]; if(!p) throw 0;
+    setPlace(p["place name"], p["state"], "United States", []);
+  }).catch(function(){ $("local-place-line").textContent = "That ZIP did not answer. Name the town or state instead."; });
+});
+$("btn-device-place").addEventListener("click", function(){
+  if(!navigator.geolocation){ $("local-place-line").textContent = "This device does not offer its place. Use the picker instead."; return; }
+  $("local-place-line").textContent = "Asking your device where you are — your browser will ask you first.";
+  navigator.geolocation.getCurrentPosition(function(pos){
+    fetch("https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=" + pos.coords.latitude + "&longitude=" + pos.coords.longitude + "&localityLanguage=en")
+      .then(function(r){ return r.json(); }).then(function(j){
+        setPlace(j.city || j.locality || "", j.principalSubdivision || "", j.countryName || "", []);
+      }).catch(function(){ $("local-place-line").textContent = "The place lookup did not answer. Use the picker instead."; });
+  }, function(){ $("local-place-line").textContent = "The device's place was not shared. Use the picker instead."; }, {timeout:10000});
+});
+
+/* ---------- search ---------- */
+var searchOffset = 0, searchResults = [], searchTimer = null, lastSearchPath = "";
+function searchPath(offset){
+  var q = [];
+  var name = $("in-name").value.trim(), tag = $("in-tag").value.trim(), country = $("sel-country").value, lang = $("sel-lang").value;
+  if(name) q.push("name=" + encodeURIComponent(name));
+  if(tag) q.push("tag=" + encodeURIComponent(tag));
+  if(country) q.push("country=" + encodeURIComponent(country));
+  if(lang) q.push("language=" + encodeURIComponent(lang));
+  if($("hide-broken").checked) q.push("hidebroken=true");
+  var sort = $("sel-sort").value;
+  q.push("order=" + sort); if(sort !== "name") q.push("reverse=true");
+  q.push("limit=60"); q.push("offset=" + offset);
+  return {path:"/json/stations/search?" + q.join("&"), any: !!(name || tag || country || lang)};
+}
+function runSearch(more){
+  var s = searchPath(more ? searchOffset : 0);
+  if(!more){ searchOffset = 0; searchResults = []; }
+  if(!s.any && !more){ $("world-list").innerHTML = '<p class="note">Type a name, or pick a country, genre, or language.</p>'; $("btn-more").style.display = "none"; return; }
+  lastSearchPath = s.path;
+  if(!more) $("world-list").innerHTML = '<p class="note">Searching the directory…</p>';
+  fetchDir(s.path, function(list){
+    if(lastSearchPath !== s.path) return;
+    searchResults = searchResults.concat(list);
+    searchOffset += list.length;
+    renderStations($("world-list"), searchResults, "No stations matched. Try a shorter name or fewer filters.", "SEARCH RESULTS", "search");
+    $("btn-more").style.display = list.length >= 60 ? "" : "none";
+  }, function(){ $("world-list").innerHTML = '<p class="note">The station directory did not answer on any mirror just now.</p>'; });
+}
+function scheduleSearch(){ clearTimeout(searchTimer); searchTimer = setTimeout(function(){ runSearch(false); }, 350); }
+["in-name","in-tag"].forEach(function(id){ $(id).addEventListener("input", scheduleSearch); });
+["sel-country","sel-lang","sel-sort","hide-broken"].forEach(function(id){ $(id).addEventListener("change", function(){ runSearch(false); }); });
+$("btn-more").addEventListener("click", function(){ runSearch(true); });
+$("btn-top").addEventListener("click", function(){
+  $("world-list").innerHTML = '<p class="note">Asking the directory…</p>';
+  fetchDir("/json/stations/topvote/60", function(list){
+    renderStations($("world-list"), list, "The directory did not answer just now.", "THE WORLD'S MOST-LOVED", "search");
+    $("btn-more").style.display = "none";
+  }, function(){ $("world-list").innerHTML = '<p class="note">The station directory did not answer on any mirror just now.</p>'; });
+});
+$("tag-chips").innerHTML = QUICK_TAGS.map(function(t){ return '<button class="chip" data-tag="' + esc(t) + '">' + esc(t) + '</button>'; }).join("");
+var chips = $("tag-chips").querySelectorAll(".chip");
+for(var c=0;c<chips.length;c++) chips[c].addEventListener("click", function(){ $("in-tag").value = this.getAttribute("data-tag"); runSearch(false); });
+
+function loadLists(){
+  fetchDir("/json/countries?order=name", function(list){
+    var opts = list.filter(function(c){ return c.name && c.stationcount > 0; })
+      .map(function(c){ return '<option value="' + esc(c.name) + '">' + esc(c.name) + " (" + c.stationcount + ")</option>"; }).join("");
+    $("sel-country").innerHTML = '<option value="">Any country</option>' + opts;
+    $("sel-local-country").innerHTML = '<option value="">Country…</option>' + opts;
+    if(place.country){
+      var want = place.country.toLowerCase(), sel = $("sel-local-country"), pick = "";
+      for(var oi=0; oi<sel.options.length; oi++){
+        var ov = sel.options[oi].value.toLowerCase();
+        if(ov === want) { pick = sel.options[oi].value; break; }
+        if(!pick && isUS(place.country) && ov === "the united states of america") pick = sel.options[oi].value;
+      }
+      sel.value = pick;
+    }
+  }, function(){ $("sel-local-country").innerHTML = '<option value="">Country list unavailable</option>'; });
+  fetchDir("/json/languages?order=stationcount&reverse=true&limit=120", function(list){
+    $("sel-lang").innerHTML = '<option value="">Any language</option>' + list.filter(function(l){ return l.name; })
+      .map(function(l){ return '<option value="' + esc(l.name) + '">' + esc(l.name) + " (" + l.stationcount + ")</option>"; }).join("");
+  }, function(){});
+}
+
+/* ---------- Captain's station ---------- */
+$("captain-list").innerHTML = '<div class="grid">' + CHANNEL.map(function(t, i){
+  return '<div class="st"><span class="markwrap"><span class="markletter">★</span></span><div class="info"><div class="nm">' + esc(t.title) +
+    '</div><div class="pl">' + esc(t.kind) + '</div></div><div class="acts"><button class="play" data-track="' + i + '">▶ PLAY</button></div></div>';
+}).join("") + '</div>';
+var tb = $("captain-list").querySelectorAll(".play");
+for(var k=0;k<tb.length;k++) tb[k].addEventListener("click", function(){
+  var i = parseInt(this.getAttribute("data-track"), 10);
+  shelf = CHANNEL.map(function(t, n){ return {name:"★ " + t.title + " — Captain Rick's Radio Station", kind:t.kind, file:t.file, stationuuid:"captain-" + n}; });
+  shelfIdx = i; playStation(shelf[i]);
+});
+
+/* ---------- open ---------- */
+renderFavs(); renderRecent(); loadLists(); localsQuery();
+window.WER = {MIRRORS:MIRRORS, fetchDir:fetchDir, detect:null};
+</script>
+</body>
+</html>
