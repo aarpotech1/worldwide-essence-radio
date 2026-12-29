@@ -1,4 +1,4 @@
-"""WORLDWIDE ESSENCE RADIO — the house updater.
+"""ED WHITE RADIO — the house updater.
 
 The update-package system, the fleet-usable form (the same mechanism
 as the Tricorder's Update 1.1): every update ships as its OWN package;

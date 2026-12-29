@@ -1,4 +1,4 @@
-"""WORLDWIDE ESSENCE RADIO — the house installer.
+"""ED WHITE RADIO — the house installer.
 
 Copies the program from this folder into the owner's chosen home
 (default: ~/WorldwideEssenceRadio, or the folder named on the
@@ -93,7 +93,7 @@ def main(argv):
         json.dump(manifest, fh, indent=2)
         fh.write("\n")
     lines = [
-        "WORLDWIDE ESSENCE RADIO — INSTALL REPORT",
+        "ED WHITE RADIO — INSTALL REPORT",
         f"Installed: {manifest['installed_at']}",
         f"Target: {target}",
         f"Files placed and checksum-verified: {len(placed)}",

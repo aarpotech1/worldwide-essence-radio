@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ed White Radio — by AARPOTECH</title>
+<meta name="description" content="Any station, anywhere — a worldwide radio in the Essence player, by AARPOTECH.">
+<meta name="theme-color" content="#0b2a5b">
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ed White Radio">
+<style>
+  html,body{margin:0;padding:0;height:100%;background:linear-gradient(160deg,#0b2a5b,#0f6cbd);color:#fff;
+    font-family:"Segoe UI Variable Text","Segoe UI",-apple-system,Roboto,Helvetica,Arial,sans-serif;}
+  main{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:24px;box-sizing:border-box;}
+  h1{font-size:20px;font-weight:700;letter-spacing:.08em;margin:0 0 8px;}
+  p{font-size:13px;color:rgba(255,255,255,.85);margin:0 0 12px;}
+  a{color:#f5c542;font-weight:600;}
+  .sw{width:56px;height:56px;border-radius:50%;border:3px solid #f5c542;margin:0 auto 12px;
+    animation:pulse 1.4s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{opacity:.5;transform:scale(.94)}50%{opacity:1;transform:scale(1)}}
+</style>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+</head>
+<body>
+<main>
+  <div class="sw" aria-hidden="true"></div>
+  <h1>ED WHITE RADIO</h1>
+  <p>Opening the radio…</p>
+  <p><a href="./essence-radio-2/index.html">Open Ed White Radio</a></p>
+</main>
+<script>
+(function(){
+  var to = "./essence-radio-2/index.html" + (location.search || "") + (location.hash || "");
+  location.replace(to);
+})();
+</script>
+</body>
+</html>

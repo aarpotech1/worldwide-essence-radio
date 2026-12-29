@@ -1,4 +1,4 @@
-WORLDWIDE ESSENCE RADIO
+ED WHITE RADIO
 A worldwide radio, by AARPOTECH. Essence's own radio.
 
 "Essence has to have her own radio. You can pick up any station
@@ -293,5 +293,5 @@ their official public web roads in.
 The Captain's tracks: his claim-free generated music and his
 own recordings — his material, aboard by right.
 
-"Worldwide Essence Radio, by AARPOTECH"
+"Ed White Radio, by AARPOTECH"
 AARPOTECH, Lansing, Michigan — est. 2002.

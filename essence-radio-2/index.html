@@ -3,134 +3,559 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="data:,">
-<title>Worldwide Essence Radio Number 2 — by AARPOTECH</title>
+<link rel="icon" href="../favicon.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#0b2a5b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ed White Radio">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Ed White Radio — by AARPOTECH</title>
+<script>
+/* read the listener's own settings before the first paint, so the sky
+   she chose is the sky that shows */
+(function(){
+  try{
+    var s = JSON.parse(localStorage.getItem("edWhiteSettings") || "{}") || {};
+    var r = document.documentElement;
+    if(s.theme === "light" || s.theme === "dark") r.setAttribute("data-theme", s.theme);
+    if(s.effects && s.effects !== "full") r.setAttribute("data-effects", s.effects);
+    if(s.accent){
+      r.style.setProperty("--accent", s.accent);
+      r.style.setProperty("--accent-fg", s.accentFg || "#ffffff");
+    }
+  }catch(e){}
+})();
+</script>
 <style>
+  /* ED WHITE RADIO — the Windows 11 Fluent skin.
+     Layered Mica surfaces, acrylic cards, the Segoe UI Variable type
+     ramp, 8px corners, Fluent elevation and focus rings. Light and dark
+     both come from the system setting. Every control stays 44px+ tall. */
   :root{
-    --blue:#1a73e8; --blue2:#4285f4; --deep:#0b2a5b; --gold:#f5c542;
-    --ink:#10233f; --paper:#f4f8ff; --card:#ffffff; --line:#c9dbf5;
-    --good:#188038; --bad:#c5221f;
+    color-scheme:light dark;
+    --radius:8px;
+    --accent:#0067c0; --accent-2:#1975cf; --accent-fg:#ffffff;
+    --gold:#f5c542; --deep:#0b2a5b; --ink:#1b1b1b;
+    --good:#107c10; --bad:#c42b1c;
+    --hero-a:#0b2a5b; --hero-b:#0f6cbd;
+    --mica-a:#eef2f9; --mica-b:#dde6f4; --mica-glow:rgba(255,255,255,.9);
+    --card:rgba(255,255,255,.72); --card-hover:rgba(255,255,255,.9);
+    --stroke:rgba(0,0,0,.06); --stroke-strong:rgba(0,0,0,.12);
+    --text:#1b1b1b; --text-2:#4a5868; --text-3:#6c7887;
+    --control:rgba(255,255,255,.7); --control-hover:rgba(255,255,255,.94);
+    --control-stroke:rgba(0,0,0,.08); --control-stroke-b:rgba(0,0,0,.16);
+    --shadow-1:0 2px 4px rgba(0,0,0,.06), 0 0 2px rgba(0,0,0,.08);
+    --shadow-2:0 8px 18px rgba(0,0,0,.14), 0 0 2px rgba(0,0,0,.10);
   }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --accent:#60cdff; --accent-2:#4cc2ff; --accent-fg:#003a5c;
+      --gold:#f7cd52; --deep:#22304a; --ink:#ffffff;
+      --good:#6ccb5f; --bad:#ff99a4;
+      --hero-a:#141c2b; --hero-b:#0a4a6b;
+      --mica-a:#1c1c1c; --mica-b:#101722; --mica-glow:rgba(60,90,140,.35);
+      --card:rgba(45,45,45,.78); --card-hover:rgba(62,62,62,.9);
+      --stroke:rgba(255,255,255,.08); --stroke-strong:rgba(255,255,255,.16);
+      --text:#ffffff; --text-2:#c6cedb; --text-3:#98a2b0;
+      --control:rgba(255,255,255,.06); --control-hover:rgba(255,255,255,.13);
+      --control-stroke:rgba(255,255,255,.09); --control-stroke-b:rgba(255,255,255,.16);
+      --shadow-1:0 2px 4px rgba(0,0,0,.3), 0 0 2px rgba(0,0,0,.35);
+      --shadow-2:0 8px 18px rgba(0,0,0,.45), 0 0 2px rgba(0,0,0,.45);
+    }
+  }
+  /* the same two skies, when the listener picks one in Settings */
+  :root[data-theme="light"]{
+    color-scheme:light;
+    --accent:#0067c0; --accent-2:#1975cf; --accent-fg:#ffffff;
+    --gold:#f5c542; --deep:#0b2a5b; --ink:#1b1b1b;
+    --good:#107c10; --bad:#c42b1c;
+    --hero-a:#0b2a5b; --hero-b:#0f6cbd;
+    --mica-a:#eef2f9; --mica-b:#dde6f4; --mica-glow:rgba(255,255,255,.9);
+    --card:rgba(255,255,255,.72); --card-hover:rgba(255,255,255,.9);
+    --stroke:rgba(0,0,0,.06); --stroke-strong:rgba(0,0,0,.12);
+    --text:#1b1b1b; --text-2:#4a5868; --text-3:#6c7887;
+    --control:rgba(255,255,255,.7); --control-hover:rgba(255,255,255,.94);
+    --control-stroke:rgba(0,0,0,.08); --control-stroke-b:rgba(0,0,0,.16);
+    --shadow-1:0 2px 4px rgba(0,0,0,.06), 0 0 2px rgba(0,0,0,.08);
+    --shadow-2:0 8px 18px rgba(0,0,0,.14), 0 0 2px rgba(0,0,0,.10);
+  }
+  :root[data-theme="dark"]{
+    color-scheme:dark;
+    --accent:#60cdff; --accent-2:#4cc2ff; --accent-fg:#003a5c;
+    --gold:#f7cd52; --deep:#22304a; --ink:#ffffff;
+    --good:#6ccb5f; --bad:#ff99a4;
+    --hero-a:#141c2b; --hero-b:#0a4a6b;
+    --mica-a:#1c1c1c; --mica-b:#101722; --mica-glow:rgba(60,90,140,.55);
+    --card:rgba(45,45,45,.78); --card-hover:rgba(62,62,62,.9);
+    --stroke:rgba(255,255,255,.08); --stroke-strong:rgba(255,255,255,.16);
+    --text:#ffffff; --text-2:#c6cedb; --text-3:#98a2b0;
+    --control:rgba(255,255,255,.06); --control-hover:rgba(255,255,255,.13);
+    --control-stroke:rgba(255,255,255,.09); --control-stroke-b:rgba(255,255,255,.16);
+    --shadow-1:0 2px 4px rgba(0,0,0,.3), 0 0 2px rgba(0,0,0,.35);
+    --shadow-2:0 8px 18px rgba(0,0,0,.45), 0 0 2px rgba(0,0,0,.45);
+  }
+  /* Mica and acrylic strength, from Settings */
+  :root[data-effects="soft"]{ --card:rgba(255,255,255,.9); --card-hover:rgba(255,255,255,.97); }
+  :root[data-effects="off"]{ --card:#ffffff; --card-hover:#ffffff; }
+  :root[data-theme="dark"][data-effects="soft"]{ --card:rgba(45,45,45,.94); --card-hover:rgba(62,62,62,.98); }
+  :root[data-theme="dark"][data-effects="off"]{ --card:#2b2b2b; --card-hover:#323232; }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"])[data-effects="soft"]{ --card:rgba(45,45,45,.94); --card-hover:rgba(62,62,62,.98); }
+    :root:not([data-theme="light"])[data-effects="off"]{ --card:#2b2b2b; --card-hover:#323232; }
+  }
+  :root[data-effects="soft"] .dialcard,
+  :root[data-effects="soft"] .tile,
+  :root[data-effects="soft"] .setcard,
+  :root[data-effects="soft"] #cmdbar,
+  :root[data-effects="soft"] #npbar,
+  :root[data-effects="soft"] #rail{
+    -webkit-backdrop-filter:blur(10px) saturate(130%); backdrop-filter:blur(10px) saturate(130%);}
+  :root[data-effects="off"] .dialcard,
+  :root[data-effects="off"] .tile,
+  :root[data-effects="off"] .setcard,
+  :root[data-effects="off"] #cmdbar,
+  :root[data-effects="off"] #npbar,
+  :root[data-effects="off"] #rail{
+    -webkit-backdrop-filter:none; backdrop-filter:none;}
   *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
-  html,body{margin:0; padding:0; background:var(--deep); color:var(--ink);
-    font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
-  body{padding-bottom:max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));}
-  #app{max-width:560px; margin:0 auto; min-height:100vh; background:var(--paper);
-    display:flex; flex-direction:column;}
-  header{background:linear-gradient(160deg,var(--deep),var(--blue));
-    color:#fff; padding:14px 16px 10px; text-align:center;}
-  .medal{width:64px; height:64px; margin:0 auto 4px;}
-  h1{font-size:22px; margin:2px 0 0; letter-spacing:.5px;}
-  .sub{font-size:13px; opacity:.92; margin:2px 0 8px;}
+  html,body{margin:0; padding:0;}
+  body{
+    background:
+      radial-gradient(120% 70% at 15% -10%, var(--mica-glow) 0%, transparent 60%),
+      linear-gradient(160deg, var(--mica-a), var(--mica-b));
+    background-attachment:fixed;
+    color:var(--text);
+    font-family:"Segoe UI Variable Text","Segoe UI Variable","Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;
+    font-size:14px; line-height:20px;
+    -webkit-font-smoothing:antialiased;
+    /* room for the docked now-playing bar, so it never covers a control */
+    padding-bottom:calc(134px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+  }
+  #app{max-width:680px; margin:0 auto; min-height:100vh; display:flex; flex-direction:column;}
+  button, input, select, textarea{font-family:inherit;}
+  button{cursor:pointer;}
+  button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible,
+  [tabindex]:focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
+  header{
+    background:linear-gradient(140deg, var(--hero-a), var(--hero-b));
+    color:#fff; padding:16px 16px 12px; text-align:center;
+    border-radius:0 0 12px 12px; box-shadow:var(--shadow-1);
+  }
+  .medal{width:56px; height:56px; margin:0 auto 4px; display:block;}
+  h1{
+    font-family:"Segoe UI Variable Display","Segoe UI Variable","Segoe UI",-apple-system,Roboto,Helvetica,Arial,sans-serif;
+    font-size:19px; font-weight:700; letter-spacing:.08em; margin:4px 0 0;
+  }
+  .sub{font-size:13px; color:rgba(255,255,255,.86); margin:4px 0 10px; line-height:18px;}
   .switchrow{display:flex; justify-content:center; gap:10px; align-items:center;
-    font-size:14px; font-weight:700;}
-  .switch{border:2px solid #fff; background:transparent; color:#fff; border-radius:999px;
-    padding:8px 18px; font-size:15px; font-weight:800; cursor:pointer; min-height:44px;}
-  .switch.on{background:var(--gold); color:var(--deep); border-color:var(--gold);}
-  #player{background:var(--card); border-bottom:3px solid var(--gold);
-    padding:10px 14px 12px;}
-  #np-name{font-size:18px; font-weight:800; white-space:nowrap; overflow:hidden;
-    text-overflow:ellipsis;}
-  #np-place{font-size:13px; color:#47617f; white-space:nowrap; overflow:hidden;
-    text-overflow:ellipsis;}
-  #np-status{font-size:12px; color:#47617f; margin-top:2px;}
-  .prow{display:flex; gap:10px; align-items:center; margin-top:8px;}
-  .pbtn{flex:0 0 auto; border:none; border-radius:12px; cursor:pointer;
-    font-weight:900; font-size:17px; min-height:52px; padding:0 22px;}
-  #btn-play{background:var(--blue); color:#fff;}
-  #btn-stop{background:#e8eefb; color:var(--ink);}
-  #band-ind{margin-left:auto; font-size:14px; font-weight:900; color:var(--deep);
-    border:2px solid var(--line); border-radius:8px; padding:6px 10px;}
+    font-size:12px; font-weight:600; letter-spacing:.08em; color:rgba(255,255,255,.85);}
+  .switch{border:1px solid rgba(255,255,255,.4); background:rgba(255,255,255,.14);
+    color:#fff; border-radius:8px; padding:0 18px; font-size:14px; font-weight:600;
+    cursor:pointer; min-height:44px; min-width:72px;}
+  .switch.on{background:#fff; color:var(--hero-a); border-color:#fff;}
+  .dialcard{
+    margin:0 0 12px; padding:14px;
+    background:var(--card); -webkit-backdrop-filter:blur(20px) saturate(160%);
+    backdrop-filter:blur(20px) saturate(160%);
+    border:1px solid var(--stroke); border-radius:12px; box-shadow:var(--shadow-1);
+  }
+  /* ---- the now-playing bar: docked at the bottom, over every view ---- */
+  #npbar{
+    position:fixed; left:0; right:0; bottom:0; z-index:30;
+    background:var(--card); -webkit-backdrop-filter:blur(24px) saturate(170%);
+    backdrop-filter:blur(24px) saturate(170%);
+    border-top:1px solid var(--stroke-strong); box-shadow:0 -6px 18px rgba(0,0,0,.16);
+    padding:10px 12px calc(10px + env(safe-area-inset-bottom, 0px));
+  }
+  #npbar .npin{max-width:680px; margin:0 auto; display:flex; flex-direction:column; gap:8px;}
+  .nprow{display:flex; align-items:flex-start; gap:10px;}
+  .nptxt{flex:1 1 auto; min-width:0;}
+  #np-name{font-size:15px; font-weight:600; color:var(--text); line-height:20px;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  #np-place{font-size:12px; color:var(--text-2); line-height:16px;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  #np-status{font-size:11px; color:var(--text-3); line-height:15px;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .nplive{flex:0 0 auto; display:inline-flex; align-items:center; gap:6px;
+    font-size:11px; font-weight:600; letter-spacing:.06em; color:var(--text-3);
+    background:var(--control); border:1px solid var(--stroke); border-radius:999px;
+    padding:4px 10px;}
+  .nplive .dot{width:7px; height:7px; border-radius:50%; background:var(--text-3);}
+  .nplive.on{color:var(--text); border-color:var(--accent);}
+  .nplive.on .dot{background:var(--accent);}
+  .npctl{display:flex; flex-wrap:wrap; align-items:center; gap:6px;}
+  .npi{flex:0 0 auto; width:44px; height:44px; padding:0; display:flex; align-items:center;
+    justify-content:center; border-radius:var(--radius); cursor:pointer;
+    border:1px solid var(--control-stroke); border-bottom-color:var(--control-stroke-b);
+    background:var(--control); color:var(--text);}
+  .npi svg{width:18px; height:18px; display:block;}
+  #btn-play{width:auto; min-width:92px; padding:0 16px; gap:8px; font-size:14px;
+    font-weight:600; background:var(--accent); color:var(--accent-fg); border-color:transparent;}
+  #btn-play svg{width:15px; height:15px;}
+  #btn-mute .spk-off{display:none;}
+  #btn-mute.on .spk-on{display:none;}
+  #btn-mute.on .spk-off{display:block;}
+  #btn-mute.on{color:var(--accent); border-color:var(--accent);}
+  .npvol{display:flex; align-items:center; gap:6px; flex:1 1 150px; min-width:0;}
+  .npvol input[type=range]{flex:1 1 auto; min-width:72px;}
+  #btn-output[hidden]{display:none;}
+  #np-prog{height:3px; border-radius:2px; background:var(--stroke-strong); overflow:hidden;}
+  #np-prog i{display:block; height:100%; width:0; background:var(--accent);
+    transition:width .3s linear;}
+  .prow{display:flex; gap:8px; align-items:center; margin-top:12px;}
+  .pbtn{flex:0 0 auto; border:1px solid var(--control-stroke); border-bottom-color:var(--control-stroke-b);
+    border-radius:var(--radius); cursor:pointer; font-weight:600; font-size:14px;
+    min-height:48px; padding:0 18px; background:var(--control); color:var(--text);}
+  #btn-play{background:var(--accent); color:var(--accent-fg); border-color:transparent;}
+  #btn-stop{background:var(--control); color:var(--text);}
+  #band-ind{margin-left:auto; font-size:12px; font-weight:600; color:var(--text);
+    background:var(--control); border:1px solid var(--stroke-strong); border-radius:var(--radius);
+    padding:6px 10px; white-space:nowrap;}
   .volrow{display:flex; gap:10px; align-items:center; margin-top:10px;}
-  .volrow .vl{font-size:14px; font-weight:900;}
-  input[type=range]{flex:1 1 auto; height:44px;}
-  #vol-level{font-size:16px; font-weight:900; min-width:52px; text-align:right;}
+  .volrow .vl{font-size:12px; font-weight:600; letter-spacing:.06em; color:var(--text-2);}
+  input[type=range]{flex:1 1 auto; height:44px; accent-color:var(--accent); background:transparent;}
+  #vol-level{font-size:13px; font-weight:600; min-width:48px; text-align:right; color:var(--text);}
   .ctlrow{display:flex; gap:14px; align-items:center; margin-top:12px;}
-  #knob{width:96px; height:96px; border-radius:50%; flex:0 0 auto; cursor:pointer;
+  #knob{width:104px; height:104px; border-radius:50%; flex:0 0 auto; cursor:pointer;
     touch-action:none; position:relative;
-    background:radial-gradient(circle at 35% 30%, #2c4a73, var(--deep));
-    border:3px solid var(--gold);}
-  #knob-needle{position:absolute; left:50%; top:7px; width:5px; height:40px;
-    margin-left:-2.5px; background:var(--gold); border-radius:3px;
-    transform-origin:2.5px 41px;}
-  #knob .cap{position:absolute; left:50%; top:50%; width:16px; height:16px;
-    margin:-8px 0 0 -8px; border-radius:50%; background:var(--gold);}
-  .ctlbtns{display:flex; flex-direction:column; gap:10px; flex:1 1 auto;}
-  .ctlbtns .pbtn{min-height:52px; width:100%;}
-  #btn-auto{background:var(--blue); color:#fff;}
-  #btn-scan{background:#e8eefb; color:var(--ink);}
-  #needle{font-size:14px; font-weight:800; margin-top:10px; line-height:1.4;}
+    background:radial-gradient(circle at 35% 30%, var(--hero-b), var(--hero-a));
+    border:2px solid var(--accent); box-shadow:var(--shadow-1);}
+  #knob-needle{position:absolute; left:50%; top:8px; width:4px; height:42px;
+    margin-left:-2px; background:var(--gold); border-radius:2px;
+    transform-origin:2px 44px;}
+  #knob .cap{position:absolute; left:50%; top:50%; width:18px; height:18px;
+    margin:-9px 0 0 -9px; border-radius:50%; background:var(--gold);}
+  .ctlbtns{display:flex; flex-direction:column; gap:8px; flex:1 1 auto;}
+  .ctlbtns .pbtn{min-height:48px; width:100%;}
+  #btn-auto{background:var(--accent); color:var(--accent-fg); border-color:transparent;}
+  #btn-scan{background:var(--control); color:var(--text);}
+  #needle{font-size:13px; font-weight:400; color:var(--text-2); margin-top:12px; line-height:18px;}
   #shelf-list{margin-top:6px;}
-  .whose{font-size:11px; color:#7a90ad; margin-top:6px;}
-  main{flex:1 1 auto; padding:12px 14px 20px;}
+  .whose{font-size:11px; color:var(--text-3); margin-top:8px; line-height:15px;}
+  main{flex:1 1 auto; padding:12px 12px 24px;}
   .screen{display:none;}
   .screen.live{display:block;}
-  .big{display:block; width:100%; text-align:left; border:2px solid var(--line);
-    background:var(--card); border-radius:14px; padding:16px; margin:0 0 12px;
-    cursor:pointer; min-height:64px;}
-  .big .t{font-size:19px; font-weight:900; display:block;}
-  .big .d{font-size:13px; color:#47617f; display:block; margin-top:2px;}
-  .big.gold{border-color:var(--gold); background:#fffbe9;}
-  .big.blue{border-color:var(--blue);}
+  .big{display:flex; gap:12px; align-items:center; width:100%; text-align:left;
+    border:1px solid var(--stroke); background:var(--card); border-radius:12px;
+    padding:14px; margin:0 0 10px; cursor:pointer; min-height:64px; color:var(--text);
+    box-shadow:var(--shadow-1);}
+  .big .t{font-size:16px; font-weight:600; display:block; color:var(--text);}
+  .big .d{font-size:12px; color:var(--text-2); display:block; margin-top:2px;}
+  .big.gold{border-color:var(--gold);}
+  .big.blue{border-color:var(--accent);}
   /* The Captain's button law — the Essence way: everything is
      reached by a BUTTON, the buttons are SMALL, and every button
      carries a DIRECTORY on it (each one opens its own directory).
      The radio controls stay hand-sized; the directory buttons are
      the small ones. */
   .dirbar{display:flex; flex-direction:column; gap:8px;}
-  .dirbtn{display:block; width:100%; text-align:left; border:2px solid var(--line);
-    background:var(--card); border-radius:10px; padding:9px 12px; margin:0;
-    cursor:pointer; min-height:46px;}
-  .dirbtn .t{font-size:16px; font-weight:900; display:block;}
-  .dirbtn .d{font-size:12px; color:#47617f; display:block; margin-top:1px;}
-  .dirbtn.gold{border-color:var(--gold); background:#fffbe9;}
-  .dirbtn.blue{border-color:var(--blue);}
+  .dirbtn{display:grid; grid-template-columns:36px 1fr; column-gap:12px; align-items:center;
+    width:100%; text-align:left; border:1px solid var(--stroke); background:var(--card);
+    border-radius:12px; padding:12px 14px; margin:0; cursor:pointer; min-height:64px;
+    color:var(--text); box-shadow:var(--shadow-1);}
+  .dirbtn .ic{grid-column:1; grid-row:1 / span 2; width:36px; height:36px; border-radius:var(--radius);
+    display:flex; align-items:center; justify-content:center; background:var(--control);
+    color:var(--accent);}
+  .dirbtn .ic svg{width:20px; height:20px; display:block;}
+  .dirbtn .t{grid-column:2; font-size:15px; font-weight:600; display:block; color:var(--text);}
+  .dirbtn .d{grid-column:2; font-size:12px; color:var(--text-2); display:block; margin-top:2px; line-height:16px;}
+  .dirbtn.gold{border-color:var(--gold);}
+  .dirbtn.gold .ic{color:#9a6b00;}
+  .dirbtn.blue{border-color:var(--accent);}
   .bar{display:flex; gap:10px; margin:0 0 12px;}
   .bar .big{margin:0;}
-  .back{background:var(--deep); color:#fff; border:none; border-radius:10px;
-    padding:12px 18px; font-size:16px; font-weight:800; cursor:pointer;
-    min-height:48px; margin:0 0 12px;}
-  h2{font-size:19px; margin:4px 0 8px;}
-  .note{font-size:13px; color:#47617f; line-height:1.45; margin:0 0 10px;}
-  .st{border:2px solid var(--line); background:var(--card); border-radius:12px;
-    padding:10px 12px; margin:0 0 10px; display:flex; gap:10px; align-items:center;}
+  .back{display:inline-flex; gap:8px; align-items:center; background:var(--control);
+    color:var(--text); border:1px solid var(--control-stroke); border-bottom-color:var(--control-stroke-b);
+    border-radius:var(--radius); padding:0 16px 0 12px; font-size:14px; font-weight:600;
+    cursor:pointer; min-height:44px; margin:0 0 12px;}
+  .back svg{width:16px; height:16px; display:block;}
+  h2{font-family:"Segoe UI Variable Display","Segoe UI Variable","Segoe UI",-apple-system,Roboto,Helvetica,Arial,sans-serif;
+    font-size:20px; font-weight:600; margin:8px 0 8px; color:var(--text);}
+  .note{font-size:13px; color:var(--text-2); line-height:20px; margin:0 0 10px;}
+  .note b{color:var(--text); font-weight:600;}
+  .st{border:1px solid var(--stroke); background:var(--card); border-radius:12px;
+    padding:10px 12px; margin:0 0 8px; display:flex; gap:12px; align-items:center;
+    box-shadow:var(--shadow-1);}
   /* The list form (the Captain's word): one row per station, a
      SMALL TILE — the station's own mark, by link — with her
      description beside it. No mark listed (or a mark that does
      not answer) leaves the letter tile standing. */
-  .st .markwrap{flex:0 0 auto; width:36px; height:36px; border-radius:9px;
+  .st .markwrap{flex:0 0 auto; width:40px; height:40px; border-radius:var(--radius);
     background:var(--deep); position:relative; overflow:hidden;}
   .st .markletter{position:absolute; inset:0; display:flex; align-items:center;
-    justify-content:center; color:var(--gold); font-size:19px; font-weight:900;}
-  .st .mark{position:absolute; inset:0; width:36px; height:36px; object-fit:cover;
-    background:#fff;}
+    justify-content:center; color:var(--gold); font-size:19px; font-weight:700;}
+  .st .mark{position:absolute; inset:0; width:40px; height:40px; object-fit:cover; background:#fff;}
   .st .info{flex:1 1 auto; min-width:0;}
-  .st .nm{font-size:16px; font-weight:800; white-space:nowrap; overflow:hidden;
-    text-overflow:ellipsis;}
-  .st .pl{font-size:12px; color:#47617f; white-space:nowrap; overflow:hidden;
-    text-overflow:ellipsis;}
-  .st .play{flex:0 0 auto; background:var(--blue); color:#fff; border:none;
-    border-radius:10px; font-size:15px; font-weight:900; padding:12px 16px;
-    cursor:pointer; min-height:48px;}
-  .st.captain{border-color:var(--gold); background:#fffbe9;}
-  .tag{display:inline-block; font-size:11px; font-weight:800; color:var(--deep);
-    background:var(--gold); border-radius:6px; padding:1px 6px; margin-left:6px;
+  .st .nm{font-size:15px; font-weight:600; color:var(--text);
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .st .pl{font-size:12px; color:var(--text-2);
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .st .play{flex:0 0 auto; background:var(--accent); color:var(--accent-fg); border:none;
+    border-radius:var(--radius); font-size:14px; font-weight:600; padding:0 16px;
+    cursor:pointer; min-height:44px;}
+  .st.captain{border-color:var(--gold); background:rgba(245,197,66,.14);}
+  .tag{display:inline-block; font-size:11px; font-weight:600; color:#0b2a5b;
+    background:var(--gold); border-radius:4px; padding:1px 6px; margin-left:6px;
     vertical-align:2px;}
-  label.f{display:block; font-size:13px; font-weight:800; margin:10px 0 4px;}
-  input[type=text], select{width:100%; font-size:17px; padding:12px;
-    border:2px solid var(--line); border-radius:10px; background:#fff;
-    min-height:48px;}
-  .go{display:block; width:100%; background:var(--blue); color:#fff; border:none;
-    border-radius:12px; font-size:17px; font-weight:900; padding:14px;
-    cursor:pointer; min-height:52px; margin:12px 0;}
+  label.f{display:block; font-size:13px; font-weight:600; color:var(--text); margin:12px 0 6px;}
+  input[type=text], input[type=time], select{width:100%; font-size:15px; padding:10px 12px; color:var(--text);
+    border:1px solid var(--control-stroke); border-bottom-color:var(--control-stroke-b);
+    border-radius:var(--radius); background:var(--control); min-height:44px;}
+  .go{display:block; width:100%; background:var(--accent); color:var(--accent-fg); border:none;
+    border-radius:var(--radius); font-size:15px; font-weight:600; padding:12px;
+    cursor:pointer; min-height:48px; margin:10px 0;}
   .door{display:flex; gap:12px; align-items:center; text-decoration:none;
-    color:var(--ink); border:2px solid var(--line); background:var(--card);
-    border-radius:14px; padding:14px 16px; margin:0 0 12px; min-height:64px;}
-  .door .t{font-size:18px; font-weight:900; display:block;}
-  .door .d{font-size:12px; color:#47617f; display:block; margin-top:2px;}
-  .door .arr{margin-left:auto; font-size:22px; color:var(--blue); font-weight:900;}
-  footer{padding:10px 14px 16px; font-size:12px; color:#7a90ad; text-align:center;}
-  .err{color:var(--bad); font-weight:700;}
+    color:var(--text); border:1px solid var(--stroke); background:var(--card);
+    border-radius:12px; padding:12px 16px; margin:0 0 10px; min-height:64px;
+    box-shadow:var(--shadow-1);}
+  .door .t{font-size:16px; font-weight:600; display:block; color:var(--text);}
+  .door .d{font-size:12px; color:var(--text-2); display:block; margin-top:2px; line-height:16px;}
+  .door .arr{margin-left:auto; font-size:20px; color:var(--accent); font-weight:600;}
+  footer{padding:12px 16px 18px; font-size:12px; color:var(--text-3); text-align:center; line-height:18px;}
+  .err{color:var(--bad); font-weight:600;}
+  @media (hover:hover){
+    .pbtn:hover, .back:hover, .switch:hover, .npi:hover{background:var(--control-hover);}
+    #btn-play:hover, #btn-auto:hover, .go:hover, .st .play:hover{filter:brightness(1.08);}
+    .dirbtn:hover, .big:hover, .door:hover, .st:hover{background:var(--card-hover);
+      border-color:var(--stroke-strong);}
+    .dirbtn.blue:hover{border-color:var(--accent);}
+    .dirbtn.gold:hover, .st.captain:hover{border-color:var(--gold);}
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]) .dirbtn.gold .ic{color:var(--gold);}
+    :root:not([data-theme="light"]) .st .fav.on{color:var(--gold);}
+  }
+  :root[data-theme="dark"] .dirbtn.gold .ic{color:var(--gold);}
+  :root[data-theme="dark"] .st .fav.on{color:var(--gold);}
+  /* ---- the Start-style tile grid (home) ---- */
+  .tilegrid{display:grid; grid-template-columns:repeat(auto-fill, minmax(140px, 1fr));
+    gap:8px; margin:0 0 16px;}
+  .tile{display:flex; flex-direction:column; align-items:flex-start; gap:6px;
+    min-height:118px; padding:12px; text-align:left; cursor:pointer;
+    border:1px solid var(--stroke); border-radius:12px; background:var(--card);
+    color:var(--text); box-shadow:var(--shadow-1);
+    -webkit-backdrop-filter:blur(20px) saturate(160%); backdrop-filter:blur(20px) saturate(160%);}
+  .tile .tic{width:36px; height:36px; border-radius:var(--radius); display:flex;
+    align-items:center; justify-content:center; background:var(--control);
+    color:var(--accent); flex:0 0 auto;}
+  .tile .tic svg{width:20px; height:20px; display:block;}
+  .tile .tn{font-size:14px; font-weight:600; line-height:18px; margin-top:auto;
+    max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .tile .tl{font-size:12px; line-height:16px; color:var(--text-2); max-width:100%;
+    overflow:hidden; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical;}
+  .tile.wide{grid-column:span 2;}
+  .tile.accent{background:linear-gradient(140deg,var(--hero-a),var(--hero-b));
+    color:#fff; border-color:transparent;}
+  .tile.accent .tic{background:rgba(255,255,255,.16); color:#fff;}
+  .tile.accent .tl{color:rgba(255,255,255,.86);}
+  .tilehead{font-size:12px; font-weight:600; letter-spacing:.08em; color:var(--text-3);
+    margin:4px 0 8px;}
+  .st .fav{flex:0 0 auto; width:44px; height:44px; border-radius:var(--radius); cursor:pointer;
+    border:1px solid var(--control-stroke); background:var(--control); color:var(--text-2);
+    font-size:18px; line-height:1; padding:0;}
+  .st .fav.on{color:#c98a00; border-color:var(--gold);}
+  @media (hover:hover){
+    .tile:hover{background:var(--card-hover); border-color:var(--stroke-strong);}
+    .tile.accent:hover{filter:brightness(1.08);}
+    .st .fav:hover{background:var(--control-hover);}
+  }
+  /* ---- the NavigationView shell: rail + command bar + search box ---- */
+  #shell{display:flex; flex:1 1 auto; align-items:stretch;}
+  #rail{flex:0 0 auto; width:64px; display:flex; flex-direction:column; gap:4px;
+    padding:8px 6px; position:sticky; top:0; align-self:flex-start;
+    border-right:1px solid var(--stroke);}
+  .railbtn{display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:4px; min-height:56px; padding:6px 2px; border:1px solid transparent;
+    border-radius:var(--radius); background:transparent; color:var(--text-2);
+    cursor:pointer; font-size:10px; font-weight:600; line-height:12px; text-align:center;}
+  .railbtn svg{width:20px; height:20px; display:block;}
+  .railbtn[aria-current="page"]{color:var(--text); background:var(--control);
+    border-color:var(--stroke); box-shadow:inset 3px 0 0 var(--accent);}
+  #content{flex:1 1 auto; min-width:0; display:flex; flex-direction:column;}
+  #cmdbar{position:sticky; top:0; z-index:15; display:flex; gap:8px; align-items:center;
+    padding:8px 12px; background:var(--card);
+    -webkit-backdrop-filter:blur(20px) saturate(160%); backdrop-filter:blur(20px) saturate(160%);
+    border-bottom:1px solid var(--stroke);}
+  #btn-back{flex:0 0 auto; width:44px; height:44px; display:flex; align-items:center;
+    justify-content:center; padding:0; border-radius:var(--radius); cursor:pointer;
+    color:var(--text); border:1px solid var(--control-stroke);
+    border-bottom-color:var(--control-stroke-b); background:var(--control);}
+  #btn-back svg{width:18px; height:18px; display:block;}
+  #btn-back[disabled]{opacity:.4; cursor:default;}
+  .csearch{flex:1 1 auto; min-width:0; display:flex; align-items:center; gap:8px;
+    min-height:44px; padding:0 12px; color:var(--text-2);
+    background:var(--control); border:1px solid var(--control-stroke);
+    border-bottom-color:var(--control-stroke-b); border-radius:var(--radius);}
+  .csearch svg{width:18px; height:18px; flex:0 0 auto; display:block;}
+  .csearch input{flex:1 1 auto; min-width:0; border:none; background:transparent;
+    color:var(--text); font-size:15px; min-height:42px; padding:0; outline:none;
+    -webkit-appearance:none; appearance:none;}
+  .csearch input::placeholder{color:var(--text-3);}
+  .csearch:focus-within{outline:2px solid var(--accent); outline-offset:1px;}
+  @media (hover:hover){
+    .railbtn:hover{background:var(--control-hover); color:var(--text);}
+  }
+  @media (max-width:699px){
+    #rail{position:fixed; left:0; right:0; bottom:var(--npbar-h, 134px); z-index:25;
+      width:auto; flex-direction:row; justify-content:space-around; gap:2px; padding:4px 6px;
+      border-right:none; border-top:1px solid var(--stroke); align-self:auto;
+      background:var(--card); -webkit-backdrop-filter:blur(20px) saturate(160%);
+      backdrop-filter:blur(20px) saturate(160%);}
+    .railbtn{flex:1 1 0; min-height:52px; box-shadow:none;}
+    .railbtn[aria-current="page"]{box-shadow:inset 0 3px 0 var(--accent);}
+    #cmdbar{padding:6px 8px;}
+  }
+  /* ---- the Settings page: Fluent cards and rows ---- */
+  .setcard{margin:0 0 12px; padding:14px; background:var(--card);
+    border:1px solid var(--stroke); border-radius:12px; box-shadow:var(--shadow-1);
+    -webkit-backdrop-filter:blur(20px) saturate(160%); backdrop-filter:blur(20px) saturate(160%);}
+  .sethead{font-size:12px; font-weight:600; letter-spacing:.08em; color:var(--text-3);
+    margin:0 0 10px;}
+  .setrow{display:flex; align-items:center; justify-content:space-between; gap:12px;
+    flex-wrap:wrap; padding:10px 0; border-top:1px solid var(--stroke);}
+  .setrow:first-of-type{border-top:none; padding-top:0;}
+  .setrow.col{display:block;}
+  .setlbl{font-size:14px; font-weight:600; color:var(--text);}
+  .setval{font-size:13px; color:var(--text-2);}
+  .setrow select{width:auto; min-width:180px;}
+  .seg{display:inline-flex; gap:4px; padding:3px; background:var(--control);
+    border:1px solid var(--control-stroke); border-radius:var(--radius);}
+  .segbtn{border:1px solid transparent; background:transparent; color:var(--text-2);
+    cursor:pointer; font-size:13px; font-weight:600; min-height:40px; padding:0 14px;
+    border-radius:6px;}
+  .segbtn.on{background:var(--accent); color:var(--accent-fg);}
+  .swatches{display:flex; flex-wrap:wrap; gap:8px;}
+  .swatch{width:44px; height:44px; border-radius:50%; border:2px solid var(--stroke-strong);
+    cursor:pointer; padding:0;}
+  .swatch.on{box-shadow:0 0 0 2px var(--card), 0 0 0 4px var(--text);}
+  @media (hover:hover){
+    .segbtn:hover{background:var(--control-hover); color:var(--text);}
+    .segbtn.on:hover{background:var(--accent); color:var(--accent-fg);}
+    .swatch:hover{transform:scale(1.06);}
+  }
+  /* ---- sleep timer and wake alarm: the bar's flyout ---- */
+  .sr{position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden;
+    clip:rect(0 0 0 0); white-space:nowrap; border:0;}
+  .nptimer{flex:0 0 auto; display:inline-flex; align-items:center; gap:2px;
+    font-size:11px; font-weight:600; letter-spacing:.04em; color:var(--text);
+    background:var(--control); border:1px solid var(--accent); border-radius:999px;
+    padding:0 2px 0 10px; min-height:40px;}
+  .nptimer[hidden]{display:none;}
+  .nptimer button{width:40px; height:40px; padding:0; display:flex; align-items:center;
+    justify-content:center; border:none; background:transparent; color:var(--text-2);
+    border-radius:50%; cursor:pointer; font-size:13px; line-height:1;}
+  #btn-timer[aria-expanded="true"]{background:var(--accent); color:var(--accent-fg);
+    border-color:transparent;}
+  .flyout{position:fixed; right:12px; left:auto; z-index:40;
+    bottom:calc(var(--npbar-h, 134px) + 8px);
+    width:min(340px, calc(100vw - 24px)); max-height:72vh; overflow:auto;
+    padding:14px; background:var(--card); color:var(--text);
+    -webkit-backdrop-filter:blur(24px) saturate(170%); backdrop-filter:blur(24px) saturate(170%);
+    border:1px solid var(--stroke-strong); border-radius:12px; box-shadow:var(--shadow-2);}
+  .flyout[hidden]{display:none;}
+  .flyhead{font-size:12px; font-weight:600; letter-spacing:.08em; color:var(--text-3);
+    margin:0 0 8px;}
+  .flyrow{display:flex; flex-wrap:wrap; gap:6px; margin:0 0 8px;}
+  .flybtn{border:1px solid var(--control-stroke); border-bottom-color:var(--control-stroke-b);
+    background:var(--control); color:var(--text); border-radius:var(--radius);
+    font-size:13px; font-weight:600; min-height:44px; padding:0 12px; cursor:pointer;}
+  .flybtn[aria-pressed="true"]{background:var(--accent); color:var(--accent-fg);
+    border-color:transparent;}
+  .flybtn[disabled]{opacity:.45; cursor:default;}
+  .flynote{font-size:12px; color:var(--text-2); line-height:16px; margin:0 0 10px;}
+  .flysep{height:1px; background:var(--stroke); margin:12px 0;}
+  .flyout label.f{margin:8px 0 6px;}
+  .tgl{display:inline-flex; align-items:center; gap:10px; border:none; background:transparent;
+    color:var(--text); font-size:13px; font-weight:600; cursor:pointer; min-height:44px;
+    padding:0;}
+  .tgl .track{width:40px; height:20px; border-radius:10px; background:var(--control-stroke-b);
+    border:1px solid var(--stroke-strong); position:relative; flex:0 0 auto;
+    transition:background .15s ease;}
+  .tgl .knob{position:absolute; top:2px; left:2px; width:14px; height:14px; border-radius:50%;
+    background:var(--text-2); transition:transform .15s ease, background .15s ease;}
+  .tgl[aria-checked="true"] .track{background:var(--accent); border-color:transparent;}
+  .tgl[aria-checked="true"] .knob{transform:translateX(20px); background:var(--accent-fg);}
+  @media (hover:hover){
+    .flybtn:hover{background:var(--control-hover);}
+    .flybtn[aria-pressed="true"]:hover{background:var(--accent);}
+    .nptimer button:hover{background:var(--control-hover); color:var(--text);}
+  }
+  /* ---- history: one card at the top, plain rows below ---- */
+  .headrow{display:flex; align-items:center; justify-content:space-between; gap:12px;
+    margin:0 0 8px;}
+  .headrow h2{margin:0;}
+  .textbtn{border:none; background:transparent; color:var(--accent); font-size:13px;
+    font-weight:600; cursor:pointer; min-height:44px; padding:0 8px;
+    border-radius:var(--radius);}
+  .htime{font-size:11px; color:var(--text-3); margin:6px 0 12px;}
+  .hrow{display:flex; gap:10px; align-items:center; padding:10px 2px;
+    border-top:1px solid var(--stroke);}
+  .hrow .markwrap{flex:0 0 auto; width:40px; height:40px; border-radius:var(--radius);
+    background:var(--deep); position:relative; overflow:hidden;}
+  .hrow .markletter{position:absolute; inset:0; display:flex; align-items:center;
+    justify-content:center; color:var(--gold); font-size:18px; font-weight:700;}
+  .hrow .mark{position:absolute; inset:0; width:40px; height:40px; object-fit:cover; background:#fff;}
+  .hrow .info{flex:1 1 auto; min-width:0;}
+  .hrow .nm{font-size:14px; font-weight:600; color:var(--text);
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .hrow .pl{font-size:12px; color:var(--text-2);
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .hrow .play{flex:0 0 auto; background:var(--accent); color:var(--accent-fg); border:none;
+    border-radius:var(--radius); font-size:13px; font-weight:600; padding:0 14px;
+    cursor:pointer; min-height:44px;}
+  .hrow .fav{flex:0 0 auto; width:44px; height:44px; border-radius:var(--radius); cursor:pointer;
+    border:1px solid var(--control-stroke); background:var(--control); color:var(--text-2);
+    font-size:18px; line-height:1; padding:0;}
+  .hrow .fav.on{color:#c98a00; border-color:var(--gold);}
+  .hrow .rm{flex:0 0 auto; width:44px; height:44px; border-radius:var(--radius); cursor:pointer;
+    border:1px solid var(--control-stroke); background:var(--control); color:var(--text-2);
+    font-size:14px; padding:0;}
+  :root[data-theme="dark"] .hrow .fav.on{color:var(--gold);}
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]) .hrow .fav.on{color:var(--gold);}
+  }
+  @media (hover:hover){
+    .hrow .rm:hover, .hrow .fav:hover{background:var(--control-hover);}
+    .textbtn:hover{text-decoration:underline;}
+  }
+  /* ---- the keyboard shortcuts panel ---- */
+  .overlay{position:fixed; inset:0; z-index:50; display:flex; align-items:center;
+    justify-content:center; padding:16px; background:rgba(0,0,0,.45);}
+  .overlay[hidden]{display:none;}
+  .panel{width:min(420px, 100%); max-height:82vh; overflow:auto; padding:16px;
+    background:var(--card); color:var(--text); border:1px solid var(--stroke-strong);
+    border-radius:12px; box-shadow:var(--shadow-2);
+    -webkit-backdrop-filter:blur(24px) saturate(170%); backdrop-filter:blur(24px) saturate(170%);}
+  .keyrow{display:flex; justify-content:space-between; align-items:center; gap:12px;
+    padding:9px 0; border-top:1px solid var(--stroke); font-size:13px; color:var(--text-2);}
+  .keyrow:first-of-type{border-top:none;}
+  kbd{font-family:inherit; font-size:12px; font-weight:600; background:var(--control);
+    border:1px solid var(--control-stroke-b); border-radius:4px; padding:2px 6px;
+    color:var(--text); white-space:nowrap;}
+  /* ---- the world map ---- */
+  #mapbar{display:flex; gap:8px; flex-wrap:wrap; margin:0 0 10px;}
+  #mapbar select{width:auto; flex:1 1 160px;}
+  #mapcanvas{height:56vh; min-height:260px; border-radius:12px; overflow:hidden;
+    border:1px solid var(--stroke); box-shadow:var(--shadow-1); background:var(--mica-b);}
+  .clbl{width:36px; height:36px; border-radius:50%; display:flex; align-items:center;
+    justify-content:center; background:var(--accent); color:var(--accent-fg);
+    font:700 12px/1 "Segoe UI",system-ui,sans-serif; border:2px solid #fff;
+    box-shadow:0 2px 6px rgba(0,0,0,.3); box-sizing:border-box;}
+  .sdot{width:14px; height:14px; border-radius:50%; background:var(--accent);
+    border:2px solid #fff; box-shadow:0 1px 4px rgba(0,0,0,.35); box-sizing:border-box;}
+  .mapcard{position:fixed; left:12px; right:12px; z-index:45; max-width:656px; margin:0 auto;
+    bottom:calc(var(--npbar-h, 134px) + 8px); display:flex; gap:12px; align-items:center;
+    padding:12px; background:var(--card); color:var(--text);
+    border:1px solid var(--stroke-strong); border-radius:12px; box-shadow:var(--shadow-2);
+    -webkit-backdrop-filter:blur(24px) saturate(170%); backdrop-filter:blur(24px) saturate(170%);}
+  .mapcard[hidden]{display:none;}
+  .mapcard .st{border:none; box-shadow:none; background:transparent; margin:0; padding:0;
+    flex:1 1 auto;}
+  .mapcard .mclose{flex:0 0 auto; width:44px; height:44px; border-radius:var(--radius);
+    border:1px solid var(--control-stroke); background:var(--control); color:var(--text-2);
+    cursor:pointer; font-size:14px; padding:0;}
 </style>
 </head>
 <body>
@@ -141,69 +566,142 @@
       <circle cx="32" cy="32" r="5" fill="#f5c542"/>
       <path d="M32 14 v10 M32 40 v10 M14 32 h10 M40 32 h10 M19 19 l7 7 M38 38 l7 7 M45 19 l-7 7 M26 38 l-7 7" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
     </svg>
-    <h1>WORLDWIDE ESSENCE RADIO NUMBER 2</h1>
-    <p class="sub">Essence takes you to the station. Any station, anywhere.</p>
+    <h1>ED WHITE RADIO</h1>
+    <p class="sub">Any station, anywhere — the world's radio in the Essence player.</p>
     <div class="switchrow">SOUND
       <button class="switch on" id="sw-sound" aria-pressed="true">ON</button>
     </div>
   </header>
 
-  <div id="player">
-    <div id="np-name">Nothing playing yet</div>
-    <div id="np-place">Pick a station — your locals are standing ready below.</div>
-    <div id="np-status">The directory: 70,000+ stations, reached by link, free.</div>
-    <div class="prow">
-      <button class="pbtn" id="btn-play">▶ PLAY</button>
-      <button class="pbtn" id="btn-stop">■ STOP</button>
-      <span id="band-ind" title="She is an AM + FM radio">AM · FM</span>
-    </div>
-    <div class="volrow">
-      <span class="vl">VOLUME</span>
-      <input type="range" id="vol" min="0" max="100" value="80" aria-label="Volume">
-      <span id="vol-level">80%</span>
-    </div>
-    <div class="ctlrow">
-      <div id="knob" role="slider" aria-label="Tuning knob — drag in a circle to tune through the stations" tabindex="0">
-        <div id="knob-needle"></div><div class="cap"></div>
-      </div>
-      <div class="ctlbtns">
-        <button class="pbtn" id="btn-auto">AUTO SEARCH</button>
-        <button class="pbtn" id="btn-scan">SCAN ▸▸ NEXT STATION</button>
-      </div>
-    </div>
-    <div id="needle">ON THE NEEDLE: turn the tuning knob to walk the shelf —
-      or tap AUTO SEARCH and she builds the shelf herself.</div>
-    <div id="shelf-list"></div>
-    <div class="whose">Played in the ESSENCE PLAYER — our own player machinery.
-      The stream itself is the station's own, and it stays the station's.</div>
-  </div>
+  <div id="shell">
+    <!-- THE NAVIGATION RAIL — the sections of the radio (it becomes the
+         bottom bar on a narrow phone) -->
+    <nav id="rail" aria-label="Sections">
+      <button class="railbtn" type="button" data-nav="home" aria-label="Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5"/><path d="M6.5 10.5V19h11v-8.5"/></svg><span>Home</span></button>
+      <button class="railbtn" type="button" data-nav="search" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M15.5 15.5 20 20"/></svg><span>Search</span></button>
+      <button class="railbtn" type="button" data-nav="locals" aria-label="My Locals"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20c3.5-4 5.5-6.8 5.5-9.3a5.5 5.5 0 1 0-11 0C6.5 13.2 8.5 16 12 20z"/><circle cx="12" cy="10.5" r="2"/></svg><span>Locals</span></button>
+      <button class="railbtn" type="button" data-nav="world" aria-label="Whole World"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2.6 2.4 2.6 13.6 0 16M12 4c-2.6 2.4-2.6 13.6 0 16"/></svg><span>World</span></button>
+      <button class="railbtn" type="button" data-nav="otr" aria-label="Old Time Radio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><path d="M12 7.5V12l3 2"/></svg><span>Old Time</span></button>
+      <button class="railbtn" type="button" data-nav="settings" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 4.2v2.1M12 17.7v2.1M4.2 12h2.1M17.7 12h2.1M6.6 6.6l1.5 1.5M15.9 15.9l1.5 1.5M17.4 6.6l-1.5 1.5M8.1 15.9l-1.5 1.5"/></svg><span>Settings</span></button>
+    </nav>
 
-  <main>
-    <!-- INDEX — the directory bar: small buttons, a directory on
-         every button (the Captain's button law, the Essence way) -->
+    <div id="content">
+      <!-- THE COMMAND BAR — back, and the search box -->
+      <div id="cmdbar">
+        <button id="btn-back" type="button" aria-label="Back" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></button>
+        <div class="csearch">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M15.5 15.5 20 20"/></svg>
+          <input type="search" id="cmd-search" placeholder="Search stations, towns, kinds" aria-label="Search stations by name, town or kind" autocomplete="off">
+        </div>
+      </div>
+
+      <main>
+        <!-- DIAL — the tuning knob, auto search and the seek scan -->
+        <section class="screen" id="scr-dial">
+      <button class="back" data-go="index"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg>BACK</button>
+      <h2>The Dial</h2>
+      <div class="dialcard">
+        <div class="prow">
+          <span id="band-ind" title="She is an AM + FM radio">AM · FM</span>
+        </div>
+        <div class="ctlrow">
+          <div id="knob" role="slider" aria-label="Tuning knob — drag in a circle to tune through the stations" tabindex="0">
+            <div id="knob-needle"></div><div class="cap"></div>
+          </div>
+          <div class="ctlbtns">
+            <button class="pbtn" id="btn-auto">AUTO SEARCH</button>
+            <button class="pbtn" id="btn-scan">SCAN ▸▸ NEXT STATION</button>
+          </div>
+        </div>
+        <div id="needle">ON THE NEEDLE: turn the tuning knob to walk the shelf —
+          or tap AUTO SEARCH and she builds the shelf herself.</div>
+      </div>
+      <div id="shelf-list"></div>
+      <div class="whose">Played in the ESSENCE PLAYER — our own player machinery.
+        The stream itself is the station's own, and it stays the station's.</div>
+    </section>
+
     <section class="screen live" id="scr-index">
+      <!-- THE START GRID — live tiles, one per part of the radio -->
+      <div class="tilegrid">
+        <button class="tile accent wide" id="tile-np" type="button">
+          <span class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 17V6l9-1.5v10.5"/><circle cx="7" cy="17" r="2"/><circle cx="16" cy="15" r="2"/></svg></span>
+          <span class="tn" id="tile-np-name">Nothing playing yet</span>
+          <span class="tl" id="tile-np-place">Pick a station — the bar at the bottom plays her.</span>
+        </button>
+        <button class="tile" data-go="world" type="button">
+          <span class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M15.5 15.5 20 20"/></svg></span>
+          <span class="tn">Search</span>
+          <span class="tl">By station name, by town, by kind — the free shelf.</span>
+        </button>
+        <button class="tile" data-go="local" type="button">
+          <span class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20c3.5-4 5.5-6.8 5.5-9.3a5.5 5.5 0 1 0-11 0C6.5 13.2 8.5 16 12 20z"/><circle cx="12" cy="10.5" r="2"/></svg></span>
+          <span class="tn">My Locals</span>
+          <span class="tl" id="tile-local-town">Lansing / Holt, Michigan</span>
+        </button>
+        <button class="tile" id="tile-world" type="button">
+          <span class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2.6 2.4 2.6 13.6 0 16M12 4c-2.6 2.4-2.6 13.6 0 16"/></svg></span>
+          <span class="tn">Whole World</span>
+          <span class="tl">The world's most-loved stations, 70,000+ strong.</span>
+        </button>
+        <button class="tile" id="tile-dial" type="button">
+          <span class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 12l4-3"/><circle cx="12" cy="12" r="1.1" fill="currentColor" stroke="none"/></svg></span>
+          <span class="tn">AM/FM Dial</span>
+          <span class="tl">The tuning knob, auto search and scan.</span>
+        </button>
+        <button class="tile" data-go="otr" type="button">
+          <span class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><path d="M12 7.5V12l3 2"/></svg></span>
+          <span class="tn">Old Time Radio</span>
+          <span class="tl">The stories radio used to tell.</span>
+        </button>
+        <button class="tile" data-go="fav" type="button">
+          <span class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5l2.3 4.7 5.2.8-3.8 3.6.9 5.1L12 16.3 7.4 18.7l.9-5.1L4.5 10l5.2-.8z"/></svg></span>
+          <span class="tn">Favorites</span>
+          <span class="tl" id="tile-fav-line">The stations you starred.</span>
+        </button>
+        <button class="tile" data-go="history" type="button">
+          <span class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 5v3.6h3.6"/><path d="M12 8.5V12l2.6 1.6"/></svg></span>
+          <span class="tn">History</span>
+          <span class="tl">The stations you played, newest first.</span>
+        </button>
+        <button class="tile" data-go="map" type="button">
+          <span class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5 9 4.5l6 2 5-2v13l-5 2-6-2-5 2z"/><path d="M9 4.5v13M15 6.5v13"/></svg></span>
+          <span class="tn">World Map</span>
+          <span class="tl">Find a station by its place on the map.</span>
+        </button>
+      </div>
+
+      <!-- INDEX — the directory bar: small buttons, a directory on
+           every button (the Captain's button law, the Essence way) -->
+      <p class="tilehead">DIRECTORIES</p>
       <div class="dirbar">
         <button class="dirbtn blue" data-go="world">
-          <span class="t">🔍 SEARCH DIRECTORY</span>
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M15.5 15.5 20 20"/></svg></span>
+          <span class="t">SEARCH DIRECTORY</span>
           <span class="d">Her front door — by station name, by town, by kind. Every station here is free to hear.</span>
         </button>
         <button class="dirbtn gold" data-go="captain">
-          <span class="t">★ CAPTAIN RICK'S RADIO STATION</span>
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5l2.3 4.7 5.2.8-3.8 3.6.9 5.1L12 16.3 7.4 18.7l.9-5.1L4.5 10l5.2-.8z"/></svg></span>
+          <span class="t">CAPTAIN RICK'S RADIO STATION</span>
           <span class="d">His own directory of tracks — his music, his recordings. First in the lineup.</span>
         </button>
         <button class="dirbtn" data-go="local">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20c3.5-4 5.5-6.8 5.5-9.3a5.5 5.5 0 1 0-11 0C6.5 13.2 8.5 16 12 20z"/><circle cx="12" cy="10.5" r="2"/></svg></span>
           <span class="t">LOCALS DIRECTORY</span>
           <span class="d" id="idx-local-line">Standing ready on your locals — no hunting.</span>
         </button>
         <button class="dirbtn" data-go="otr">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><path d="M12 7.5V12l3 2"/></svg></span>
           <span class="t">OLD-TIME DIRECTORY</span>
           <span class="d">The stories radio used to tell — the golden-age shows, free to hear.</span>
         </button>
         <button class="dirbtn" data-go="services">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 17V6l9-1.5v10.5"/><circle cx="7" cy="17" r="2"/><circle cx="16" cy="15" r="2"/></svg></span>
           <span class="t">MUSIC DOORS DIRECTORY</span>
           <span class="d">Spotify and the other music places — their doors into Essence.</span>
         </button>
         <button class="dirbtn" data-go="about">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".7" fill="currentColor" stroke="none"/></svg></span>
           <span class="t">ABOUT THIS RADIO</span>
           <span class="d">What she is, whose is whose.</span>
         </button>
@@ -212,7 +710,7 @@
 
     <!-- LOCAL -->
     <section class="screen" id="scr-local">
-      <button class="back" data-go="index">← BACK</button>
+      <button class="back" data-go="index"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg>BACK</button>
       <h2>Your Local Stations</h2>
       <p class="note"><b>THE SCAN NAMES ITS ROAD.</b> A scan hears one of two ways:
         the <b>PLACE ROAD</b> — the directory's stations for your place, AM and FM
@@ -253,7 +751,7 @@
 
     <!-- SEARCH — her front door -->
     <section class="screen" id="scr-world">
-      <button class="back" data-go="index">← BACK</button>
+      <button class="back" data-go="index"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg>BACK</button>
       <h2>Search Free Radio</h2>
       <p class="note"><b>Every station here is free to hear.</b> The whole directory is a
         free shelf — 70,000+ stations, no key, no charge, and searching her costs
@@ -287,7 +785,7 @@
 
     <!-- OLD TIME RADIO -->
     <section class="screen" id="scr-otr">
-      <button class="back" data-go="index">← BACK</button>
+      <button class="back" data-go="index"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg>BACK</button>
       <h2>Old Time Radio</h2>
       <p class="note"><b>The stories radio used to tell — free to hear.</b> The
         golden-age shows, and the stations that still play them around the
@@ -313,8 +811,8 @@
 
     <!-- CAPTAIN'S STATION -->
     <section class="screen" id="scr-captain">
-      <button class="back" data-go="index">← BACK</button>
-      <h2>★ Captain Rick's Radio Station</h2>
+      <button class="back" data-go="index"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg>BACK</button>
+      <h2>Captain Rick's Radio Station</h2>
       <p class="note">The Captain's OWN channel — his claim-free generated music and his own
         recordings, from the house library, labeled honestly as his. Essence takes you to
         stations all over the world; this one is his. And like every station in this Radio,
@@ -329,7 +827,7 @@
 
     <!-- MUSIC SERVICES -->
     <section class="screen" id="scr-services">
-      <button class="back" data-go="index">← BACK</button>
+      <button class="back" data-go="index"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg>BACK</button>
       <h2>Music Services</h2>
       <p class="note">Spotify and the other music places, as LINKED DOORS into Essence —
         their official roads in, on Essence's terms. A door takes you into their service,
@@ -342,9 +840,9 @@
 
     <!-- ABOUT -->
     <section class="screen" id="scr-about">
-      <button class="back" data-go="index">← BACK</button>
-      <h2>About This Radio</h2>
-      <p class="note"><b>Worldwide Essence Radio Number 2, by AARPOTECH.</b> She reads the Radio
+      <button class="back" data-go="index"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg>BACK</button>
+      <h2>About Ed White Radio</h2>
+      <p class="note"><b>Ed White Radio, by AARPOTECH.</b> She reads the Radio
         Browser community directory — a free, open directory of 70,000+ stations
         worldwide, no key, reached by link — and takes you to the station you pick.
         Search is her front door: by station name, by town or place, and by kind —
@@ -383,9 +881,11 @@
         cellular radiotelephone bands, and modifying a receiver to receive cellular
         transmissions voids its certification under 47 CFR 15.121(d). Third-party
         antennas and receivers are your own equipment, installed at your own risk.</p>
-      <p class="note"><b>Her controls:</b> the VOLUME stands on the player's face with
-        its level shown — every station plays at your hand, not the station's. The
-        TUNING KNOB walks the shelf (drag it in a circle; the station under the
+      <p class="note"><b>Her controls:</b> the NOW-PLAYING BAR stands docked at the bottom
+        of every screen — the station and its place, the live state, play and stop,
+        previous and next from the list you picked her from, the VOLUME with its mute,
+        and the output device where the browser has one. The TUNING KNOB stands on the
+        DIAL screen and walks the shelf (drag it in a circle; the station under the
         needle is named as you turn, and she plays when it settles). AUTO SEARCH
         builds the shelf herself — locals first, then the world. SCAN is the seek:
         one tap hunts to the next station. The LOCAL SCAN stands up all your local
@@ -398,17 +898,207 @@
       <p class="note"><b>Hands:</b> she takes a finger and a mouse alike — a mouse is a
         controller on this Radio, the same press either way.</p>
     </section>
+
+    <!-- FAVORITES — the stations the listener starred -->
+    <section class="screen" id="scr-fav">
+      <button class="back" data-go="index"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg>BACK</button>
+      <h2>Favorites</h2>
+      <p class="note">Every station you starred stands here. Tap the <b>☆</b> on any
+        station to keep her, and the <b>★</b> to let her go — the list stays on this device.</p>
+      <div id="fav-list"></div>
+    </section>
+    <!-- SETTINGS — theme, accent colour, Mica strength, band and home place -->
+    <section class="screen" id="scr-settings">
+      <button class="back" data-go="index"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg>BACK</button>
+      <h2>Settings</h2>
+      <p class="note">Everything here stays on this device and stands as you leave it —
+        put her back to how she shipped any time with RESET TO DEFAULTS.</p>
+
+      <div class="setcard">
+        <p class="sethead">APPEARANCE</p>
+        <div class="setrow">
+          <span class="setlbl">Theme</span>
+          <div class="seg" role="group" aria-label="Theme">
+            <button class="segbtn" type="button" data-theme-set="light" aria-pressed="false">Light</button>
+            <button class="segbtn" type="button" data-theme-set="dark" aria-pressed="false">Dark</button>
+            <button class="segbtn" type="button" data-theme-set="system" aria-pressed="false">System</button>
+          </div>
+        </div>
+        <div class="setrow">
+          <span class="setlbl">Accent colour</span>
+          <div class="swatches" id="accent-swatches" role="group" aria-label="Accent colour"></div>
+        </div>
+        <div class="setrow">
+          <span class="setlbl">Mica and acrylic</span>
+          <select id="set-effects" aria-label="Mica and acrylic strength">
+            <option value="full">Full — Mica and acrylic</option>
+            <option value="soft">Soft — lighter blur</option>
+            <option value="off">Off — solid surfaces</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="setcard">
+        <p class="sethead">RADIO</p>
+        <div class="setrow">
+          <span class="setlbl">Default band</span>
+          <select id="set-band" aria-label="Default band">
+            <option value="">AM + FM — both bands</option>
+            <option value="AM">AM only</option>
+            <option value="FM">FM only</option>
+          </select>
+        </div>
+        <div class="setrow">
+          <span class="setlbl">Home place</span>
+          <span class="setval" id="set-home-line">Lansing / Holt, Michigan</span>
+        </div>
+        <div class="setrow col">
+          <label class="f" for="set-zip">ZIP code</label>
+          <input type="text" id="set-zip" placeholder="ZIP code — e.g. 48842" inputmode="numeric">
+          <button class="go" id="set-zip-go" type="button">STAND ON THIS ZIP</button>
+        </div>
+        <div class="setrow col">
+          <label class="f" for="set-city">…or name your town, state or country</label>
+          <input type="text" id="set-city" placeholder="Town or city — e.g. Lansing">
+          <label class="f" for="set-region">State (US) or country</label>
+          <input type="text" id="set-region" placeholder="e.g. Michigan">
+          <button class="go" id="set-place-go" type="button">STAND ON THIS PLACE</button>
+        </div>
+        <p class="note" id="set-msg">The locals shelf re-stands for whatever place you name.</p>
+      </div>
+
+      <button class="go" id="set-reset" type="button" style="background:var(--deep)">RESET TO DEFAULTS</button>
+      <p class="note" id="set-reset-line"></p>
+
+      <div class="setcard">
+        <p class="sethead">KEYBOARD</p>
+        <div class="setrow">
+          <span class="setlbl">Keyboard shortcuts</span>
+          <button class="flybtn" type="button" id="set-keys"><kbd>?</kbd> Show every key</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- HISTORY — the stations she has played, newest first -->
+    <section class="screen" id="scr-history">
+      <button class="back" data-go="index"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg>BACK</button>
+      <div class="headrow">
+        <h2>History</h2>
+        <button class="textbtn" type="button" id="hist-clear">Clear history</button>
+      </div>
+      <div id="hist-list"></div>
+    </section>
+
+    <!-- WORLD MAP — stations by their place on the map -->
+    <section class="screen" id="scr-map">
+      <button class="back" data-go="index"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg>BACK</button>
+      <h2>World Map</h2>
+      <div id="mapbar">
+        <select id="map-band" aria-label="Band">
+          <option value="">AM + FM — both bands</option>
+          <option value="AM">AM only</option>
+          <option value="FM">FM only</option>
+        </select>
+        <button class="flybtn" type="button" id="map-near">Stations near here</button>
+      </div>
+      <div id="mapcanvas" aria-label="Map of stations"></div>
+      <p class="note" id="map-msg">Opening the map…</p>
+    </section>
   </main>
 
-  <footer>Worldwide Essence Radio Number 2, by AARPOTECH — Lansing, Michigan, est. 2002.<br>
-  Directory: Radio Browser (radio-browser.info), a free community directory.</footer>
+      <footer>Ed White Radio, by AARPOTECH — Lansing, Michigan, est. 2002.<br>
+      Directory: Radio Browser (radio-browser.info), a free community directory.</footer>
+    </div>
+  </div>
+</div>
+
+<!-- THE NOW-PLAYING BAR — docked at the bottom, over every view -->
+<div id="npbar" role="region" aria-label="Now playing">
+  <div class="npin">
+    <div class="nprow">
+      <div class="nptxt">
+        <div id="np-name">Nothing playing yet</div>
+        <div id="np-place">Pick a station — your locals are standing ready.</div>
+        <div id="np-status">The directory: 70,000+ stations, reached by link, free.</div>
+      </div>
+      <span class="nplive" id="np-live"><span class="dot"></span><span id="np-live-t">READY</span></span>
+      <span class="nptimer" id="np-timer" hidden><span id="np-timer-t">15:00</span><button type="button" id="np-timer-cancel" aria-label="Cancel the sleep timer">✕</button></span>
+    </div>
+    <div class="npctl">
+      <button class="npi" id="btn-prev" type="button" aria-label="Previous station"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="2" height="14" rx="1"/><path d="M19 6l-9 6 9 6z"/></svg></button>
+      <button class="npi" id="btn-play" type="button" aria-label="Play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span id="btn-play-t">PLAY</span></button>
+      <button class="npi" id="btn-stop" type="button" aria-label="Stop"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.5"/></svg></button>
+      <button class="npi" id="btn-next" type="button" aria-label="Next station"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="16" y="5" width="2" height="14" rx="1"/><path d="M5 6l9 6-9 6z"/></svg></button>
+      <button class="npi" id="btn-timer" type="button" aria-label="Sleep timer and wake alarm" aria-haspopup="dialog" aria-expanded="false" aria-controls="timerfly"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="6.6"/><path d="M12 9.6V13l2.4 1.6M4.8 4.8 7.4 7M19.2 4.8 16.6 7"/></svg></button>
+      <div class="npvol">
+        <button class="npi" id="btn-mute" type="button" aria-label="Mute" aria-pressed="false"><svg class="spk-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3L11 6v12l-4-3.5H4z"/><path d="M15 9.5a3.5 3.5 0 0 1 0 5M17.5 7a7 7 0 0 1 0 10"/></svg><svg class="spk-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3L11 6v12l-4-3.5H4z"/><path d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></svg></button>
+        <input type="range" id="vol" min="0" max="100" value="80" aria-label="Volume">
+        <span id="vol-level">80%</span>
+      </div>
+      <button class="npi" id="btn-output" type="button" aria-label="Output device" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10H4z"/><path d="M9 19h6"/></svg></button>
+    </div>
+    <div id="np-prog" aria-hidden="true"><i></i></div>
+  </div>
+</div>
+
+<!-- THE TIMER FLYOUT — the sleep timer and the wake alarm -->
+<div id="timerfly" class="flyout" role="dialog" aria-label="Sleep timer and wake alarm" hidden>
+  <p class="flyhead">SLEEP TIMER</p>
+  <p class="flynote" id="sleep-status" aria-live="polite">Not set — she plays on.</p>
+  <div class="flyrow" role="group" aria-label="Sleep after">
+    <button class="flybtn" type="button" data-sleep="15" aria-pressed="false">15 min</button>
+    <button class="flybtn" type="button" data-sleep="30" aria-pressed="false">30 min</button>
+    <button class="flybtn" type="button" data-sleep="45" aria-pressed="false">45 min</button>
+    <button class="flybtn" type="button" data-sleep="60" aria-pressed="false">60 min</button>
+    <button class="flybtn" type="button" data-sleep="90" aria-pressed="false">90 min</button>
+  </div>
+  <div class="flyrow">
+    <button class="flybtn" type="button" id="sleep-cancel" aria-label="Cancel the sleep timer">Cancel timer</button>
+  </div>
+  <div class="flysep"></div>
+  <p class="flyhead">WAKE ALARM</p>
+  <div class="flyrow">
+    <button class="tgl" type="button" id="alarm-on" role="switch" aria-checked="false" aria-label="Wake alarm">
+      <span class="track"><span class="knob"></span></span><span id="alarm-on-t">Off</span>
+    </button>
+  </div>
+  <label class="f" for="alarm-time">Wake at</label>
+  <input type="time" id="alarm-time" value="07:00">
+  <label class="f" for="alarm-station">Wake to</label>
+  <select id="alarm-station" aria-label="Station to wake to"></select>
+  <p class="flynote" id="alarm-status" aria-live="polite">The alarm is off.</p>
+</div>
+
+<p id="sr-live" class="sr" role="status" aria-live="polite"></p>
+
+<!-- THE CHOSEN STATION, above the bar on the map -->
+<div id="mapcard" class="mapcard" hidden></div>
+
+<!-- THE KEYBOARD SHORTCUTS PANEL -->
+<div id="keyspanel" class="overlay" role="dialog" aria-modal="true" aria-label="Keyboard shortcuts" hidden>
+  <div class="panel">
+    <div class="headrow">
+      <h2>Keyboard shortcuts</h2>
+      <button class="textbtn" type="button" id="keys-close">Close</button>
+    </div>
+    <div class="keyrow"><span>Play or stop her</span><span><kbd>Space</kbd></span></div>
+    <div class="keyrow"><span>Previous station</span><span><kbd>←</kbd></span></div>
+    <div class="keyrow"><span>Next station</span><span><kbd>→</kbd></span></div>
+    <div class="keyrow"><span>Volume up / down</span><span><kbd>↑</kbd> <kbd>↓</kbd></span></div>
+    <div class="keyrow"><span>Mute</span><span><kbd>M</kbd></span></div>
+    <div class="keyrow"><span>Search box</span><span><kbd>/</kbd> or <kbd>Ctrl</kbd>+<kbd>K</kbd></span></div>
+    <div class="keyrow"><span>Star the playing station</span><span><kbd>F</kbd></span></div>
+    <div class="keyrow"><span>Home, Search, Locals, World, Old Time, Settings</span><span><kbd>1</kbd>–<kbd>6</kbd></span></div>
+    <div class="keyrow"><span>Close a panel, or go back</span><span><kbd>Esc</kbd></span></div>
+    <div class="keyrow"><span>This list</span><span><kbd>?</kbd></span></div>
+  </div>
 </div>
 
 <audio id="essence-player" preload="none"></audio>
 
 <script>
 "use strict";
-/* WORLDWIDE ESSENCE RADIO NUMBER 2 — the panel.
+/* ED WHITE RADIO — the panel.
    Plain script for every phone: iPhone Safari (including older) first,
    Android Chrome beside it. No libraries. The directory is reached by
    link; the streams are the stations' own. */
@@ -417,7 +1107,7 @@ var MIRRORS = ["https://de1.api.radio-browser.info",
                "https://de2.api.radio-browser.info",
                "https://nl1.api.radio-browser.info"];
 var HOME = {city:"Lansing", also:["East Lansing","Holt"], region:"Michigan", cc:"US"};
-var VERSION = "1.1";
+var VERSION = "1.2";
 /* For copies opened as a file: put the web address of the folder holding
    your hosted copy here (ending in /). Hosted copies can leave it empty. */
 var UPDATE_BASE = "";
@@ -486,27 +1176,210 @@ $("sw-sound").addEventListener("click", function(){
   if(soundOn) proofTone();
 });
 
-/* ---------- screens ---------- */
-function go(name){
+/* ---------- screens, the rail and the back stack ----------
+   Every view has a way home: the rail's Home, the BACK button on each
+   section, and the command bar's back arrow which walks the stack of
+   where the listener has been. */
+var backStack = [], curScreen = "index", curNav = "home";
+var NAV_OF = {index:"home", world:"search", local:"locals", otr:"otr",
+              settings:"settings", fav:"", dial:"", captain:"", services:"", about:""};
+function showScreen(name){
+  var el = $("scr-" + name);
+  if(!el) return;
   var screens = document.querySelectorAll(".screen");
   for(var i=0;i<screens.length;i++) screens[i].className = "screen";
-  $("scr-" + name).className = "screen live";
+  el.className = "screen live";
+  curScreen = name;
+  curNav = NAV_OF[name] || "";
   window.scrollTo(0,0);
+  updateBack();
+  syncRail();
+  if(name === "map") openMapScreen();
+}
+function go(name){
+  if(name !== curScreen) backStack.push(curScreen);
+  showScreen(name);
+}
+function goHome(){ backStack = []; showScreen("index"); }
+function goBack(){
+  if(!backStack.length){ showScreen("index"); return; }
+  showScreen(backStack.pop());
+}
+function goWorld(){ go("world"); curNav = "world"; syncRail(); $("btn-top").click(); }
+function updateBack(){
+  var b = $("btn-back");
+  if(!b) return;
+  var can = curScreen !== "index";
+  b.disabled = !can;
+  b.setAttribute("aria-disabled", can ? "false" : "true");
+}
+function syncRail(){
+  var btns = document.querySelectorAll("#rail .railbtn");
+  for(var i=0;i<btns.length;i++){
+    if(btns[i].getAttribute("data-nav") === curNav) btns[i].setAttribute("aria-current", "page");
+    else btns[i].removeAttribute("aria-current");
+  }
 }
 var navs = document.querySelectorAll("[data-go]");
 for(var n=0;n<navs.length;n++){
-  navs[n].addEventListener("click", function(){ click(); go(this.getAttribute("data-go")); });
+  navs[n].addEventListener("click", function(){
+    click();
+    var to = this.getAttribute("data-go");
+    if(to === "index" && this.className.indexOf("back") >= 0) goHome();
+    else go(to);
+  });
 }
+function railGo(k){
+  if(k === "home") goHome();
+  else if(k === "search"){ go("world"); if($("in-name")) $("in-name").focus(); }
+  else if(k === "locals") go("local");
+  else if(k === "world") goWorld();
+  else if(k === "otr") go("otr");
+  else if(k === "settings") go("settings");
+}
+var railBtns = document.querySelectorAll("#rail .railbtn");
+for(var r=0;r<railBtns.length;r++){
+  railBtns[r].addEventListener("click", function(){
+    click();
+    railGo(this.getAttribute("data-nav"));
+  });
+}
+$("btn-back").addEventListener("click", function(){ click(); goBack(); });
+
+/* ---------- the command bar's search box ----------
+   It runs the three roads she already knows — by station name, by town
+   or place, and by kind — as the listener types, and the answer stands
+   on the Search screen below the box. */
+var cmdTimer = null, cmdLast = "";
+function kindMatch(q){
+  var sel = $("sel-kind");
+  if(!sel) return "";
+  var needle = q.toLowerCase(), opts = sel.options;
+  for(var i=0;i<opts.length;i++){
+    if(!opts[i].value) continue;
+    if(opts[i].value.toLowerCase().indexOf(needle) >= 0) return opts[i].value;
+  }
+  return "";
+}
+function pDir(path){
+  return new Promise(function(res){
+    fetchDir(path, function(l){ res(l || []); }, function(){ res([]); });
+  });
+}
+function pTown(q){
+  return fetch("https://nominatim.openstreetmap.org/search?q=" + encodeURIComponent(q) +
+        "&format=json&limit=1&addressdetails=1&accept-language=en")
+    .then(function(r){ return r.json(); })
+    .then(function(g){
+      if(!g || !g.length) return [];
+      var addr = g[0].address || {};
+      var lat = parseFloat(g[0].lat), lon = parseFloat(g[0].lon);
+      var cc = (addr.country_code || "").toUpperCase();
+      var region = addr.state || addr.province || "";
+      return new Promise(function(res){
+        function whole(){ fetchDir(stationsPath(cc, ""), function(p){ res(townMatches(q, lat, lon, p)); }, function(){ res([]); }); }
+        if(!cc || !region){ whole(); return; }
+        fetchDir(stationsPath(cc, region), function(pool){
+          if(pool && pool.length) res(townMatches(q, lat, lon, pool));
+          else whole();
+        }, function(){ res([]); });
+      });
+    })
+    .catch(function(){ return []; });
+}
+function runQuickSearch(q){
+  var box = $("world-list");
+  box.innerHTML = '<p class="note">Asking the directory — by name, by town, by kind…</p>';
+  var seen = {}, out = [];
+  function add(list){
+    for(var i=0;i<list.length;i++){
+      var k = list[i].stationuuid || list[i].url_resolved || list[i].url;
+      if(!seen[k]){ seen[k] = 1; out.push(list[i]); }
+    }
+  }
+  var jobs = [];
+  jobs.push(pDir("/json/stations/search?name=" + encodeURIComponent(q) +
+                 "&hidebroken=true&order=votes&reverse=true"));
+  var kind = kindMatch(q);
+  if(kind) jobs.push(pDir("/json/stations/bytag/" + encodeURIComponent(kind) +
+                          "?hidebroken=true&order=votes&reverse=true"));
+  jobs.push(pTown(q));
+  Promise.all(jobs).then(function(lists){
+    for(var i=0;i<lists.length;i++) add(lists[i] || []);
+    out.sort(function(a, b){ return (b.votes || 0) - (a.votes || 0); });
+    var bf = bandFilter(out);
+    renderList(box, bf.list.slice(0, 40),
+      "Nothing by that word on any of her three roads — try another spelling.",
+      "Search “" + q + "” — by name, by town, by kind" + bf.note, bf.list.length);
+  });
+}
+function runCmdSearch(atOnce){
+  var q = $("cmd-search").value.trim();
+  if(cmdTimer) clearTimeout(cmdTimer);
+  if(q.length < 2) return;
+  if(atOnce){ if(q === cmdLast) return; cmdLast = q; doCmdSearch(q); return; }
+  cmdTimer = setTimeout(function(){
+    if(q === cmdLast) return;
+    cmdLast = q;
+    doCmdSearch(q);
+  }, 500);
+}
+function doCmdSearch(q){
+  if(curScreen !== "world") go("world");
+  if($("in-name")) $("in-name").value = q;
+  runQuickSearch(q);
+}
+$("cmd-search").addEventListener("input", function(){ runCmdSearch(false); });
+$("cmd-search").addEventListener("keydown", function(e){
+  if(e.key === "Enter"){ e.preventDefault(); runCmdSearch(true); }
+});
+
+/* ---------- the start grid's live tiles ---------- */
+$("tile-np").addEventListener("click", function(){
+  click();
+  if($("btn-play")) $("btn-play").focus();
+});
+$("tile-world").addEventListener("click", function(){
+  click(); goWorld();
+});
+$("tile-dial").addEventListener("click", function(){
+  click(); go("dial");
+  var k = $("knob");
+  if(k && k.focus) k.focus();
+});
 
 /* ---------- the Essence player ---------- */
 function setNP(name, pl, status){
   $("np-name").textContent = name;
   $("np-place").textContent = pl;
+  /* the Now Playing tile on the start grid says the same thing */
+  if($("tile-np-name")){
+    $("tile-np-name").textContent = name;
+    $("tile-np-place").textContent = pl;
+  }
   if(status) $("np-status").textContent = status;
 }
-function playURL(url, name, pl, mode, trackIdx){
+/* ---------- the now-playing bar's own parts ---------- */
+function setStatus(t){ if($("np-status")) $("np-status").textContent = t; }
+function setPlayLabel(t){ if($("btn-play-t")) $("btn-play-t").textContent = t; }
+function setLive(on){
+  var chip = $("np-live");
+  if(!chip) return;
+  chip.className = "nplive" + (on ? " on" : "");
+  $("np-live-t").textContent = on ? "LIVE" : "READY";
+}
+function setProg(pct){
+  var bar = $("np-prog") ? $("np-prog").firstChild : null;
+  if(bar) bar.style.width = pct + "%";
+}
+function playURL(url, name, pl, mode, trackIdx, station){
   unlockAudio();
   now = {mode:mode, name:name, place:pl, url:url, track:(typeof trackIdx === "number" ? trackIdx : -1)};
+  if(mode === "station"){
+    var st = station || {name:name, place:pl, url:url, url_resolved:url};
+    favById[url] = st;
+    rememberStation(st);
+  }
   player.src = url;
   player.volume = $("vol").value / 100;
   var p = player.play();
@@ -516,7 +1389,9 @@ function playURL(url, name, pl, mode, trackIdx){
   setNP(name, pl, mode === "captain"
     ? "Playing in the Essence player — the Captain's own channel."
     : "Playing in the Essence player. The stream is the station's own.");
-  $("btn-play").textContent = "▶ PLAYING";
+  setPlayLabel("PLAYING");
+  setLive(true);
+  setProg(mode === "captain" ? 0 : 100);
 }
 function stopPlay(){
   player.pause();
@@ -524,7 +1399,9 @@ function stopPlay(){
   now = {mode:"idle", name:"", place:"", url:"", track:-1};
   setNP("Nothing playing", "Pick a station — your locals are standing ready below.",
         "Stopped.");
-  $("btn-play").textContent = "▶ PLAY";
+  setPlayLabel("PLAY");
+  setLive(false);
+  setProg(0);
 }
 $("btn-play").addEventListener("click", function(){
   click();
@@ -535,6 +1412,19 @@ $("btn-stop").addEventListener("click", function(){ click(); stopPlay(); });
 $("vol").addEventListener("input", function(){
   player.volume = this.value / 100;
   $("vol-level").textContent = this.value + "%";
+  if(player.muted && this.value > 0){
+    player.muted = false;
+    $("btn-mute").className = "npi";
+    $("btn-mute").setAttribute("aria-pressed", "false");
+    $("btn-mute").setAttribute("aria-label", "Mute");
+  }
+});
+$("btn-mute").addEventListener("click", function(){
+  click();
+  player.muted = !player.muted;
+  this.className = "npi" + (player.muted ? " on" : "");
+  this.setAttribute("aria-pressed", player.muted ? "true" : "false");
+  this.setAttribute("aria-label", player.muted ? "Unmute" : "Mute");
 });
 player.addEventListener("ended", function(){
   if(now.mode === "captain"){
@@ -542,15 +1432,92 @@ player.addEventListener("ended", function(){
     playTrack(next);
   }
 });
+/* the seek bar: a station's stream shows LIVE, a track of the Captain's
+   channel shows how far along it stands */
+player.addEventListener("timeupdate", function(){
+  var d = player.duration;
+  if(isFinite(d) && d > 0) setProg(Math.min(100, (player.currentTime / d) * 100));
+  else if(now.mode !== "idle") setProg(100);
+});
+
+/* ---------- previous and next, from the list she was picked from ----------
+   Every rendered list keeps its own stations on the box that drew it, so
+   the bar's ‹ › step through the shelf, the locals, the favorites or a
+   search's results — whichever list the last station came from. */
+var playList = [], playIdx = -1;
+function markPlaying(list, idx){
+  playList = list || [];
+  playIdx = (typeof idx === "number" ? idx : -1);
+}
+function indexIn(list, url){
+  if(!list) return -1;
+  for(var i=0;i<list.length;i++)
+    if((list[i].url_resolved || list[i].url) === url) return i;
+  return -1;
+}
+function stepPlay(dir){
+  if(playList.length < 2){
+    setStatus("Nothing to step through yet — pick a station from a list first.");
+    return;
+  }
+  var i = ((playIdx < 0 ? 0 : playIdx) + dir + playList.length) % playList.length;
+  var it = playList[i];
+  if(!it) return;
+  if(it.file && it.title){   /* a track of the Captain's own channel */
+    playTrack(i);
+    return;
+  }
+  playURL(it.url_resolved || it.url, it.name,
+          [it.state, it.country].filter(Boolean).join(", "), "station", undefined, it);
+  markPlaying(playList, i);
+  var si = shelf.indexOf(it);
+  if(si >= 0){ shelfIdx = si; needleName(); }
+}
+$("btn-prev").addEventListener("click", function(){ click(); stepPlay(-1); });
+$("btn-next").addEventListener("click", function(){ click(); stepPlay(1); });
+
+/* ---------- the output device button, where the browser has one ----------
+   setSinkId is the platform's own road to another speaker; where the
+   browser does not offer it, the button stays out of her face. */
+var outIdx = -1;
+(function(){
+  var b = $("btn-output");
+  if(!b) return;
+  var can = !!(player.setSinkId && navigator.mediaDevices &&
+               navigator.mediaDevices.enumerateDevices);
+  b.hidden = !can;
+  if(!can) return;
+  b.addEventListener("click", function(){
+    click();
+    navigator.mediaDevices.enumerateDevices().then(function(devs){
+      var outs = [];
+      for(var i=0;i<devs.length;i++)
+        if(devs[i].kind === "audiooutput") outs.push(devs[i]);
+      if(!outs.length){ setStatus("No output device answered — she plays on this device's own speaker."); return; }
+      outIdx = (outIdx + 1) % outs.length;
+      var d = outs[outIdx];
+      return player.setSinkId(d.deviceId).then(function(){
+        setStatus("Output: " + (d.label || ("audio device " + (outIdx + 1))));
+      });
+    }).catch(function(){
+      setStatus("This browser would not move her to another output device.");
+    });
+  });
+})();
+
 player.addEventListener("error", function(){
-  if(now.mode !== "idle")
+  if(now.mode !== "idle"){
     setNP(now.name, now.place, "That stream went quiet — the station's road, not the Radio's. Pick another, or try again.");
+    setLive(false);
+    setPlayLabel("PLAY");
+  }
 }, true);
 
 function playTrack(i){
   var t = CHANNEL[i];
   playURL(t.file, "★ " + t.title + " — Captain Rick's Radio Station",
           t.kind + " · the Captain's own channel", "captain", i);
+  markPlaying(CHANNEL, i);
 }
 
 /* ---------- the tuning shelf, the knob, auto search, the seek scan ----------
@@ -585,6 +1552,7 @@ function setShelf(list, render, header){
       for(var i=0;i<shelf.length;i++) html += stationRow(shelf[i], false);
     }
     $("shelf-list").innerHTML = html;
+    $("shelf-list")._list = shelf;
     wireRows($("shelf-list"));
   }
   needleName();
@@ -594,7 +1562,8 @@ function playShelf(i){
   shelfIdx = ((i % shelf.length) + shelf.length) % shelf.length;
   var s = shelf[shelfIdx];
   playURL(s.url_resolved || s.url, s.name,
-          [s.state, s.country].filter(Boolean).join(", "), "station");
+          [s.state, s.country].filter(Boolean).join(", "), "station", undefined, s);
+  markPlaying(shelf, shelfIdx);
   needleName();
 }
 function bandFilter(list){
@@ -885,14 +1854,25 @@ function stationRow(s, captain){
   var mark = '<span class="markwrap"><span class="markletter">' + esc(letter) + '</span>' +
     (s.favicon ? '<img class="mark" src="' + esc(s.favicon) + '" alt="" loading="lazy" ' +
                  'onerror="this.remove()">' : "") + '</span>';
+  var url = s.url_resolved || s.url;
+  var isFav = false;
+  if(url){ favById[url] = s; isFav = favIdx(url) >= 0; }
+  var favBtn = url
+    ? '<button class="fav' + (isFav ? " on" : "") + '" data-fav-url="' + esc(url) +
+      '" aria-pressed="' + (isFav ? "true" : "false") + '" aria-label="' +
+      (isFav ? "Remove from favorites" : "Add to favorites") + '">' +
+      (isFav ? "★" : "☆") + '</button>'
+    : "";
   return '<div class="st' + (captain ? " captain" : "") + '">' + mark + '<div class="info">' +
     '<div class="nm">' + esc(s.name) + hls + '</div>' +
     '<div class="pl">' + esc(pl) + (pl ? " · " : "") + esc(meta) + dist + streamState(s) + '</div></div>' +
+    favBtn +
     '<button class="play" data-url="' + esc(s.url_resolved || s.url) +
     '" data-uuid="' + esc(s.stationuuid || "") +
     '" data-name="' + esc(s.name) + '" data-place="' + esc(pl) + '">▶ PLAY</button></div>';
 }
 function wireRows(box){
+  var list = box._list || null;
   var btns = box.querySelectorAll(".play");
   for(var i=0;i<btns.length;i++){
     btns[i].addEventListener("click", function(){
@@ -901,8 +1881,18 @@ function wireRows(box){
       if(uuid){ /* the directory's own courtesy: count the click, by link */
         fetchDir("/json/url/" + uuid, function(){}, function(){});
       }
-      playURL(this.getAttribute("data-url"), this.getAttribute("data-name"),
-              this.getAttribute("data-place"), "station");
+      var url = this.getAttribute("data-url");
+      var idx = indexIn(list, url);
+      playURL(url, this.getAttribute("data-name"), this.getAttribute("data-place"),
+              "station", undefined, (idx >= 0 ? list[idx] : null));
+      markPlaying(list, idx);
+    });
+  }
+  var stars = box.querySelectorAll(".fav");
+  for(var f=0;f<stars.length;f++){
+    stars[f].addEventListener("click", function(){
+      click();
+      toggleFav(this.getAttribute("data-fav-url"));
     });
   }
 }
@@ -922,8 +1912,162 @@ function renderList(box, stations, emptyMsg, foundLabel, total){
   }
   for(var i=0;i<stations.length;i++) html += stationRow(stations[i], false);
   box.innerHTML = html;
+  box._list = stations;
   wireRows(box);
 }
+
+/* ---------- favorites: the stations the listener starred ----------
+   A station's ★ rides in this device's own storage — nothing leaves
+   the phone. The Favorites tile and the Favorites screen read it. */
+var FAV_KEY = "edWhiteFavorites";
+var favById = {};
+function loadFavs(){
+  try{
+    var v = JSON.parse(localStorage.getItem(FAV_KEY) || "[]");
+    return (v && v.length) ? v : [];
+  }catch(e){ return []; }
+}
+var favs = loadFavs();
+function saveFavs(){
+  try{ localStorage.setItem(FAV_KEY, JSON.stringify(favs)); }catch(e){}
+}
+function favIdx(url){
+  for(var i=0;i<favs.length;i++) if(favs[i].url === url) return i;
+  return -1;
+}
+function updateFavLine(){
+  var line = $("tile-fav-line");
+  if(line) line.textContent = favs.length
+    ? favs.length + (favs.length === 1 ? " station starred" : " stations starred")
+    : "The stations you starred.";
+}
+function refreshFavButtons(url){
+  var on = favIdx(url) >= 0, btns = document.querySelectorAll(".fav");
+  for(var i=0;i<btns.length;i++){
+    if(btns[i].getAttribute("data-fav-url") !== url) continue;
+    btns[i].className = "fav" + (on ? " on" : "");
+    btns[i].textContent = on ? "★" : "☆";
+    btns[i].setAttribute("aria-pressed", on ? "true" : "false");
+    btns[i].setAttribute("aria-label", on ? "Remove from favorites" : "Add to favorites");
+  }
+}
+function renderFavs(){
+  var box = $("fav-list");
+  if(box){
+    box.innerHTML = favs.length
+      ? favs.map(function(s){ return stationRow(s, false); }).join("")
+      : '<p class="note">Nothing starred yet — on any station, tap the ☆ and she keeps her here.</p>';
+    box._list = favs;
+    wireRows(box);
+  }
+  updateFavLine();
+  renderAlarmStation();
+}
+function toggleFav(url){
+  if(!url) return;
+  var i = favIdx(url);
+  if(i >= 0) favs.splice(i, 1);
+  else if(favById[url]) favs.unshift(favById[url]);
+  else return;
+  saveFavs();
+  renderFavs();
+  refreshFavButtons(url);
+}
+
+/* ---------- history: the stations she has played, newest first ----------
+   The last fifty stand on this device only — nothing leaves the phone. */
+var HIST_KEY = "edWhiteHistory";
+function loadHistory(){
+  try{
+    var v = JSON.parse(localStorage.getItem(HIST_KEY) || "[]");
+    return (v && v.length) ? v : [];
+  }catch(e){ return []; }
+}
+var hist = loadHistory();
+function saveHistory(){
+  try{ localStorage.setItem(HIST_KEY, JSON.stringify(hist.slice(0, 50))); }catch(e){}
+}
+function timeAgo(ts){
+  if(!ts) return "";
+  var s = Math.floor((Date.now() - ts) / 1000);
+  if(s < 45) return "just now";
+  if(s < 3600) return Math.max(1, Math.round(s / 60)) + " min ago";
+  if(s < 86400) return Math.round(s / 3600) + " h ago";
+  if(s < 86400 * 7) return Math.round(s / 86400) + " days ago";
+  var d = new Date(ts);
+  try{ return d.toLocaleDateString(); }catch(e){ return ""; }
+}
+function rememberStation(s){
+  if(!s) return;
+  var url = s.url_resolved || s.url;
+  if(!url) return;
+  var copy = {}, k;
+  for(k in s){
+    if(k === "_at" || k === "_distKm") continue;
+    if(typeof s[k] === "string" || typeof s[k] === "number") copy[k] = s[k];
+  }
+  copy.url = copy.url || url;
+  copy.url_resolved = copy.url_resolved || url;
+  copy._at = Date.now();
+  var kept = hist.filter(function(h){ return (h.url_resolved || h.url) !== url; });
+  kept.unshift(copy);
+  hist = kept.slice(0, 50);
+  saveHistory();
+  renderHistory();
+}
+function histRow(s){
+  var pl = [s.state, s.country].filter(Boolean).join(", ") || s.place || "";
+  var url = s.url_resolved || s.url || "";
+  var letter = ((s.name || "?").replace(/^\s+/, "").charAt(0) || "?").toUpperCase();
+  var mark = '<span class="markwrap"><span class="markletter">' + esc(letter) + '</span>' +
+    (s.favicon ? '<img class="mark" src="' + esc(s.favicon) + '" alt="" loading="lazy" ' +
+                 'onerror="this.remove()">' : "") + '</span>';
+  favById[url] = s;
+  var isFav = favIdx(url) >= 0;
+  return '<div class="hrow">' + mark + '<div class="info">' +
+    '<div class="nm">' + esc(s.name) + '</div>' +
+    '<div class="pl">' + esc([pl, timeAgo(s._at)].filter(Boolean).join(" · ")) + '</div></div>' +
+    '<button class="fav' + (isFav ? " on" : "") + '" data-fav-url="' + esc(url) +
+    '" aria-pressed="' + (isFav ? "true" : "false") + '" aria-label="' +
+    (isFav ? "Remove from favorites" : "Add to favorites") + '">' + (isFav ? "★" : "☆") + '</button>' +
+    '<button class="play" data-url="' + esc(url) + '" data-uuid="' + esc(s.stationuuid || "") +
+    '" data-name="' + esc(s.name) + '" data-place="' + esc(pl) + '">▶ PLAY</button>' +
+    '<button class="rm" type="button" data-rm="' + esc(url) + '" aria-label="Remove ' +
+    esc(s.name) + ' from history">✕</button></div>';
+}
+function renderHistory(){
+  var box = $("hist-list");
+  if(!box) return;
+  if(!hist.length){
+    box.innerHTML = '<p class="note">Nothing yet — every station you play stands here, newest first.</p>';
+    return;
+  }
+  var html = stationRow(hist[0], false) +
+    '<p class="htime">Last heard ' + esc(timeAgo(hist[0]._at)) + '</p>';
+  if(hist.length > 1){
+    html += '<p class="tilehead">EARLIER</p>';
+    for(var i=1;i<hist.length;i++) html += histRow(hist[i]);
+  }
+  box.innerHTML = html;
+  box._list = hist;
+  wireRows(box);
+  var rms = box.querySelectorAll(".rm");
+  for(var r=0;r<rms.length;r++)
+    rms[r].addEventListener("click", function(){
+      click();
+      var url = this.getAttribute("data-rm");
+      hist = hist.filter(function(h){ return (h.url_resolved || h.url) !== url; });
+      saveHistory();
+      renderHistory();
+    });
+}
+if($("hist-clear")) $("hist-clear").addEventListener("click", function(){
+  click();
+  hist = [];
+  saveHistory();
+  renderHistory();
+  announce("History cleared.");
+});
 
 /* ---------- locals: automatic at open ---------- */
 function stationsPath(cc, state){
@@ -971,6 +2115,7 @@ function renderLocals(all){
   localPool = (wkarHome() ? WKAR_PINS : []).concat(all);
   findLocal();
   var parts = splitLocals(all), own = parts.own, rest = parts.rest;
+  var shown = [];
   var html = '<p class="note" style="font-size:15px;"><b>LOCALS OF ' +
     esc((place.city || place.region).toUpperCase()) +
     esc(place.region ? " · " + place.region.toUpperCase() : "") +
@@ -980,13 +2125,13 @@ function renderLocals(all){
             'University, East Lansing.</b> These are WKAR\'s own published stream ' +
             'addresses (their MSU and StreamGuys hosts, as WKAR itself publishes) — ' +
             'the rows play them direct: 90.5 FM · AM 870 NewsTalk · Radio Reading Service.</p>';
-    for(var p=0;p<WKAR_PINS.length;p++) html += stationRow(WKAR_PINS[p], false);
+    for(var p=0;p<WKAR_PINS.length;p++){ shown.push(WKAR_PINS[p]); html += stationRow(WKAR_PINS[p], false); }
   }
   if(!place.city){ /* a whole state or country */ }
   else if(own.length){
     html += '<p class="note"><b>' + esc(place.city) + "'s own — " + own.length +
             ' in the directory:</b></p>';
-    for(var j=0;j<own.length && j<40;j++) html += stationRow(own[j], false);
+    for(var j=0;j<own.length && j<40;j++){ shown.push(own[j]); html += stationRow(own[j], false); }
   } else {
     html += '<p class="note">The directory files no station under ' + esc(place.city) +
             "'s own name — here is the rest of " + esc(place.region || place.country) +
@@ -995,13 +2140,16 @@ function renderLocals(all){
   if(rest.length){
     html += '<p class="note"><b>Around ' + esc(place.region || place.country) +
             ' — ' + rest.length + ' more in the directory:</b></p>';
-    for(var k=0;k<rest.length && k<15;k++) html += stationRow(rest[k], false);
+    for(var k=0;k<rest.length && k<15;k++){ shown.push(rest[k]); html += stationRow(rest[k], false); }
   }
   if(!own.length && !rest.length && !wkarHome())
     html = '<p class="note">The directory lists nothing there yet — try SEARCH DIRECTORY.</p>';
   $("local-list").innerHTML = html;
+  $("local-list")._list = shown;
   wireRows($("local-list"));
   $("idx-local-line").textContent = "Standing ready: " + [place.city, place.region || place.cc].filter(Boolean).join(" · ") + " — no hunting.";
+  if($("tile-local-town")) $("tile-local-town").textContent =
+    [place.city, place.region || place.cc].filter(Boolean).join(" · ") || "Your own ground";
   setShelf((wkarHome() ? WKAR_PINS.slice() : []).concat(own, rest).slice(0, 55), false);
 }
 function findLocal(){
@@ -1025,18 +2173,27 @@ function setPlace(city, region, cc, also, label){
   place = {city:city, also:also || [], region:region, cc:cc};
   $("local-list").innerHTML = '<p class="note">Asking the directory…</p>';
   $("local-place-line").textContent = label;
+  rememberHome(label);
   localsQuery();
+}
+/* the home place the listener chose stands in Settings, and comes back
+   the next time she opens */
+function rememberHome(label){
+  settings.home = {city:place.city, also:(place.also || []).slice(), region:place.region,
+                   cc:place.cc, label:(label || "")};
+  saveSettings();
+  if($("set-home-line")){
+    var txt = [place.city, place.region || place.cc].filter(Boolean).join(" · ");
+    $("set-home-line").textContent = txt || "Your own ground";
+  }
 }
 function lookup(q){
   return fetch("https://nominatim.openstreetmap.org/search?q=" + encodeURIComponent(q) +
         "&format=json&limit=1&addressdetails=1&accept-language=en")
     .then(function(r){ if(!r.ok) throw new Error("http " + r.status); return r.json(); });
 }
-$("btn-set-place").addEventListener("click", function(){
-  click();
-  var town = $("in-city").value.trim(), area = $("in-region").value.trim();
+function applyTownPlace(town, area, line){
   var q = [town, area].filter(Boolean).join(", ");
-  var line = $("local-place-line");
   if(!q){ line.textContent = "Name a town, state or country first."; return; }
   line.textContent = "Finding " + q + " on the map…";
   lookup(q).then(function(g){
@@ -1046,13 +2203,12 @@ $("btn-set-place").addEventListener("click", function(){
     var region = a.state || a.province || "";
     var label = [city, region, a.country].filter(Boolean).join(", ");
     setPlace(city, region || a.country, a.country_code.toUpperCase(), [], "Home ground: " + label + ".");
+    line.textContent = "Home ground: " + label + ".";
   }).catch(function(){ line.textContent = "The map did not answer — try again."; });
-});
-$("btn-set-zip").addEventListener("click", function(){
-  click();
-  var zip = $("in-zip").value.trim();
-  if(!zip){ $("local-place-line").textContent = "Put in a ZIP code first — then she stands on it."; return; }
-  $("local-place-line").textContent = "Asking the ZIP book where " + zip + " is…";
+}
+function applyZipPlace(zip, line){
+  if(!zip){ line.textContent = "Put in a ZIP code first — then she stands on it."; return; }
+  line.textContent = "Asking the ZIP book where " + zip + " is…";
   fetch("https://api.zippopotam.us/us/" + encodeURIComponent(zip))
     .then(function(r){
       if(!r.ok) throw new Error("zip not in the book");
@@ -1060,14 +2216,24 @@ $("btn-set-zip").addEventListener("click", function(){
     })
     .then(function(z){
       var p = (z.places || [])[0];
-      if(!p){ $("local-place-line").textContent = "That ZIP names no place in the book — name the town below instead."; return; }
-      setPlace(p["place name"], p.state || "", "US", [],
-        "Home ground for now: " + p["place name"] + ", " + (p.state || "") +
-        " — by ZIP code " + zip + ", from the free ZIP book (Zippopotam.us). Travel with her: put in another ZIP anywhere and she's local there.");
+      if(!p){ line.textContent = "That ZIP names no place in the book — name the town instead."; return; }
+      var label = "Home ground for now: " + p["place name"] + ", " + (p.state || "") +
+        " — by ZIP code " + zip + ", from the free ZIP book (Zippopotam.us).";
+      setPlace(p["place name"], p.state || "", "US", [], label);
+      line.textContent = "Home ground for now: " + p["place name"] + ", " + (p.state || "") +
+        " — by ZIP code " + zip + ".";
     })
     .catch(function(){
-      $("local-place-line").textContent = "The ZIP book did not answer for " + zip + " — name the town below instead.";
+      line.textContent = "The ZIP book did not answer for " + zip + " — name the town instead.";
     });
+}
+$("btn-set-place").addEventListener("click", function(){
+  click();
+  applyTownPlace($("in-city").value.trim(), $("in-region").value.trim(), $("local-place-line"));
+});
+$("btn-set-zip").addEventListener("click", function(){
+  click();
+  applyZipPlace($("in-zip").value.trim(), $("local-place-line"));
 });
 $("btn-home-place").addEventListener("click", function(){
   click();
@@ -1146,7 +2312,7 @@ function townPool(town, lat, lon, region, cc){
     finishTown(town, lat, lon, pool);
   }, quiet);
 }
-function finishTown(town, lat, lon, pool){
+function townMatches(town, lat, lon, pool){
   var needle = town.toLowerCase(), near = [], named = [], i, s, d;
   for(i=0;i<pool.length;i++){
     s = pool[i]; d = null;
@@ -1156,7 +2322,10 @@ function finishTown(town, lat, lon, pool){
             ("," + (s.tags || "").toLowerCase() + ",").indexOf(needle) >= 0) named.push(s);
   }
   near.sort(function(a, b){ return a._distKm - b._distKm; });
-  var bf = bandFilter(near.concat(named));
+  return near.concat(named);
+}
+function finishTown(town, lat, lon, pool){
+  var bf = bandFilter(townMatches(town, lat, lon, pool));
   renderList($("world-list"), bf.list.slice(0, 40),
     "The directory places nothing in or around that town — try the name road, or a bigger neighbor.",
     "By town “" + town + "” — in and around her" + bf.note, bf.list.length);
@@ -1239,22 +2408,597 @@ function renderDoors(){
   for(var j=0;j<doors.length;j++) doors[j].addEventListener("click", function(){ click(); });
 }
 
+/* ---------- settings: theme, accent, Mica strength, band, home place ----------
+   Everything the listener sets here rides in this device's own storage
+   and stands as they left it the next time she opens. */
+var SET_KEY = "edWhiteSettings";
+var ACCENTS = [
+  {name:"Windows blue", key:"default", hex:"", fg:""},
+  {name:"Blue", hex:"#0078D4", fg:"#ffffff"},
+  {name:"Teal", hex:"#038387", fg:"#ffffff"},
+  {name:"Green", hex:"#107C10", fg:"#ffffff"},
+  {name:"Red", hex:"#D13438", fg:"#ffffff"},
+  {name:"Orange", hex:"#CA5010", fg:"#ffffff"},
+  {name:"Gold", hex:"#E9A400", fg:"#1b1b1b"},
+  {name:"Purple", hex:"#8764B8", fg:"#ffffff"},
+  {name:"Magenta", hex:"#C239B3", fg:"#ffffff"},
+  {name:"Pink", hex:"#E3008C", fg:"#ffffff"}
+];
+function defaultSettings(){
+  return {theme:"system", accent:"", accentFg:"", accentName:"default",
+          effects:"full", band:"", home:null,
+          alarm:{on:false, time:"07:00", url:"", name:""}};
+}
+function loadSettings(){
+  var s = {};
+  try{ s = JSON.parse(localStorage.getItem(SET_KEY) || "{}") || {}; }catch(e){ s = {}; }
+  var a = (s.alarm && typeof s.alarm === "object") ? s.alarm : {};
+  return {
+    theme:(s.theme === "light" || s.theme === "dark") ? s.theme : "system",
+    accent:s.accent || "", accentFg:s.accentFg || "",
+    accentName:s.accentName || "default",
+    effects:(s.effects === "soft" || s.effects === "off") ? s.effects : "full",
+    band:(s.band === "AM" || s.band === "FM") ? s.band : "",
+    home:s.home || null,
+    alarm:{on:!!a.on, time:a.time || "07:00", url:a.url || "", name:a.name || ""}
+  };
+}
+var settings = loadSettings();
+function saveSettings(){
+  try{ localStorage.setItem(SET_KEY, JSON.stringify(settings)); }catch(e){}
+}
+function applyTheme(){
+  var r = document.documentElement;
+  if(settings.theme === "light" || settings.theme === "dark") r.setAttribute("data-theme", settings.theme);
+  else r.removeAttribute("data-theme");
+  var bs = document.querySelectorAll("[data-theme-set]");
+  for(var i=0;i<bs.length;i++){
+    var on = bs[i].getAttribute("data-theme-set") === settings.theme;
+    bs[i].className = "segbtn" + (on ? " on" : "");
+    bs[i].setAttribute("aria-pressed", on ? "true" : "false");
+  }
+}
+function applyEffects(){
+  var r = document.documentElement;
+  if(settings.effects === "full") r.removeAttribute("data-effects");
+  else r.setAttribute("data-effects", settings.effects);
+  if($("set-effects")) $("set-effects").value = settings.effects;
+}
+function applyAccent(){
+  var r = document.documentElement;
+  if(settings.accent){
+    r.style.setProperty("--accent", settings.accent);
+    r.style.setProperty("--accent-fg", settings.accentFg || "#ffffff");
+  }else{
+    r.style.removeProperty("--accent");
+    r.style.removeProperty("--accent-fg");
+  }
+  var sw = document.querySelectorAll("#accent-swatches .swatch");
+  for(var i=0;i<sw.length;i++){
+    var a = ACCENTS[parseInt(sw[i].getAttribute("data-accent"), 10)] || {};
+    var on = (a.key || a.name) === settings.accentName;
+    sw[i].className = "swatch" + (on ? " on" : "");
+    sw[i].setAttribute("aria-pressed", on ? "true" : "false");
+  }
+}
+function applyBand(){
+  if($("sel-band")) $("sel-band").value = settings.band;
+  if($("set-band")) $("set-band").value = settings.band;
+}
+function renderSwatches(){
+  var box = $("accent-swatches");
+  if(!box) return;
+  var html = "";
+  for(var i=0;i<ACCENTS.length;i++){
+    var a = ACCENTS[i];
+    var bg = a.hex || "linear-gradient(135deg,#0067c0,#60cdff)";
+    html += '<button class="swatch" type="button" data-accent="' + i + '" title="' + esc(a.name) +
+      '" aria-label="' + esc(a.name) + '" aria-pressed="false" style="background:' + bg + '"></button>';
+  }
+  box.innerHTML = html;
+  var bs = box.querySelectorAll(".swatch");
+  for(var j=0;j<bs.length;j++)
+    bs[j].addEventListener("click", function(){
+      click();
+      var a = ACCENTS[parseInt(this.getAttribute("data-accent"), 10)];
+      settings.accent = a.hex;
+      settings.accentFg = a.fg;
+      settings.accentName = a.key || a.name;
+      saveSettings();
+      applyAccent();
+    });
+  applyAccent();
+}
+(function(){
+  var tbs = document.querySelectorAll("[data-theme-set]");
+  for(var i=0;i<tbs.length;i++)
+    tbs[i].addEventListener("click", function(){
+      click();
+      settings.theme = this.getAttribute("data-theme-set");
+      saveSettings();
+      applyTheme();
+    });
+  if($("set-effects")) $("set-effects").addEventListener("change", function(){
+    settings.effects = this.value;
+    saveSettings();
+    applyEffects();
+  });
+  if($("set-band")) $("set-band").addEventListener("change", function(){
+    settings.band = this.value;
+    saveSettings();
+    applyBand();
+  });
+  if($("sel-band")) $("sel-band").addEventListener("change", function(){
+    settings.band = this.value;
+    saveSettings();
+    applyBand();
+  });
+  if($("set-zip-go")) $("set-zip-go").addEventListener("click", function(){
+    click();
+    applyZipPlace($("set-zip").value.trim(), $("set-msg"));
+  });
+  if($("set-place-go")) $("set-place-go").addEventListener("click", function(){
+    click();
+    applyTownPlace($("set-city").value.trim(), $("set-region").value.trim(), $("set-msg"));
+  });
+  if($("set-reset")) $("set-reset").addEventListener("click", function(){
+    click();
+    settings = defaultSettings();
+    saveSettings();
+    applyTheme(); applyEffects(); applyAccent(); applyBand();
+    applyAlarmUI();
+    $("set-msg").textContent = "The locals shelf re-stands for whatever place you name.";
+    $("set-reset-line").textContent = "Back to how she shipped — system theme, full Mica and " +
+      "acrylic, both bands, home ground Lansing / Holt, Michigan.";
+    setPlace(HOME.city, HOME.region, HOME.cc, HOME.also.slice(),
+      "Home ground: " + HOME.city + " / " + HOME.also.join(" / ") + ", " + HOME.region +
+      " — your own ground, as shipped. One tap home, any time.");
+  });
+})();
+
+/* ---------- the sleep timer and the wake alarm ----------
+   The sleep timer fades the volume out over the last twenty seconds and
+   stops her; its countdown stands in the now-playing bar with a cancel
+   button. The alarm wakes to a starred station (or the last one played)
+   at the time kept in settings, which survives a reload. */
+var sleepEnds = 0, sleepTick = null, sleepBase = 0.8, flyOpen = false;
+var alarmLastMin = "";
+function announce(t){ if($("sr-live")) $("sr-live").textContent = t; }
+function fmtLeft(ms){
+  var s = Math.max(0, Math.ceil(ms / 1000));
+  var m = Math.floor(s / 60), r = s % 60;
+  return m + ":" + (r < 10 ? "0" : "") + r;
+}
+function setSleepStatus(t){ if($("sleep-status")) $("sleep-status").textContent = t; }
+function setAlarmStatus(t){ if($("alarm-status")) $("alarm-status").textContent = t; }
+function markSleepButtons(min){
+  var bs = document.querySelectorAll("[data-sleep]");
+  for(var i=0;i<bs.length;i++){
+    var on = !!min && parseInt(bs[i].getAttribute("data-sleep"), 10) === min;
+    bs[i].setAttribute("aria-pressed", on ? "true" : "false");
+  }
+  if($("sleep-cancel")) $("sleep-cancel").disabled = !min;
+}
+function sleepStop(keepVolume){
+  if(sleepTick) clearInterval(sleepTick);
+  sleepTick = null; sleepEnds = 0;
+  if($("np-timer")) $("np-timer").hidden = true;
+  if(!keepVolume) player.volume = $("vol").value / 100;
+  markSleepButtons(0);
+  setSleepStatus("Not set — she plays on.");
+}
+function sleepStart(min){
+  sleepStop(true);
+  sleepEnds = Date.now() + min * 60000;
+  sleepBase = $("vol").value / 100;
+  player.volume = sleepBase;
+  markSleepButtons(min);
+  if($("np-timer")) $("np-timer").hidden = false;
+  setSleepStatus("Fading out in " + min + " minutes.");
+  announce("Sleep timer set for " + min + " minutes.");
+  tickSleep();
+  sleepTick = setInterval(tickSleep, 1000);
+}
+function tickSleep(){
+  if(!sleepEnds) return;
+  var left = sleepEnds - Date.now();
+  if(left <= 0){
+    sleepStop(false);
+    stopPlay();
+    setSleepStatus("The sleep timer finished — she stopped.");
+    announce("The sleep timer finished. Ed White Radio stopped.");
+    return;
+  }
+  if($("np-timer-t")) $("np-timer-t").textContent = fmtLeft(left);
+  if(left <= 20000) player.volume = Math.max(0, sleepBase * (left / 20000));
+}
+var sleepBtns = document.querySelectorAll("[data-sleep]");
+for(var sb=0;sb<sleepBtns.length;sb++)
+  sleepBtns[sb].addEventListener("click", function(){
+    click();
+    sleepStart(parseInt(this.getAttribute("data-sleep"), 10));
+  });
+$("sleep-cancel").addEventListener("click", function(){
+  click();
+  sleepStop(false);
+  announce("Sleep timer cancelled.");
+});
+$("np-timer-cancel").addEventListener("click", function(){
+  click();
+  sleepStop(false);
+  announce("Sleep timer cancelled.");
+});
+function setFly(open){
+  var f = $("timerfly"), b = $("btn-timer");
+  if(!f) return;
+  flyOpen = !!open;
+  f.hidden = !flyOpen;
+  if(b) b.setAttribute("aria-expanded", flyOpen ? "true" : "false");
+  if(flyOpen){
+    var first = f.querySelector("button");
+    if(first && first.focus) first.focus();
+  }else if(b && b.focus){
+    b.focus();
+  }
+}
+$("btn-timer").addEventListener("click", function(){ click(); setFly(!flyOpen); });
+document.addEventListener("pointerdown", function(e){
+  if(!flyOpen) return;
+  var f = $("timerfly"), b = $("btn-timer");
+  if(f && !f.contains(e.target) && b && !b.contains(e.target)) setFly(false);
+}, true);
+document.addEventListener("keydown", function(e){
+  if(flyOpen && (e.key === "Escape" || e.key === "Esc")) setFly(false);
+});
+
+/* the alarm's station, its settings and its clock */
+function alarmSettings(){
+  if(!settings.alarm) settings.alarm = {on:false, time:"07:00", url:"", name:""};
+  return settings.alarm;
+}
+function renderAlarmStation(){
+  var sel = $("alarm-station");
+  if(!sel) return;
+  var a = alarmSettings();
+  var html = '<option value="">Last station played</option>';
+  for(var i=0;i<favs.length;i++)
+    html += '<option value="' + esc(favs[i].url_resolved || favs[i].url) + '">' + esc(favs[i].name) + '</option>';
+  sel.innerHTML = html;
+  sel.value = a.url || "";
+  if(sel.value !== (a.url || "")){ sel.value = ""; a.url = ""; }
+}
+function applyAlarmUI(){
+  var a = alarmSettings();
+  if($("alarm-on")){
+    $("alarm-on").setAttribute("aria-checked", a.on ? "true" : "false");
+    $("alarm-on-t").textContent = a.on ? "On" : "Off";
+  }
+  if($("alarm-time")) $("alarm-time").value = a.time || "07:00";
+  renderAlarmStation();
+  setAlarmStatus(a.on
+    ? "The alarm is on — she wakes at " + (a.time || "07:00") + "."
+    : "The alarm is off.");
+}
+function alarmStation(){
+  var a = alarmSettings(), i;
+  if(a.url){
+    for(i=0;i<favs.length;i++)
+      if((favs[i].url_resolved || favs[i].url) === a.url) return favs[i];
+    return null;
+  }
+  if(now && now.url && now.name && now.mode === "station")
+    return {name:now.name, place:now.place, url:now.url, url_resolved:now.url};
+  return favs.length ? favs[0] : null;
+}
+$("alarm-on").addEventListener("click", function(){
+  click();
+  var a = alarmSettings();
+  a.on = !a.on;
+  if(a.on){
+    a.time = $("alarm-time").value || "07:00";
+    a.url = $("alarm-station").value || "";
+  }
+  saveSettings();
+  applyAlarmUI();
+  announce(a.on ? "Alarm on for " + a.time + "." : "Alarm off.");
+});
+$("alarm-time").addEventListener("change", function(){
+  var a = alarmSettings();
+  a.time = this.value || "07:00";
+  saveSettings();
+  applyAlarmUI();
+});
+$("alarm-station").addEventListener("change", function(){
+  var a = alarmSettings();
+  a.url = this.value || "";
+  saveSettings();
+  applyAlarmUI();
+});
+setInterval(function(){
+  var a = alarmSettings();
+  if(!a.on) return;
+  var d = new Date();
+  var hh = (d.getHours() < 10 ? "0" : "") + d.getHours();
+  var mm = (d.getMinutes() < 10 ? "0" : "") + d.getMinutes();
+  var stamp = hh + ":" + mm;
+  if(stamp !== (a.time || "")){ alarmLastMin = ""; return; }
+  if(alarmLastMin === stamp) return;
+  alarmLastMin = stamp;
+  var s = alarmStation();
+  if(!s){
+    setAlarmStatus("No station to wake to yet — star one in Favorites first.");
+    announce("The alarm has no station to wake to.");
+    return;
+  }
+  playURL(s.url_resolved || s.url, s.name,
+          [s.state, s.country].filter(Boolean).join(", ") || s.place || "", "station", undefined, s);
+  markPlaying(favs, favs.indexOf(s));
+  setAlarmStatus("Waking to " + s.name + ".");
+  announce("The alarm is waking to " + s.name + ".");
+}, 10000);
+
+/* ---------- the keyboard: every control on a key ---------- */
+function keysOpen(){ var p = $("keyspanel"); return !!(p && !p.hidden); }
+function setKeys(open){
+  var p = $("keyspanel");
+  if(!p) return;
+  var was = !p.hidden;
+  p.hidden = !open;
+  if(open && !was){ var b = $("keys-close"); if(b && b.focus) b.focus(); }
+  else if(!open && was && $("set-keys") && was) { /* focus stays on the page */ }
+}
+function nudgeVol(d){
+  var v = $("vol");
+  if(!v) return;
+  var nv = Math.max(0, Math.min(100, (parseInt(v.value, 10) || 0) + d));
+  v.value = nv;
+  try{ v.dispatchEvent(new Event("input")); }
+  catch(e){
+    player.volume = nv / 100;
+    if($("vol-level")) $("vol-level").textContent = nv + "%";
+  }
+}
+function starPlaying(){
+  if(!now.url){ setStatus("Nothing playing to star yet — pick a station first."); return; }
+  toggleFav(now.url);
+  announce(favIdx(now.url) >= 0 ? "Starred " + now.name + "." : "Unstarred " + now.name + ".");
+}
+if($("set-keys")) $("set-keys").addEventListener("click", function(){ click(); setKeys(true); });
+if($("keys-close")) $("keys-close").addEventListener("click", function(){ click(); setKeys(false); });
+if($("keyspanel")) $("keyspanel").addEventListener("click", function(e){
+  if(e.target === this) setKeys(false);
+});
+document.addEventListener("keydown", function(e){
+  var t = e.target || {};
+  var tag = (t.tagName || "").toLowerCase();
+  var typing = tag === "input" || tag === "textarea" || tag === "select" || t.isContentEditable;
+  var k = e.key;
+  if((e.ctrlKey || e.metaKey) && (k === "k" || k === "K")){
+    e.preventDefault();
+    if($("cmd-search")) $("cmd-search").focus();
+    return;
+  }
+  if(k === "Escape" || k === "Esc"){
+    if(keysOpen()){ setKeys(false); return; }
+    if(flyOpen){ setFly(false); return; }
+    if(typing) return;
+    if(curScreen !== "index") goBack();
+    return;
+  }
+  if(typing || e.ctrlKey || e.metaKey || e.altKey) return;
+  if(k === "?"){ e.preventDefault(); setKeys(!keysOpen()); return; }
+  if(keysOpen()) return;
+  if(k === " " || k === "Spacebar"){
+    if(tag === "button" || tag === "a") return;   /* let the control take it */
+    e.preventDefault();
+    if(player.paused) $("btn-play").click(); else $("btn-stop").click();
+    return;
+  }
+  if(k === "ArrowLeft"){ e.preventDefault(); stepPlay(-1); return; }
+  if(k === "ArrowRight"){ e.preventDefault(); stepPlay(1); return; }
+  if(k === "ArrowUp"){ e.preventDefault(); nudgeVol(5); return; }
+  if(k === "ArrowDown"){ e.preventDefault(); nudgeVol(-5); return; }
+  if(k === "m" || k === "M"){ $("btn-mute").click(); return; }
+  if(k === "/"){ e.preventDefault(); if($("cmd-search")) $("cmd-search").focus(); return; }
+  if(k === "f" || k === "F"){ starPlaying(); return; }
+  if(k >= "1" && k <= "6"){
+    var secs = ["home", "search", "locals", "world", "otr", "settings"];
+    railGo(secs[parseInt(k, 10) - 1]);
+    return;
+  }
+});
+
+/* ---------- the world map: stations by their place ---------- */
+var map = null, mapLayer = null, mapReady = false, mapStations = [], mapNear = null;
+function setMapMsg(t){ if($("map-msg")) $("map-msg").textContent = t; }
+function mapFilter(){
+  var b = $("map-band") ? $("map-band").value : "";
+  return mapStations.filter(function(s){
+    if(b && bandOf(s) !== b) return false;
+    if(mapNear){
+      var la = parseFloat(s.geo_lat), lo = parseFloat(s.geo_long);
+      if(isNaN(la) || isNaN(lo)) return false;
+      if(haversineKm(mapNear[0], mapNear[1], la, lo) > 200) return false;
+    }
+    return true;
+  });
+}
+function mapDraw(){
+  if(!map || !window.L) return;
+  if(mapLayer) map.removeLayer(mapLayer);
+  mapLayer = L.layerGroup().addTo(map);
+  var list = mapFilter(), groups = {}, i;
+  var z = Math.min(Math.max(map.getZoom(), 2), 16);
+  var cell = (70 * 360) / (256 * Math.pow(2, z));
+  for(i=0;i<list.length;i++){
+    var s = list[i], la = parseFloat(s.geo_lat), lo = parseFloat(s.geo_long);
+    if(isNaN(la) || isNaN(lo) || (la === 0 && lo === 0)) continue;
+    var key = Math.round(la / cell) + ":" + Math.round(lo / cell);
+    if(!groups[key]) groups[key] = [];
+    groups[key].push(s);
+  }
+  Object.keys(groups).forEach(function(key){
+    var g = groups[key], la = 0, lo = 0, j;
+    for(j=0;j<g.length;j++){ la += parseFloat(g[j].geo_lat); lo += parseFloat(g[j].geo_long); }
+    la /= g.length; lo /= g.length;
+    var m;
+    if(g.length === 1){
+      m = L.marker([la, lo], {icon: L.divIcon({className:"", html:"<div class='sdot'></div>",
+        iconSize:[14,14], iconAnchor:[7,7]})});
+      m.on("click", function(){ showMapStation(g[0]); });
+    }else{
+      var label = g.length > 999 ? "999+" : String(g.length);
+      m = L.marker([la, lo], {icon: L.divIcon({className:"", html:"<div class='clbl'>" + label + "</div>",
+        iconSize:[36,36], iconAnchor:[18,18]})});
+      m.on("click", function(){ map.setView([la, lo], Math.min(16, map.getZoom() + 2)); });
+    }
+    m.addTo(mapLayer);
+  });
+  setMapMsg(list.length
+    ? list.length + " station" + (list.length === 1 ? "" : "s") +
+      " stand on the map — tap a badge to draw in, or a dot to play her."
+    : "No station with a place on the map here — try another band, or STATIONS NEAR HERE.");
+}
+function showMapStation(s){
+  var card = $("mapcard");
+  if(!card) return;
+  card.innerHTML = stationRow(s, false) +
+    '<button class="mclose" type="button" id="mapcard-close" aria-label="Close the station card">✕</button>';
+  card.hidden = false;
+  card._list = mapFilter();
+  wireRows(card);
+  var c = $("mapcard-close");
+  if(c) c.addEventListener("click", function(){ card.hidden = true; });
+}
+function ensureLeaflet(cb){
+  if(window.L){ cb(); return; }
+  var css = document.createElement("link");
+  css.rel = "stylesheet";
+  css.href = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";
+  document.head.appendChild(css);
+  var sc = document.createElement("script");
+  sc.src = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";
+  sc.onload = function(){ cb(); };
+  sc.onerror = function(){ cb(); };
+  document.head.appendChild(sc);
+}
+function loadMapStations(){
+  setMapMsg("Asking the directory for stations with a place on the map…");
+  fetchDir("/json/stations/topvote/500", function(list){
+    mapStations = list || [];
+    mapDraw();
+  }, function(){
+    setMapMsg("The directory did not answer just now — try her again in a moment.");
+  });
+}
+function openMapScreen(){
+  if(mapReady){
+    if(map) setTimeout(function(){ map.invalidateSize(); }, 60);
+    return;
+  }
+  mapReady = true;
+  ensureLeaflet(function(){
+    if(!window.L){
+      setMapMsg("The map library did not answer just now — check the connection and come back to her.");
+      return;
+    }
+    map = L.map("mapcanvas", {worldCopyJump: true, minZoom: 2}).setView([40, -98], 3);
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 18, attribution: "&copy; OpenStreetMap contributors"
+    }).addTo(map);
+    map.on("moveend", mapDraw);
+    map.on("zoomend", mapDraw);
+    setTimeout(function(){ map.invalidateSize(); mapDraw(); }, 80);
+    loadMapStations();
+  });
+}
+if($("map-band")) $("map-band").addEventListener("change", function(){ mapDraw(); });
+if($("map-near")) $("map-near").addEventListener("click", function(){
+  click();
+  if(mapNear){ mapNear = null; mapDraw(); return; }
+  if(!navigator.geolocation){
+    setMapMsg("This device does not offer its place — tap a badge on the map instead.");
+    return;
+  }
+  setMapMsg("Asking your device where you are — your browser asks you first…");
+  navigator.geolocation.getCurrentPosition(function(pos){
+    mapNear = [pos.coords.latitude, pos.coords.longitude];
+    if(map) map.setView(mapNear, 9);
+    mapDraw();
+  }, function(){
+    setMapMsg("Your device kept its place to itself — tap a badge on the map instead.");
+  }, {timeout: 12000});
+});
+
 /* ---------- open: locals stand ready, no hunting ---------- */
+/* keep the docked bar from ever covering a control, whatever height it
+   takes on this screen (its controls wrap on a narrow phone) */
+function fitBar(){
+  var bar = $("npbar"), rail = $("rail");
+  if(!bar) return;
+  var barH = bar.offsetHeight;
+  document.documentElement.style.setProperty("--npbar-h", barH + "px");
+  var railH = (rail && window.innerWidth < 700) ? rail.offsetHeight : 0;
+  document.body.style.paddingBottom = "calc(" + (barH + railH + 16) +
+    "px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)))";
+}
+window.addEventListener("resize", fitBar);
+fitBar();
+updateBack();
+syncRail();
+applyTheme();
+applyEffects();
+renderSwatches();
+applyBand();
+applyAlarmUI();
+markSleepButtons(0);
 renderCaptain();
 renderDoors();
+renderFavs();
+renderHistory();
 loadCountries();
 loadOTR();
+/* her home ground comes back as the listener left it */
+if(settings.home && settings.home.city){
+  place = {city:settings.home.city, also:(settings.home.also || []).slice(),
+           region:settings.home.region, cc:settings.home.cc};
+  if($("local-place-line")) $("local-place-line").textContent = settings.home.label || "";
+  if($("set-home-line")) $("set-home-line").textContent =
+    [place.city, place.region || place.cc].filter(Boolean).join(" · ");
+  $("local-list").innerHTML = '<p class="note">Asking the directory…</p>';
+}
 localsQuery();
+
+/* ---------- the installed web app: the worker, and the shortcuts ----------
+   Installed from Edge or Chrome she stands as her own window, with her
+   own title bar colour, and the shell stays aboard for when there is no
+   network. A shortcut (Search, Locals) opens her on that very screen. */
+(function(){
+  try{
+    var m = /[?&]open=([a-z]+)/.exec(location.search || "");
+    if(!m) return;
+    var w = m[1];
+    var to = (w === "search") ? "world" : (w === "locals") ? "local" : w;
+    if(!$("scr-" + to)) return;
+    showScreen(to);
+    if(w === "search" && $("cmd-search")) $("cmd-search").focus();
+  }catch(e){}
+})();
+if("serviceWorker" in navigator){
+  window.addEventListener("load", function(){
+    try{ navigator.serviceWorker.register("../sw.js").catch(function(){}); }catch(e){}
+  });
+}
 </script>
 <!-- AARPOTECH SHARE BUTTON — the share hands the cookie (Patch, Dec 23, 2026) -->
 <div id="aarpo-share" style="margin:14px auto;max-width:640px;padding:10px 12px;border:2px solid #c9a227;border-radius:10px;background:rgba(10,20,50,.85);color:#f3e9c8;font-family:inherit;text-align:center">
   <button id="aarpo-share-btn" type="button" style="font-size:17px;font-weight:bold;padding:9px 26px;border-radius:8px;border:2px solid #c9a227;background:#12306e;color:#ffd94d;cursor:pointer">SHARE &#127850;</button>
-  <div id="aarpo-share-line" style="margin-top:7px;font-size:13px">Share Worldwide Essence Radio Number 2 onward &mdash; a free cookie rides with every share.</div>
+  <div id="aarpo-share-line" style="margin-top:7px;font-size:13px">Share Ed White Radio onward &mdash; a free cookie rides with every share.</div>
   <textarea id="aarpo-share-box" readonly style="display:none;width:96%;height:150px;margin-top:8px;font-size:12px"></textarea>
 </div>
 <script>
 (function(){
-  var PROGRAM="Worldwide Essence Radio Number 2";
+  var PROGRAM="Ed White Radio";
   var btn=document.getElementById('aarpo-share-btn');
   var line=document.getElementById('aarpo-share-line');
   var box=document.getElementById('aarpo-share-box');
