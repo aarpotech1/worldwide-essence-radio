@@ -1,9 +1,9 @@
-/* ED WHITE RADIO — the service worker.
+/* GREAT RADIO — the service worker.
    It keeps the shell of the radio (this page, the panel, the manifest
    and the icons) aboard so she opens with no network at all. The
    station directory, the map lookup and the streams themselves are on
    other hosts and are never touched here — they still need the net. */
-var CACHE = "edwhite-shell-v1";
+var CACHE = "great-radio-shell-v2";
 var SHELL = [
   "./index.html",
   "./essence-radio-2/index.html",
