@@ -3,10 +3,10 @@
    and the icons) aboard so she opens with no network at all. The
    station directory, the map lookup and the streams themselves are on
    other hosts and are never touched here — they still need the net. */
-var CACHE = "great-radio-shell-v2";
+var CACHE = "great-radio-shell-v6";
 var SHELL = [
   "./index.html",
-  "./essence-radio-2/index.html",
+  "./radio.html",
   "./manifest.webmanifest",
   "./favicon.png",
   "./apple-touch-icon.png"
@@ -37,6 +37,7 @@ self.addEventListener("activate", function(e){
 self.addEventListener("fetch", function(e){
   var req = e.request;
   if(req.method !== "GET") return;
+  if(req.headers.has("range")) return;
   var url;
   try{ url = new URL(req.url); }catch(err){ return; }
   /* other hosts — the directory, the map, the streams — go straight out */
@@ -54,7 +55,7 @@ self.addEventListener("fetch", function(e){
         return res;
       }).catch(function(){
         return caches.match(req).then(function(hit){
-          return hit || caches.match("./essence-radio-2/index.html") ||
+          return hit || caches.match("./radio.html") ||
                  caches.match("./index.html");
         });
       })

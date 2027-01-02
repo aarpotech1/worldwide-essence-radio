@@ -1,18 +1,24 @@
 {
   "name": "Great Radio",
   "short_name": "Great Radio",
-  "description": "Any station, anywhere — a worldwide radio in the Essence player, by AARPOTECH.",
-  "id": "./essence-radio-2/index.html",
-  "start_url": "./essence-radio-2/index.html",
+  "description": "A micro AM/FM radio for Lansing, Michigan stations.",
+  "id": "./radio.html",
+  "start_url": "./radio.html",
   "scope": "./",
   "display": "standalone",
-  "display_override": ["window-controls-overlay", "standalone"],
+  "display_override": [
+    "window-controls-overlay",
+    "standalone"
+  ],
   "orientation": "any",
   "background_color": "#1b1426",
   "theme_color": "#1b1426",
   "lang": "en",
   "dir": "ltr",
-  "categories": ["music", "entertainment"],
+  "categories": [
+    "music",
+    "entertainment"
+  ],
   "icons": [
     {
       "src": "./favicon.png",
@@ -25,22 +31,6 @@
       "sizes": "any",
       "type": "image/png",
       "purpose": "any"
-    }
-  ],
-  "shortcuts": [
-    {
-      "name": "Search stations",
-      "short_name": "Search",
-      "description": "Search the free directory by name, town or kind.",
-      "url": "./essence-radio-2/index.html?open=search",
-      "icons": [{ "src": "./apple-touch-icon.png", "sizes": "any", "type": "image/png" }]
-    },
-    {
-      "name": "My Locals",
-      "short_name": "Locals",
-      "description": "The stations standing for your own place.",
-      "url": "./essence-radio-2/index.html?open=locals",
-      "icons": [{ "src": "./apple-touch-icon.png", "sizes": "any", "type": "image/png" }]
     }
   ]
 }
