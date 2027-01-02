@@ -26,3 +26,8 @@ outputType = "webview"
 [[ports]]
 localPort = 5000
 externalPort = 80
+
+[deployment]
+deploymentTarget = "static"
+build = ["bash", "-c", "rm -rf public && mkdir public && cp index.html radio.html manifest.webmanifest sw.js favicon.png apple-touch-icon.png public/"]
+publicDir = "public"
